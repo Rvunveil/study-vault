@@ -1522,7 +1522,8 @@
       };
       spread.addEventListener('pointerup', e => end(e, false));
       spread.addEventListener('pointercancel', e => end(e, true));
-      spread.addEventListener('lostpointercapture', e => { if (g && g.drag && e.pointerId === g.id) end(e, false); });
+      // (a child losing its implicit touch capture to the spread bubbles here too, and must not end the drag)
+      spread.addEventListener('lostpointercapture', e => { if (e.target === spread && g && g.drag && e.pointerId === g.id) end(e, false); });
       // once a page is being dragged the browser must not also scroll or select
       spread.addEventListener('touchmove', e => { if (g && g.drag && e.cancelable) e.preventDefault(); }, { passive: false });
 

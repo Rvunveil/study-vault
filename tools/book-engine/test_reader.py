@@ -208,6 +208,26 @@ def interactions(browser, name, url, full=True):
     pg.evaluate("StudyVaultBook.jumpToPage(21)")
     pg.wait_for_timeout(300)
 
+    # the leaf must stay under a resting finger, follow it back and forth, and only settle on release
+    for label, x0, y0 in (("page surface", R["l"] + R["w"] * .82, R["b"] - 120), ("right edge", R["r"] - 9, R["b"] - 24)):
+        s = spread(pg)
+        state = "(() => { const f = document.querySelector('.svt-flap'); return f ? f.style.transform : null })()"
+        t.send("touchStart", [(x0, y0)])
+        for i in range(1, 9):
+            t.send("touchMove", [(x0 - 50 * i, y0 - 6 * i)]); pg.wait_for_timeout(16)
+        pg.wait_for_timeout(900)
+        a = pg.evaluate(state)
+        pg.screenshot(path=str(OUT / f"{name}-held-{label.split()[-1]}.png"), scale="css")
+        t.send("touchMove", [(x0 - 520, y0 - 70)]); pg.wait_for_timeout(120)
+        b = pg.evaluate(state)
+        t.send("touchMove", [(x0 - 150, y0 - 20)]); pg.wait_for_timeout(120)
+        c = pg.evaluate(state)
+        pg.wait_for_timeout(500)
+        t.send("touchMove", [(x0 - 20, y0)]); pg.wait_for_timeout(200)
+        still = pg.evaluate("document.querySelectorAll('.svt').length")
+        t.send("touchEnd", []); pg.wait_for_timeout(1000)
+        check(name, f"{label}: page stays under a held finger and follows it", bool(a and b and c) and len({a, b, c}) == 3 and still == 1, [bool(a), bool(b), bool(c), still])
+        check(name, f"{label}: pulling it back and letting go puts the page down", spread(pg) == s and pg.evaluate("document.querySelectorAll('.svt').length") == 0, spread(pg) - s)
     s = spread(pg)
     t.swipe(R["l"] + R["w"] * .86, R["b"] - 90, R["l"] + R["w"] * .30, R["b"] - 150, shot=f"{name}-curl-forward.png")
     check(name, "swipe: right page toward left turns forward", spread(pg) == s + 1, spread(pg) - s)
