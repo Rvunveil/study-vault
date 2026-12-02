@@ -831,6 +831,7 @@
     // ------------------------------------------------------------ navigation
     const turner = global.StudyVaultTurn.create({
       perSpread, getSpread: () => curSpread, setSpread: v => { curSpread = v; }, render: renderSpread,
+      chrome: () => updateChrome(allPages()),
       maxSpread: () => Math.max(0, Math.ceil(allPages().length / perSpread()) - 1),
       spreadEl: () => $('bookSpread'), animStyle: () => prefs().pageAnim,
       paint: (side, spread) => paintSide(side, allPages(), spread * perSpread() + side),
@@ -848,8 +849,9 @@
     function turnPage(delta) {
       if (!isBook || !L || !ready()) return;
       const dir = delta > 0 ? 1 : -1;
-      if (turner.active) turner.cancel();
-      if (turner.begin(dir)) turner.settle(true);
+      const rapid = turner.active;
+      if (rapid) turner.cancel();
+      if (turner.begin(dir, undefined, rapid)) turner.settle(true);
     }
     function goToPage(idx) { turner.cancel(); curSpread = Math.floor(Math.max(0, idx) / perSpread()); renderSpread(); anchorFromSpread(); }
     function jumpToPage(num) { if (!isBook || !L) return; finishLayoutNow(); goToPage(Math.min(allPages().length, Math.max(1, Math.round(Number(num) || 1))) - 1); }
@@ -1078,15 +1080,20 @@
           try { spread.setPointerCapture(e.pointerId); } catch (x) {}
           global.getSelection().removeAllRanges();
         }
-        g.v = (e.clientX - g.lx) / Math.max(1, now - g.lt);
-        g.lx = e.clientX; g.lt = now;
+        const dt = now - g.lt;
+        if (dt >= 4) {
+          const instV = (e.clientX - g.lx) / dt;
+          g.v = g.v * 0.45 + instV * 0.55;
+          g.lx = e.clientX; g.lt = now;
+        }
         e.preventDefault();
         turner.drag(dx, dy);
       });
       const end = (e, cancelled) => {
         if (!g || e.pointerId !== g.id) return;
         if (g.drag) {
-          const v = -g.v * g.dir;
+          const stale = performance.now() - g.lt > 95;
+          const v = stale ? 0 : -g.v * g.dir;
           const commit = !cancelled && (v > 0.35 || (turner.progress > 0.2 && v > -0.25));
           swallowUntil = performance.now() + 380;
           turner.settle(commit, v);

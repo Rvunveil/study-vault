@@ -4233,29 +4233,69 @@ html:not([data-sv-subject="cost-management"]) .book-page-flow .journal-cover { m
 .book-page-right .book-running-head > span:last-child { margin-left: auto; }
 .book-running-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
 
-html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-flap) { background: #FFFFFF; }
-html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-flap) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
-html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-flap) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
+html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: #FFFFFF; }
+html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
+html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
+html[data-theme="evening"] :is(.svt-face, .svt-spread-pack) { background: var(--cream); }
 
 .bk-busy { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; background: rgba(23,25,30,.86); color: #F5F0E6; font: 600 12.5px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; }
 
-/* ---------- page curl ---------- */
+/* ---------- page turn (Apple Books GPU-composited leaf & layered sheet glide) ---------- */
 .book-flip-sheet { display: none !important; }
-.svt { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.svt-layer { position: absolute; top: 0; transform-origin: 0 0; overflow: hidden; }
-.svt-layer > .book-page-slot { width: 100%; height: 100%; box-sizing: border-box; display: flex !important; }
-.svt-front, .svt-flap { will-change: clip-path, transform; }
-.svt-flapwrap { left: 0 !important; width: 100% !important; height: 100% !important; overflow: visible; }
-.svt-flap { background: var(--cream); }
-.svt-flap.svt-blank { background: linear-gradient(90deg, #EFE7D6, #FBF7EE); }
-html[data-theme="evening"] .svt-flap.svt-blank { background: linear-gradient(90deg, #15181F, #20252F); }
-.svt-flat { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.svt-flat > .book-page-slot { height: 100%; }
-.svt-strip { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; z-index: 8; }
-.svt-cast { background: linear-gradient(90deg, rgba(30,20,8,.44), rgba(30,20,8,.15) 34%, rgba(30,20,8,0)); }
-.svt-crease { background: linear-gradient(90deg, rgba(30,20,8,.22), rgba(30,20,8,0)); }
-.svt-roll { background: linear-gradient(90deg, rgba(40,28,12,.30), rgba(255,255,255,.62) 15%, rgba(255,255,255,.14) 42%, rgba(40,28,12,.10) 74%, rgba(40,28,12,0)); }
-html[data-theme="evening"] .svt-roll { background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,255,255,.14) 15%, rgba(255,255,255,.03) 42%, rgba(0,0,0,.2) 74%, rgba(0,0,0,0)); }
+.svt { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; border-radius: inherit; contain: layout style; }
+.svt-leaf { perspective: 4400px; }
+.svt-flap { position: absolute; top: 0; bottom: 0; will-change: transform; }
+.svt-leaf .svt-flap { width: 50%; transform-style: preserve-3d; z-index: 4; }
+.svt-leaf.svt-fwd .svt-flap { left: 50%; transform-origin: left center; }
+.svt-leaf.svt-bwd .svt-flap { left: 0; transform-origin: right center; }
+
+.svt-face { position: absolute; inset: 0; display: flex; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--cream); contain: layout style paint; }
+.svt-face > .book-page-slot { width: 100%; height: 100%; box-sizing: border-box; display: flex !important; }
+.svt-rear { transform: rotateY(180deg); }
+
+/* Center spine gutter crease anchored cleanly onto the hinged leaf */
+.svt-leaf.svt-fwd .svt-front::after,
+.svt-leaf.svt-bwd .svt-rear::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; pointer-events: none; z-index: 5;
+  background: linear-gradient(90deg, rgba(40,28,16,.13), transparent);
+}
+.svt-leaf.svt-fwd .svt-rear::after,
+.svt-leaf.svt-bwd .svt-front::after {
+  content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 20px; pointer-events: none; z-index: 5;
+  background: linear-gradient(270deg, rgba(40,28,16,.13), transparent);
+}
+
+/* Composite directional shading scrims animated solely via opacity */
+.svt-face-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity; z-index: 6; }
+.svt-leaf.svt-fwd .svt-front .svt-face-shade { background: linear-gradient(90deg, rgba(24,18,10,.06), rgba(24,18,10,.20)); }
+.svt-leaf.svt-fwd .svt-rear .svt-face-shade  { background: linear-gradient(270deg, rgba(24,18,10,.05), rgba(24,18,10,.20)); }
+.svt-leaf.svt-bwd .svt-front .svt-face-shade { background: linear-gradient(270deg, rgba(24,18,10,.06), rgba(24,18,10,.20)); }
+.svt-leaf.svt-bwd .svt-rear .svt-face-shade  { background: linear-gradient(90deg, rgba(24,18,10,.05), rgba(24,18,10,.20)); }
+html[data-theme="evening"] .svt-face-shade { background: rgba(0,0,0,.32) !important; }
+
+/* Cast shadows on exposed and destination spread halves */
+.svt-shade { position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; opacity: 0; will-change: opacity; z-index: 2; }
+.svt-leaf.svt-fwd .svt-cast-reveal { left: 50%; background: linear-gradient(90deg, rgba(28,20,10,.22), rgba(28,20,10,.06) 36%, transparent 74%); }
+.svt-leaf.svt-fwd .svt-cast-land   { left: 0;   background: linear-gradient(270deg, rgba(28,20,10,.18), rgba(28,20,10,.04) 38%, transparent 72%); }
+.svt-leaf.svt-bwd .svt-cast-reveal { left: 0;   background: linear-gradient(270deg, rgba(28,20,10,.22), rgba(28,20,10,.06) 36%, transparent 74%); }
+.svt-leaf.svt-bwd .svt-cast-land   { left: 50%; background: linear-gradient(90deg, rgba(28,20,10,.18), rgba(28,20,10,.04) 38%, transparent 72%); }
+html[data-theme="evening"] .svt-shade { filter: brightness(.7); }
+
+/* Thin soft fore-edge separation shadow without per-frame box-shadow or filter repaints */
+.svt-edge-shadow { position: absolute; top: 0; bottom: 0; width: 16px; pointer-events: none; opacity: 0; will-change: opacity; z-index: 7; }
+.svt-leaf.svt-fwd .svt-front .svt-edge-shadow,
+.svt-leaf.svt-bwd .svt-rear .svt-edge-shadow { right: 0; background: linear-gradient(270deg, rgba(24,18,10,.12), transparent); }
+.svt-leaf.svt-fwd .svt-rear .svt-edge-shadow,
+.svt-leaf.svt-bwd .svt-front .svt-edge-shadow { left: 0; background: linear-gradient(90deg, rgba(24,18,10,.12), transparent); }
+
+/* Single-page portrait glide & Slide preference */
+.svt-sheet-flap { inset: 0; overflow: visible; z-index: 4; }
+.svt-spread-pack { width: 100%; height: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--cream); contain: layout style paint; }
+.svt-spread-pack > .book-page-slot { height: 100%; box-sizing: border-box; display: flex !important; }
+.svt-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; will-change: opacity; background: rgba(20,16,12,.14); }
+html[data-theme="evening"] .svt-veil { background: rgba(0,0,0,.34); }
+.svt-sheet-edge { position: absolute; top: 0; bottom: 0; left: 100%; width: 26px; pointer-events: none; opacity: 0; will-change: opacity; background: linear-gradient(90deg, rgba(20,16,12,.18), rgba(20,16,12,.05) 45%, transparent); }
+html[data-theme="evening"] .svt-sheet-edge { background: linear-gradient(90deg, rgba(0,0,0,.44), rgba(0,0,0,.14) 45%, transparent); }
 
 /* ---------- image viewer ---------- */
 #journalReader img, #journal-content img, #mainContent img, .book-page-flow img { cursor: zoom-in; -webkit-user-drag: none; }
@@ -12778,211 +12818,229 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
   global.StudyVaultViewer = { open, close, isOpen: () => !!root && !root.hidden, zoomable, state: () => ({ ...view }) };
 })(window);
 
-/* Study Vault page curl.
-   The turning leaf is folded along the perpendicular bisector of (page corner, finger). What stays flat is the
-   old page; the folded flap shows the back of the same leaf (the next page), mirrored across the fold; the page
-   revealed underneath is the one after. All geometry is in "spine coordinates": x grows away from the spine
-   towards the turning page's outer edge, so one set of maths serves both directions. */
+/* Study Vault page turn: Apple Books-inspired spine-hinged 3D leaf (two-page spreads) and crisp layered
+   sheet glide (single-page portrait and Slide preference). Animates only GPU-composited transform and
+   opacity layers, keeping page content sharp, calm, and jitter-free without clipping or layout thrash. */
 (function (global) {
   'use strict';
   if (global.StudyVaultTurn) return;
 
-  // Keeps the part of a convex polygon where (X - m) . n has the wanted sign.
-  function clip(poly, m, n, sign) {
-    const out = [];
-    const side = p => sign * ((p[0] - m[0]) * n[0] + (p[1] - m[1]) * n[1]);
-    for (let i = 0; i < poly.length; i++) {
-      const a = poly[i], b = poly[(i + 1) % poly.length], sa = side(a), sb = side(b);
-      if (sa >= 0) out.push(a);
-      if ((sa > 0 && sb < 0) || (sa < 0 && sb > 0)) {
-        const t = sa / (sa - sb);
-        out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
+  // Cubic Bezier evaluator (P1x, P1y, P2x, P2y) for Apple-style ease curves.
+  function cubicBezier(x1, y1, x2, y2) {
+    const sampleX = t => ((1 - 3 * x2 + 3 * x1) * t + (3 * x2 - 6 * x1)) * t * t + 3 * x1 * t;
+    const sampleDX = t => (3 * (1 - 3 * x2 + 3 * x1) * t + 2 * (3 * x2 - 6 * x1)) * t + 3 * x1;
+    const sampleY = t => ((1 - 3 * y2 + 3 * y1) * t + (3 * y2 - 6 * y1)) * t + 3 * y1;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 5; i++) {
+        const dx = sampleDX(t);
+        if (Math.abs(dx) < 1e-5) break;
+        t -= (sampleX(t) - x) / dx;
       }
-    }
-    return out;
-  }
-
-  const polyCss = pts => (pts.length < 3 ? 'polygon(0 0,0 0,0 0)' : `polygon(${pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',')})`);
-
-  function fold(W, H, cornerY, p, lift) {
-    const C = [W, cornerY];
-    const up = cornerY > H / 2 ? -1 : 1;
-    let P = [W - 2 * W * p, cornerY + up * H * 0.16 * Math.sin(Math.PI * p) + lift * (1 - p)];
-    // the paper cannot stretch away from its spine
-    const limit = (anchor, max) => {
-      const dx = P[0] - anchor[0], dy = P[1] - anchor[1], d = Math.hypot(dx, dy);
-      if (d > max) P = [anchor[0] + dx * (max / d), anchor[1] + dy * (max / d)];
+      t = Math.min(1, Math.max(0, t));
+      return sampleY(t);
     };
-    limit([0, cornerY], W);
-    limit([0, H - cornerY], Math.hypot(W, H));
-    let nx = C[0] - P[0], ny = C[1] - P[1];
-    const len = Math.hypot(nx, ny);
-    if (len < 0.5) return null;
-    nx /= len; ny /= len;
-    return { P, m: [(C[0] + P[0]) / 2, (C[1] + P[1]) / 2], n: [nx, ny] };
   }
+
+  const EASE_TAP_LEAF = cubicBezier(0.24, 0.12, 0.22, 1.0);
+  const EASE_TAP_SLIDE = cubicBezier(0.22, 0.14, 0.22, 1.0);
+  const EASE_RELEASE = t => 1 - Math.pow(1 - t, 2.75);
+  const EASE_RETURN = t => 1 - Math.pow(1 - t, 2.4);
 
   function create(host) {
     let st = null, raf = 0;
     const reduced = () => global.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function strip(parent, cls) {
-      const d = document.createElement('div');
-      d.className = 'svt-strip ' + cls;
-      parent.appendChild(d);
-      return d;
-    }
-    // A gradient band lying along the fold: its x axis runs along the normal n, starting at the fold.
-    function lay(el, m, n, width, length, strength) {
-      el.style.width = width + 'px';
-      el.style.height = length + 'px';
-      el.style.transform = `translate(${m[0]}px,${m[1]}px) rotate(${Math.atan2(n[1], n[0])}rad) translate(0,${-length / 2}px)`;
-      el.style.opacity = strength.toFixed(3);
+    function div(cls, child) {
+      const el = document.createElement('div');
+      el.className = cls;
+      if (child) el.appendChild(child);
+      return el;
     }
 
-    function layer(cls, content, left, width, height) {
-      const l = document.createElement('div');
-      l.className = 'svt-layer ' + cls;
-      l.style.left = left + 'px';
-      l.style.width = width + 'px';
-      l.style.height = height + 'px';
-      if (content) l.appendChild(content);
-      return l;
-    }
-
-    function begin(dir, startY) {
+    function begin(dir, _startY, rapid) {
       cancel();
       const n = host.perSpread(), max = host.maxSpread(), from = host.getSpread(), target = from + dir;
       if (target < 0 || target > max) return null;
       const spread = host.spreadEl();
       const R = spread.getBoundingClientRect();
       const W = R.width / n, H = R.height;
-      const mode = reduced() ? 'none' : (host.animStyle() === 'slide' ? 'slide' : 'curl');
-      st = { dir, from, target, mode, p: 0, W, H, n, lift: 0, cornerY: (startY === undefined || startY - R.top > H * 0.35) ? H : 0 };
+      const mode = reduced() ? 'none' : (host.animStyle() === 'slide' ? 'slide' : (n === 2 ? 'leaf' : 'sheet'));
+      st = { dir, from, target, mode, p: 0, dragU: 0, W, H, n, rapid: !!rapid, lifted: dir > 0 ? 1 : 0 };
       if (mode === 'none') return st;
 
       const wrap = document.createElement('div');
-      wrap.className = 'svt svt-' + mode;
+      wrap.className = `svt svt-${mode} ${dir > 0 ? 'svt-fwd' : 'svt-bwd'}`;
       wrap.setAttribute('aria-hidden', 'true');
       st.wrap = wrap;
 
-      if (mode === 'slide') {
-        const old = layer('svt-flat', host.snapshot(0), 0, R.width, H);
-        if (n === 2) old.appendChild(host.snapshot(1));
-        host.setSpread(target); host.render();
-        wrap.appendChild(old);
-        st.front = old;
-      } else if (n === 2) {
-        const lifted = dir > 0 ? 1 : 0;
-        const front = host.snapshot(lifted);
-        host.setSpread(target); host.render();
-        const back = host.snapshot(1 - lifted);
-        host.paint(1 - lifted, from);                 // the page that stays keeps its old content until covered
-        st.s = dir > 0 ? 1 : -1; st.spine = W;
-        build(wrap, front, back);
+      if (mode === 'leaf') {
+        const lifted = st.lifted, stay = 1 - lifted;
+        // Grab outgoing front page, build incoming back page on stay temporarily, then leave from/target aligned underneath.
+        const frontSnap = host.snapshot(lifted);
+        host.paint(stay, target);
+        const backSnap = host.snapshot(stay);
+        host.paint(stay, from);
+        host.paint(lifted, target);
+
+        const revealShade = div('svt-shade svt-cast-reveal');
+        const landShade = div('svt-shade svt-cast-land');
+        const flap = div('svt-flap');
+        const frontFace = div('svt-face svt-front', frontSnap);
+        const frontDim = div('svt-face-shade');
+        const frontEdge = div('svt-edge-shadow');
+        frontFace.append(frontDim, frontEdge);
+
+        const rearFace = div('svt-face svt-rear', backSnap);
+        const rearDim = div('svt-face-shade');
+        const rearEdge = div('svt-edge-shadow');
+        rearFace.append(rearDim, rearEdge);
+
+        flap.append(frontFace, rearFace);
+        wrap.append(revealShade, landShade, flap);
+
+        st.flap = flap;
+        st.revealShade = revealShade;
+        st.landShade = landShade;
+        st.frontDim = frontDim;
+        st.rearDim = rearDim;
+        st.frontEdge = frontEdge;
+        st.rearEdge = rearEdge;
       } else {
-        st.s = 1; st.spine = 0; st.reverse = dir < 0;
-        let front;
-        if (dir > 0) { front = host.snapshot(0); host.setSpread(target); host.render(); }
-        else { host.setSpread(target); host.render(); front = host.snapshot(0); host.setSpread(from); host.render(); }
-        build(wrap, front, null);
+        // Apple Books sheet glide / slide: forward drags/slides top page left to uncover target; backward glides target in from left.
+        let movingContent;
+        if (dir > 0) {
+          movingContent = div('svt-spread-pack');
+          movingContent.appendChild(host.snapshot(0));
+          if (n === 2) movingContent.appendChild(host.snapshot(1));
+          host.paint(0, target);
+          if (n === 2) host.paint(1, target);
+        } else {
+          host.paint(0, target);
+          if (n === 2) host.paint(1, target);
+          movingContent = div('svt-spread-pack');
+          movingContent.appendChild(host.snapshot(0));
+          if (n === 2) movingContent.appendChild(host.snapshot(1));
+          host.paint(0, from);
+          if (n === 2) host.paint(1, from);
+        }
+
+        const veil = div('svt-veil');
+        const flap = div('svt-flap svt-sheet-flap', movingContent);
+        const edge = div('svt-sheet-edge');
+        flap.appendChild(edge);
+        wrap.append(veil, flap);
+
+        st.veil = veil;
+        st.flap = flap;
+        st.edge = edge;
       }
+
       spread.appendChild(wrap);
       draw(0);
       return st;
     }
 
-    function build(wrap, front, back) {
-      const { W, H, s, spine } = st;
-      const left = s > 0 ? spine : spine - W;
-      st.under = layer('svt-under', null, left, W, H);
-      st.underShade = strip(st.under, 'svt-cast');
-      st.front = layer('svt-front', front, left, W, H);
-      st.frontShade = strip(st.front, 'svt-crease');
-      st.flapWrap = layer('svt-flapwrap', null, 0, W, H);
-      st.flap = layer('svt-flap', back, 0, W, H);
-      if (!back) st.flap.classList.add('svt-blank');
-      st.flapShade = strip(st.flap, 'svt-roll');
-      st.flapWrap.appendChild(st.flap);
-      wrap.append(st.under, st.front, st.flapWrap);
-    }
-
-    function draw(p) {
+    function draw(p, rawU) {
       if (!st) return;
-      st.p = p;
+      const clamped = Math.min(1, Math.max(0, p));
+      st.p = clamped;
+      st.dragU = rawU !== undefined ? rawU : clamped;
       if (st.mode === 'none') return;
-      if (st.mode === 'slide') {
-        st.front.style.transform = `translateX(${-st.dir * 34 * p}px)`;
-        st.front.style.opacity = String(1 - p);
+
+      if (st.mode === 'leaf') {
+        // Avoid sitting dead edge-on at exactly 90deg during manual drag pauses.
+        const q = Math.abs(clamped - 0.5) < 0.002 ? (clamped < 0.5 ? 0.498 : 0.502) : clamped;
+        const deg = -st.dir * 180 * q;
+        st.flap.style.transform = `rotateY(${deg.toFixed(3)}deg)`;
+
+        const sinP = Math.sin(Math.PI * q);
+        // Subtle directional shading purely via GPU opacity layers.
+        const revealOp = q < 0.72 ? (1 - q / 0.72) * 0.82 : 0;
+        const landOp = q > 0.34 ? Math.sin(Math.PI * ((q - 0.34) / 0.66)) * 0.78 : 0;
+        st.revealShade.style.opacity = revealOp.toFixed(3);
+        st.landShade.style.opacity = landOp.toFixed(3);
+
+        const frontOp = q < 0.5 ? Math.pow(q * 2, 1.25) * 0.92 : 0.92;
+        const rearOp = q > 0.5 ? Math.pow((1 - q) * 2, 1.25) * 0.88 : 0.88;
+        st.frontDim.style.opacity = frontOp.toFixed(3);
+        st.rearDim.style.opacity = rearOp.toFixed(3);
+
+        const edgeOp = Math.pow(sinP, 0.75);
+        st.frontEdge.style.opacity = (q <= 0.52 ? edgeOp : 0).toFixed(3);
+        st.rearEdge.style.opacity = (q >= 0.48 ? edgeOp : 0).toFixed(3);
         return;
       }
-      const { W, H, s } = st;
-      const q = st.reverse ? 1 - p : p;
-      const f = fold(W, H, st.cornerY, Math.min(0.9995, Math.max(0, q)), st.lift);
-      const page = [[0, 0], [W, 0], [W, H], [0, H]];
-      const toFront = pt => [s > 0 ? pt[0] : W - pt[0], pt[1]];
-      const toBack = pt => [s > 0 ? W - pt[0] : pt[0], pt[1]];
-      if (!f) {
-        st.front.style.clipPath = 'none';
-        st.flapWrap.style.visibility = st.under.style.visibility = 'hidden';
-        return;
-      }
-      st.flapWrap.style.visibility = st.under.style.visibility = 'visible';
-      const { m, n } = f;
-      const kept = clip(page, m, n, -1), folded = clip(page, m, n, 1);
-      st.front.style.clipPath = polyCss(kept.map(toFront));
-      st.under.style.clipPath = polyCss(folded.map(toFront));
-      st.flap.style.clipPath = polyCss(folded.map(toBack));
 
-      // back-of-leaf coordinates (u,v) -> spread coordinates, via the reflection across the fold
-      const screen = (u, v) => {
-        const x = s > 0 ? W - u : u;
-        const d = 2 * ((x - m[0]) * n[0] + (v - m[1]) * n[1]);
-        return [st.spine + s * (x - d * n[0]), v - d * n[1]];
-      };
-      const o = screen(0, 0), a = screen(1, 0), b = screen(0, 1);
-      st.flap.style.transform = `matrix(${a[0] - o[0]},${a[1] - o[1]},${b[0] - o[0]},${b[1] - o[1]},${o[0]},${o[1]})`;
-
-      const depth = Math.sin(Math.PI * Math.min(1, Math.max(0, q)));
-      const length = 2 * (W + H);
-      const nf = [s * n[0], n[1]], mf = toFront(m);
-      lay(st.underShade, mf, nf, 26 + W * 0.2 * depth, length, 0.25 + 0.75 * depth);
-      lay(st.frontShade, mf, [-nf[0], -nf[1]], 16 + W * 0.06 * depth, length, depth);
-      lay(st.flapShade, toBack(m), [-s * n[0], n[1]], 40 + W * 0.42 * depth, length, 0.35 + 0.65 * depth);
-      st.flapWrap.style.filter = `drop-shadow(${(-s * 10 * depth).toFixed(1)}px ${(4 * depth).toFixed(1)}px ${(6 + 16 * depth).toFixed(1)}px rgba(28,20,10,${(0.16 + 0.2 * depth).toFixed(2)}))`;
+      // Sheet / Slide mode (forward: 0% -> -100%; backward: -100% -> 0%)
+      const xPct = st.dir > 0 ? -clamped * 100 : (-1 + clamped) * 100;
+      st.flap.style.transform = `translate3d(${xPct.toFixed(3)}%, 0, 0)`;
+      const veilScale = st.mode === 'sheet' ? 1.0 : 0.85;
+      st.veil.style.opacity = ((st.dir > 0 ? 1 - clamped : clamped) * veilScale).toFixed(3);
+      st.edge.style.opacity = Math.sin(Math.PI * clamped).toFixed(3);
     }
 
-    // Finger position -> progress. The free corner follows the finger, a little ahead of it.
-    function drag(dx, dy) {
+    function drag(dx) {
       if (!st) return;
-      st.lift = Math.max(-st.H * 0.3, Math.min(st.H * 0.3, dy * 0.7));
       const travel = Math.max(0, -dx * st.dir);
-      draw(Math.min(0.985, st.mode === 'curl' ? travel / (st.W * (st.n === 2 ? 1.45 : 1.5)) : travel / (st.W * 0.7)));
+      const span = st.mode === 'leaf' ? st.W * 1.4 : st.W * 0.92;
+      const u = Math.min(0.992, travel / Math.max(120, span));
+      if (st.mode === 'leaf') {
+        const physical = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * u))) / Math.PI;
+        draw(0.55 * physical + 0.45 * u, u);
+      } else {
+        draw(u, u);
+      }
+    }
+
+    function finishDom(s0, commit) {
+      host.setSpread(commit ? s0.target : s0.from);
+      if (s0.mode === 'leaf') {
+        if (commit) {
+          host.paint(1 - s0.lifted, s0.target);
+          if (host.chrome) host.chrome();
+          else host.render();
+        } else {
+          host.paint(s0.lifted, s0.from);
+        }
+      } else if (s0.mode !== 'none') {
+        if (commit ? s0.dir < 0 : s0.dir > 0) host.render();
+        else if (host.chrome) host.chrome();
+        else host.render();
+      } else {
+        host.render();
+      }
+      s0.wrap?.remove();
     }
 
     function settle(commit, velocity) {
       if (!st) return;
       const s0 = st, from = s0.p, to = commit ? 1 : 0, span = Math.abs(to - from);
-      const full = s0.mode === 'curl' ? 560 : 180;
-      const boost = 1 + Math.min(2, Math.abs(velocity || 0));
-      const dur = s0.mode === 'none' ? 0 : Math.max(130, full * (0.35 + 0.65 * span) / boost);
+      const base = s0.mode === 'leaf'
+        ? (s0.rapid ? 250 : 410)
+        : (s0.mode === 'sheet' ? (s0.rapid ? 200 : 340) : (s0.rapid ? 170 : 260));
+      const boost = commit ? (1 + Math.min(1.6, Math.abs(velocity || 0) * 0.9)) : 1;
+      const dur = s0.mode === 'none'
+        ? 0
+        : Math.max(130, Math.round((commit ? base : Math.min(base, 260)) * (0.28 + 0.72 * span) / boost));
+
       const done = () => {
         if (st !== s0) return;
-        s0.wrap?.remove(); st = null; raf = 0;
-        host.setSpread(commit ? s0.target : s0.from);
-        host.render();
+        st = null; raf = 0;
+        finishDom(s0, commit);
         if (commit) host.committed();
       };
       s0.commit = commit;
       if (!dur) return done();
-      const t0 = performance.now(), lift0 = s0.lift;
-      // a tap starts from rest (ease in and out); a released drag is already moving (ease out only)
-      const ease = from < 0.03 ? t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) : t => 1 - Math.pow(1 - t, 2.6);
+
+      const t0 = performance.now();
+      const ease = !commit ? EASE_RETURN : (from < 0.03 ? (s0.mode === 'leaf' ? EASE_TAP_LEAF : EASE_TAP_SLIDE) : EASE_RELEASE);
       const tick = now => {
         if (st !== s0) return;
-        const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = ease(t);
-        s0.lift = lift0 * (1 - e);
-        draw(from + (to - from) * e);
+        const t = Math.min(1, Math.max(0, (now - t0) / dur));
+        draw(from + (to - from) * ease(t));
         if (t < 1) raf = requestAnimationFrame(tick); else done();
       };
       raf = requestAnimationFrame(tick);
@@ -12992,16 +13050,20 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       if (!st) return;
       cancelAnimationFrame(raf);
       const s0 = st;
-      s0.wrap?.remove(); st = null; raf = 0;
-      host.setSpread(s0.commit === false || s0.commit === undefined ? s0.from : s0.target);
-      host.render();
-      if (s0.commit) host.committed();
+      st = null; raf = 0;
+      const commit = s0.commit === true;
+      finishDom(s0, commit);
+      if (commit) host.committed();
     }
 
-    return { begin, draw, drag, settle, cancel, get active() { return !!st; }, get progress() { return st ? st.p : 0; } };
+    return {
+      begin, draw, drag, settle, cancel,
+      get active() { return !!st; },
+      get progress() { return st ? st.dragU : 0; }
+    };
   }
 
-  global.StudyVaultTurn = { create, fold, clip };
+  global.StudyVaultTurn = { create };
 })(window);
 
 /* Study Vault Reader core: one Book Mode for every subject.
@@ -13837,6 +13899,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     // ------------------------------------------------------------ navigation
     const turner = global.StudyVaultTurn.create({
       perSpread, getSpread: () => curSpread, setSpread: v => { curSpread = v; }, render: renderSpread,
+      chrome: () => updateChrome(allPages()),
       maxSpread: () => Math.max(0, Math.ceil(allPages().length / perSpread()) - 1),
       spreadEl: () => $('bookSpread'), animStyle: () => prefs().pageAnim,
       paint: (side, spread) => paintSide(side, allPages(), spread * perSpread() + side),
@@ -13854,8 +13917,9 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     function turnPage(delta) {
       if (!isBook || !L || !ready()) return;
       const dir = delta > 0 ? 1 : -1;
-      if (turner.active) turner.cancel();
-      if (turner.begin(dir)) turner.settle(true);
+      const rapid = turner.active;
+      if (rapid) turner.cancel();
+      if (turner.begin(dir, undefined, rapid)) turner.settle(true);
     }
     function goToPage(idx) { turner.cancel(); curSpread = Math.floor(Math.max(0, idx) / perSpread()); renderSpread(); anchorFromSpread(); }
     function jumpToPage(num) { if (!isBook || !L) return; finishLayoutNow(); goToPage(Math.min(allPages().length, Math.max(1, Math.round(Number(num) || 1))) - 1); }
@@ -14084,15 +14148,20 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
           try { spread.setPointerCapture(e.pointerId); } catch (x) {}
           global.getSelection().removeAllRanges();
         }
-        g.v = (e.clientX - g.lx) / Math.max(1, now - g.lt);
-        g.lx = e.clientX; g.lt = now;
+        const dt = now - g.lt;
+        if (dt >= 4) {
+          const instV = (e.clientX - g.lx) / dt;
+          g.v = g.v * 0.45 + instV * 0.55;
+          g.lx = e.clientX; g.lt = now;
+        }
         e.preventDefault();
         turner.drag(dx, dy);
       });
       const end = (e, cancelled) => {
         if (!g || e.pointerId !== g.id) return;
         if (g.drag) {
-          const v = -g.v * g.dir;
+          const stale = performance.now() - g.lt > 95;
+          const v = stale ? 0 : -g.v * g.dir;
           const commit = !cancelled && (v > 0.35 || (turner.progress > 0.2 && v > -0.25));
           swallowUntil = performance.now() + 380;
           turner.settle(commit, v);

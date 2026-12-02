@@ -800,29 +800,69 @@ html:not([data-sv-subject="cost-management"]) .book-page-flow .journal-cover { m
 .book-page-right .book-running-head > span:last-child { margin-left: auto; }
 .book-running-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
 
-html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-flap) { background: #FFFFFF; }
-html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-flap) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
-html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-flap) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
+html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: #FFFFFF; }
+html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
+html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
+html[data-theme="evening"] :is(.svt-face, .svt-spread-pack) { background: var(--cream); }
 
 .bk-busy { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; background: rgba(23,25,30,.86); color: #F5F0E6; font: 600 12.5px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; }
 
-/* ---------- page curl ---------- */
+/* ---------- page turn (Apple Books GPU-composited leaf & layered sheet glide) ---------- */
 .book-flip-sheet { display: none !important; }
-.svt { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; border-radius: inherit; }
-.svt-layer { position: absolute; top: 0; transform-origin: 0 0; overflow: hidden; }
-.svt-layer > .book-page-slot { width: 100%; height: 100%; box-sizing: border-box; display: flex !important; }
-.svt-front, .svt-flap { will-change: clip-path, transform; }
-.svt-flapwrap { left: 0 !important; width: 100% !important; height: 100% !important; overflow: visible; }
-.svt-flap { background: var(--cream); }
-.svt-flap.svt-blank { background: linear-gradient(90deg, #EFE7D6, #FBF7EE); }
-html[data-theme="evening"] .svt-flap.svt-blank { background: linear-gradient(90deg, #15181F, #20252F); }
-.svt-flat { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
-.svt-flat > .book-page-slot { height: 100%; }
-.svt-strip { position: absolute; left: 0; top: 0; transform-origin: 0 0; pointer-events: none; z-index: 8; }
-.svt-cast { background: linear-gradient(90deg, rgba(30,20,8,.44), rgba(30,20,8,.15) 34%, rgba(30,20,8,0)); }
-.svt-crease { background: linear-gradient(90deg, rgba(30,20,8,.22), rgba(30,20,8,0)); }
-.svt-roll { background: linear-gradient(90deg, rgba(40,28,12,.30), rgba(255,255,255,.62) 15%, rgba(255,255,255,.14) 42%, rgba(40,28,12,.10) 74%, rgba(40,28,12,0)); }
-html[data-theme="evening"] .svt-roll { background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(255,255,255,.14) 15%, rgba(255,255,255,.03) 42%, rgba(0,0,0,.2) 74%, rgba(0,0,0,0)); }
+.svt { position: absolute; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; border-radius: inherit; contain: layout style; }
+.svt-leaf { perspective: 4400px; }
+.svt-flap { position: absolute; top: 0; bottom: 0; will-change: transform; }
+.svt-leaf .svt-flap { width: 50%; transform-style: preserve-3d; z-index: 4; }
+.svt-leaf.svt-fwd .svt-flap { left: 50%; transform-origin: left center; }
+.svt-leaf.svt-bwd .svt-flap { left: 0; transform-origin: right center; }
+
+.svt-face { position: absolute; inset: 0; display: flex; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--cream); contain: layout style paint; }
+.svt-face > .book-page-slot { width: 100%; height: 100%; box-sizing: border-box; display: flex !important; }
+.svt-rear { transform: rotateY(180deg); }
+
+/* Center spine gutter crease anchored cleanly onto the hinged leaf */
+.svt-leaf.svt-fwd .svt-front::after,
+.svt-leaf.svt-bwd .svt-rear::after {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 20px; pointer-events: none; z-index: 5;
+  background: linear-gradient(90deg, rgba(40,28,16,.13), transparent);
+}
+.svt-leaf.svt-fwd .svt-rear::after,
+.svt-leaf.svt-bwd .svt-front::after {
+  content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 20px; pointer-events: none; z-index: 5;
+  background: linear-gradient(270deg, rgba(40,28,16,.13), transparent);
+}
+
+/* Composite directional shading scrims animated solely via opacity */
+.svt-face-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity; z-index: 6; }
+.svt-leaf.svt-fwd .svt-front .svt-face-shade { background: linear-gradient(90deg, rgba(24,18,10,.06), rgba(24,18,10,.20)); }
+.svt-leaf.svt-fwd .svt-rear .svt-face-shade  { background: linear-gradient(270deg, rgba(24,18,10,.05), rgba(24,18,10,.20)); }
+.svt-leaf.svt-bwd .svt-front .svt-face-shade { background: linear-gradient(270deg, rgba(24,18,10,.06), rgba(24,18,10,.20)); }
+.svt-leaf.svt-bwd .svt-rear .svt-face-shade  { background: linear-gradient(90deg, rgba(24,18,10,.05), rgba(24,18,10,.20)); }
+html[data-theme="evening"] .svt-face-shade { background: rgba(0,0,0,.32) !important; }
+
+/* Cast shadows on exposed and destination spread halves */
+.svt-shade { position: absolute; top: 0; bottom: 0; width: 50%; pointer-events: none; opacity: 0; will-change: opacity; z-index: 2; }
+.svt-leaf.svt-fwd .svt-cast-reveal { left: 50%; background: linear-gradient(90deg, rgba(28,20,10,.22), rgba(28,20,10,.06) 36%, transparent 74%); }
+.svt-leaf.svt-fwd .svt-cast-land   { left: 0;   background: linear-gradient(270deg, rgba(28,20,10,.18), rgba(28,20,10,.04) 38%, transparent 72%); }
+.svt-leaf.svt-bwd .svt-cast-reveal { left: 0;   background: linear-gradient(270deg, rgba(28,20,10,.22), rgba(28,20,10,.06) 36%, transparent 74%); }
+.svt-leaf.svt-bwd .svt-cast-land   { left: 50%; background: linear-gradient(90deg, rgba(28,20,10,.18), rgba(28,20,10,.04) 38%, transparent 72%); }
+html[data-theme="evening"] .svt-shade { filter: brightness(.7); }
+
+/* Thin soft fore-edge separation shadow without per-frame box-shadow or filter repaints */
+.svt-edge-shadow { position: absolute; top: 0; bottom: 0; width: 16px; pointer-events: none; opacity: 0; will-change: opacity; z-index: 7; }
+.svt-leaf.svt-fwd .svt-front .svt-edge-shadow,
+.svt-leaf.svt-bwd .svt-rear .svt-edge-shadow { right: 0; background: linear-gradient(270deg, rgba(24,18,10,.12), transparent); }
+.svt-leaf.svt-fwd .svt-rear .svt-edge-shadow,
+.svt-leaf.svt-bwd .svt-front .svt-edge-shadow { left: 0; background: linear-gradient(90deg, rgba(24,18,10,.12), transparent); }
+
+/* Single-page portrait glide & Slide preference */
+.svt-sheet-flap { inset: 0; overflow: visible; z-index: 4; }
+.svt-spread-pack { width: 100%; height: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--cream); contain: layout style paint; }
+.svt-spread-pack > .book-page-slot { height: 100%; box-sizing: border-box; display: flex !important; }
+.svt-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; will-change: opacity; background: rgba(20,16,12,.14); }
+html[data-theme="evening"] .svt-veil { background: rgba(0,0,0,.34); }
+.svt-sheet-edge { position: absolute; top: 0; bottom: 0; left: 100%; width: 26px; pointer-events: none; opacity: 0; will-change: opacity; background: linear-gradient(90deg, rgba(20,16,12,.18), rgba(20,16,12,.05) 45%, transparent); }
+html[data-theme="evening"] .svt-sheet-edge { background: linear-gradient(90deg, rgba(0,0,0,.44), rgba(0,0,0,.14) 45%, transparent); }
 
 /* ---------- image viewer ---------- */
 #journalReader img, #journal-content img, #mainContent img, .book-page-flow img { cursor: zoom-in; -webkit-user-drag: none; }
