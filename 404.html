@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelf Not Found · The Study Vault</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #17191E; color: #F5F0E6; font-family: Georgia, serif; }
+    .box { max-width: 480px; border: 2px solid #C4A46A; border-radius: 14px; padding: 34px 28px; text-align: center; background: #202C3C; }
+    a { display: inline-block; margin-top: 18px; padding: 12px 22px; background: #C4A46A; color: #17191E; text-decoration: none; border-radius: 8px; font-family: sans-serif; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1 style="margin-top:0;color:#C4A46A;">Shelf Not Found (404)</h1>
+    <p style="font-family:sans-serif;line-height:1.6;color:#D9D2C5;">The requested study volume could not be located at this path.</p>
+    <a href="./">Return to The Study Vault</a>
+  </div>
+  <script>
+    // Handle subpath fallback safely
+    (function(){
+      var a = document.querySelector('a');
+      var parts = location.pathname.split('/').filter(Boolean);
+      if (location.hostname.endsWith('github.io') && parts.length > 0) {
+        a.href = '/' + parts[0] + '/';
+      }
+    })();
+  </script>
+</body>
+</html>

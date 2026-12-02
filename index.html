@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Study Vault — Personal Academic Study Library</title>
+  <meta name="description" content="One library. Nine subjects. One place to master everything.">
+  <meta name="theme-color" content="#17191E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icons/vault-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/vendor/google-fonts.css">
+  <link rel="stylesheet" href="./assets/css/library.css">
+  <link rel="stylesheet" href="./assets/css/responsive.css">
+</head>
+<body>
+  <header class="vault-topbar">
+    <a class="vault-brand" href="./index.html">
+      <div class="vault-crest" aria-hidden="true">SV</div>
+      <div>
+        <span class="vault-brand-name">THE STUDY VAULT</span>
+        <span class="vault-brand-sub">PERSONAL ACADEMIC LIBRARY</span>
+      </div>
+    </a>
+    <nav class="vault-nav" aria-label="Library navigation">
+      <a class="nav-pill active" href="#top" data-nav-filter="all" data-scroll-to="top">Home</a>
+      <button type="button" class="nav-pill" data-nav-filter="all" data-scroll-to="library-shelves">My Subjects</button>
+      <a class="nav-pill" href="#continue-studying-box" id="nav-continue-link">Continue Studying</a>
+      <button type="button" class="nav-pill" data-nav-filter="fav" data-scroll-to="library-shelves">Favourites</button>
+      <button type="button" class="nav-pill" data-nav-filter="recent" data-scroll-to="library-shelves">Recently Opened</button>
+      <a class="nav-pill" href="#learning-progress-dashboard">Learning Progress</a>
+    </nav>
+  </header>
+
+  <main class="vault-main" id="top">
+    <!-- Hero Section -->
+    <section class="vault-hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-kicker">Your Personal Study Library</div>
+          <h1 class="hero-title">Everything you study, beautifully organised.</h1>
+          <p class="hero-tagline">One library. Nine subjects. One place to master everything.</p>
+          <div class="hero-actions">
+            <a class="btn-gold" id="btn-hero-continue" href="./subjects/cost-management/index.html">Open Study Journal →</a>
+            <a class="btn-outline-light" href="#library-shelves">Browse 9 Shelves</a>
+          </div>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat-tile"><div class="stat-num">9</div><div class="stat-lbl">Subject Slots</div></div>
+          <div class="stat-tile"><div class="stat-num">2</div><div class="stat-lbl">Available Journals</div></div>
+          <div class="stat-tile"><div class="stat-num">7</div><div class="stat-lbl">Coming Soon Shelves</div></div>
+          <div class="stat-tile"><div class="stat-num">—</div><div class="stat-lbl">Not Yet Started</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continue Studying Banner (shown only when actual saved progress exists) -->
+    <section class="continue-card" id="continue-studying-box" hidden></section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="toolbar-panel" id="library-shelves" aria-label="Search and filter subjects">
+      <div class="toolbar-row">
+        <input type="search" class="search-box" id="vault-search-input" placeholder="Filter subjects by title, category or topic (e.g. Costing, EOQ, Operations)…">
+        <button type="button" class="btn-purple" id="btn-deep-search">Search Inside Journals</button>
+      </div>
+      <div class="toolbar-row" style="margin-top:10px;">
+        <button type="button" class="filter-chip active" data-nav-filter="all">All 9 Shelves</button>
+        <button type="button" class="filter-chip" data-nav-filter="available">Available Journals</button>
+        <button type="button" class="filter-chip" data-nav-filter="soon">Coming Soon</button>
+        <button type="button" class="filter-chip" data-nav-filter="fav">Favourites ★</button>
+        <button type="button" class="filter-chip" data-nav-filter="recent">Recently Opened</button>
+      </div>
+      <div class="deep-search-box" id="deep-search-box" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:13.5px;color:var(--purple);">Cross-Subject Section Search (Loaded On Demand)</strong>
+          <button type="button" class="filter-chip" id="btn-close-deep" style="min-height:38px;padding:4px 12px;">Close</button>
+        </div>
+        <div class="deep-search-list" id="deep-search-list"></div>
+      </div>
+    </section>
+
+    <!-- Nine-Subject Shelf Grid -->
+    <div class="section-head">
+      <h2>Subject Shelves</h2>
+      <span style="font-family:var(--font-ui);font-size:13px;color:var(--muted);">Each journal opens independently — only the selected subject loads.</span>
+    </div>
+    <section class="subjects-grid" id="subjects-grid" aria-live="polite"></section>
+
+    <!-- Learning Progress Dashboard & Local Backup -->
+    <section class="dashboard-panel" id="learning-progress-dashboard">
+      <div class="section-head" style="margin-top:0;">
+        <h2>Learning Progress &amp; Local Backup</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="filter-chip" id="btn-vault-export">Export Vault Backup JSON</button>
+          <label class="filter-chip" style="display:inline-flex;align-items:center;cursor:pointer;">
+            Import Backup JSON <input type="file" id="inp-vault-import" accept="application/json" style="display:none;">
+          </label>
+        </div>
+      </div>
+      <div class="dash-grid" id="dash-subject-list"></div>
+      <div id="vault-backup-msg" class="note-box" hidden></div>
+      <div class="note-box">
+        <strong>Device-Local Storage Notice:</strong> All reading positions, favourites, flashcards, and progress summaries (<code>studyvault:progress:v1:&lt;subject-id&gt;</code>) are stored privately inside this browser's <code>localStorage</code>. Static GitHub Pages hosting has no backend server, so progress does not automatically sync across separate devices—use <strong>Export Vault Backup JSON</strong> above to transfer progress between your Samsung Galaxy Tab S9 FE+ and desktop browser.
+      </div>
+    </section>
+  </main>
+
+  <footer class="vault-footer">
+    The Study Vault · Static Multi-Subject Academic Library · Optimised for Samsung Galaxy Tab S9 FE+ &amp; GitHub Pages
+  </footer>
+
+  <script src="./assets/js/progress.js" defer></script>
+  <script src="./assets/js/subjects.js" defer></script>
+  <script src="./assets/js/library.js" defer></script>
+</body>
+</html>

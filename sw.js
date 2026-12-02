@@ -1,0 +1,40 @@
+/* Optional lightweight Service Worker for The Study Vault.
+   Caches ONLY the central library shell automatically.
+   Subject journals (~5–8 MB each) are NEVER auto-cached; they are cached ONLY on user click. */
+const SHELL_CACHE = 'study-vault-shell-v1';
+const SHELL_ASSETS = [
+  './',
+  './index.html',
+  './subjects.json',
+  './manifest.webmanifest',
+  './assets/css/library.css',
+  './assets/css/responsive.css',
+  './assets/js/progress.js',
+  './assets/js/subjects.js',
+  './assets/js/library.js',
+  './assets/icons/vault-icon.svg'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached;
+      return fetch(event.request);
+    })
+  );
+});

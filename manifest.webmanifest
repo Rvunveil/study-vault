@@ -1,0 +1,18 @@
+{
+  "name": "The Study Vault",
+  "short_name": "Study Vault",
+  "description": "Personal executive digital university library for nine academic study journals.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#17191E",
+  "theme_color": "#17191E",
+  "icons": [
+    {
+      "src": "assets/icons/vault-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<svg viewBox="0 0 480 280" width="480" height="280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="og1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141F26"/><stop offset="100%" stop-color="#1E3A46"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#og1)"/>
+  <rect x="14" y="14" width="452" height="252" rx="8" fill="none" stroke="#5FB3C2" stroke-opacity="0.45" stroke-width="1.2"/>
+  <!-- Abstract PERT/CPM nodes & EOQ curve -->
+  <g stroke="#5FB3C2" stroke-opacity="0.45" stroke-width="1.6" fill="none">
+    <line x1="270" y1="140" x2="325" y2="85"/><line x1="270" y1="140" x2="325" y2="195"/>
+    <line x1="345" y1="85" x2="405" y2="140"/><line x1="345" y1="195" x2="405" y2="140"/>
+  </g>
+  <circle cx="270" cy="140" r="14" fill="#202C3C" stroke="#C4A46A" stroke-width="2"/>
+  <circle cx="335" cy="85" r="14" fill="#702638" stroke="#C4A46A" stroke-width="2"/>
+  <circle cx="335" cy="195" r="14" fill="#202C3C" stroke="#5FB3C2" stroke-width="2"/>
+  <circle cx="405" cy="140" r="14" fill="#702638" stroke="#C4A46A" stroke-width="2"/>
+  <rect x="38" y="42" width="46" height="46" rx="8" fill="rgba(95,179,194,0.14)" stroke="#5FB3C2"/>
+  <text x="61" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#8CD7E3">OM</text>
+  <text x="38" y="128" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#8CD7E3">VOLUME II · OPERATIONS</text>
+  <text x="38" y="162" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#FCFAF5">Operations</text>
+  <text x="38" y="192" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#FCFAF5">Management</text>
+  <text x="38" y="228" font-family="sans-serif" font-size="12" fill="#B8C8D0">6 Must-Do Cases · 30 Formulas · Route A &amp; B</text>
+</svg>

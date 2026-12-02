@@ -1,0 +1,27 @@
+/* Galaxy Tab S9 FE+ Landscape (2560x1600 / CSS ~1280x800), Portrait (~800x1280), Mobile */
+@media (max-width: 1080px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .subjects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .vault-topbar {
+    padding: 8px 12px;
+  }
+  .vault-main {
+    padding: 16px 12px 48px;
+  }
+  .vault-hero {
+    padding: 24px 18px;
+  }
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

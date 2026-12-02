@@ -1,0 +1,16 @@
+{
+  "id": "subject-03",
+  "slot": 3,
+  "title": "Your New Subject Title",
+  "category": "Category Name",
+  "description": "Concise 1-2 line overview of topics covered in this study journal.",
+  "path": "subjects/subject-03/",
+  "status": "available",
+  "cover": "assets/images/subject-covers/slot-03.svg",
+  "accent": "#702638",
+  "icon": "book",
+  "tags": [
+    "Tag1",
+    "Tag2"
+  ]
+}
