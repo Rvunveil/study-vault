@@ -1,3 +1,16 @@
+# Study Vault Reader report
+
+## Shared reader update (v3, 3 December 2026)
+
+- One Book Mode for Operations Management, Macroeconomics, Cost & Management and template-based subjects. Sources are in this folder; run `python tools\book-engine\build.py`.
+- Own page-curl module (no third-party library), swipe and edge tap, image viewer, Focus Mode with no controls and a green edge when the timer ends.
+- Last full run: 213 of 213 checks passed (`test_reader.py`, desktop Chrome, emulated tablet). A drag-release bug on touch was fixed **after** that run; the full run was then stopped at the owner's request, so the fix is unverified.
+- Not tested on a physical tablet, S Pen, Samsung Internet or Firefox. No new proof PDF or ZIP was produced for v3.
+
+The sections below describe the earlier v2 work.
+
+---
+
 # Executive Costing Journal: Book Mode report (Book Engine v2, 3 December 2026)
 
 All testing was done in desktop Chrome with emulated Galaxy Tab S9 FE+ viewports. **Nothing was tested on a physical tablet, Android Chrome, Samsung Internet, Firefox or with a real S Pen.**
