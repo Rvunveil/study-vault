@@ -1871,6 +1871,20 @@ table.acct-table tr.total-row td {
   --table-pad-x: 13px;
   --table-font: 15px;
   --chap-pad: 28px;
+  --supp-size: 16px;
+  --caption-size: 13.5px;
+  --badge-size: 11px;
+  --pink-size: 19px;
+  --pink-lh: 1.48;
+  --pink-hw-mult: 1.12;
+  --img-std-max-h: 340px;
+  --img-wide-max-h: 280px;
+  --img-port-max-h: 380px;
+  --diagram-max-h: 340px;
+  --book-img-max-h: 240px;
+  --book-wide-max-h: 205px;
+  --book-port-max-h: 265px;
+  --book-diagram-max-h: 235px;
   --hw-body-font: 'Lora', Georgia, serif;
   --hw-head-font: 'DM Serif Display', serif;
   --hw-sub-font: 'Inter', sans-serif;
@@ -2231,15 +2245,80 @@ body.book-mode-active .book-bottom-bar { left: 0 !important; }
 .chapter-body h1.sec-h1 { margin: var(--h1-mt) 0 calc(var(--p-gap) * 0.9); }
 .chapter-body h2.sec-h2 { margin: var(--h2-mt) 0 calc(var(--p-gap) * 0.8); }
 .chapter-body h3.sec-h3 { margin: var(--h3-mt) 0 calc(var(--p-gap) * 0.55); }
-.formula-block-group { margin: calc(var(--p-gap) * 0.9) 0 calc(var(--p-gap) * 1.15); }
+.formula-block-group { margin: calc(var(--p-gap) * 0.9) 0 calc(var(--p-gap) * 1.15); break-inside: avoid; }
 .formula-panel { padding: var(--box-pad-y) var(--box-pad-x); margin: var(--p-gap) 0; }
-.pink-memory-trick { padding: calc(var(--box-pad-y) * 0.88) var(--box-pad-x); }
+.pink-memory-trick {
+  padding: calc(var(--box-pad-y) * 0.85) var(--box-pad-x);
+  font-size: calc(var(--body-size) * var(--hw-size-mult));
+  line-height: var(--pink-lh);
+}
+.pink-memory-label {
+  font-size: var(--badge-size);
+  margin-right: 8px;
+}
+.pink-memory-text {
+  font-family: var(--hw-note-font);
+  font-size: calc(var(--body-size) * var(--pink-hw-mult));
+  line-height: var(--pink-lh);
+}
+.handwritten-note {
+  font-family: var(--hw-note-font);
+  font-size: calc(var(--body-size) * var(--pink-hw-mult));
+  line-height: var(--pink-lh);
+}
 .kpi-callout { padding: calc(var(--box-pad-y) * 0.8) var(--box-pad-x); margin: calc(var(--p-gap) * 0.7) 0 var(--p-gap); }
 .ai-visual-card, .ai-study-hook, .editorial-diagram {
   padding: var(--box-pad-y) var(--box-pad-x);
   margin: calc(var(--p-gap) * 1.2) 0;
 }
+.ai-badge { font-size: var(--badge-size); }
+.v-explanation,
+.ai-hook-body,
+.ai-hook-header .ai-hook-title,
+.ai-hook-body .quiz-option-btn {
+  font-size: var(--supp-size);
+  line-height: var(--body-lh);
+}
+.ai-hook-body p { font-size: inherit; line-height: inherit; margin: 0 0 calc(var(--p-gap) * 0.7); }
 .orig-figure { padding: var(--box-pad-y); margin: var(--p-gap) 0; }
+.orig-figure figcaption,
+.editorial-diagram-sub {
+  font-size: var(--caption-size);
+  line-height: 1.42;
+}
+/* Unified Responsive Images & Diagrams (Scroll Mode) */
+.orig-figure img,
+.ai-visual-img-wrap img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: var(--img-std-max-h);
+  object-fit: contain;
+  border-radius: 8px;
+}
+.orig-figure img[data-img-role="wide"],
+.ai-visual-img-wrap img[data-img-role="wide"] {
+  max-height: var(--img-wide-max-h);
+}
+.orig-figure img[data-img-role="portrait"],
+.ai-visual-img-wrap img[data-img-role="portrait"] {
+  max-height: var(--img-port-max-h);
+  max-width: min(100%, 440px);
+}
+.svg-scroll svg {
+  max-width: 100%;
+  max-height: var(--diagram-max-h);
+  width: auto;
+  height: auto;
+}
+/* Lab Supplementary Panels & Pink Cards follow reading scale */
+.lab-body { font-size: var(--supp-size); line-height: var(--body-lh); }
+.lab-body .formula-lab-card { padding: var(--box-pad-y) var(--box-pad-x); }
+.lab-body .formula-lab-card p,
+.lab-body .formula-lab-card .lab-exam-note,
+.lab-body .quiz-option-btn { font-size: var(--supp-size); line-height: var(--body-lh); }
 .table-wrap { margin: var(--p-gap) 0 calc(var(--p-gap) * 1.35); }
 table.acct-table { font-size: var(--table-font); }
 table.acct-table thead th, table.acct-table td {
@@ -2247,6 +2326,9 @@ table.acct-table thead th, table.acct-table td {
 }
 
 /* ==================== HANDWRITING MODE STYLES (3 PERSONALITIES) ==================== */
+body[data-hw="off"] {
+  --pink-hw-mult: 1.14;
+}
 body[data-hw="focus"] {
   --hw-body-font: 'Patrick Hand', 'Kalam', 'Lora', sans-serif;
   --hw-head-font: 'Patrick Hand', 'Kalam', sans-serif;
@@ -2255,6 +2337,7 @@ body[data-hw="focus"] {
   --hw-track: 0.014em;
   --hw-word-gap: 0.04em;
   --hw-size-mult: 1.04;
+  --pink-hw-mult: 1.05;
 }
 body[data-hw="notebook"] {
   --hw-body-font: 'Kalam', 'Patrick Hand', 'Lora', sans-serif;
@@ -2264,6 +2347,7 @@ body[data-hw="notebook"] {
   --hw-track: 0.004em;
   --hw-word-gap: 0.015em;
   --hw-size-mult: 1;
+  --pink-hw-mult: 1.03;
 }
 body[data-hw="studygram"] {
   --hw-body-font: 'Caveat', 'Kalam', 'Lora', cursive;
@@ -2273,9 +2357,10 @@ body[data-hw="studygram"] {
   --hw-track: 0.01em;
   --hw-word-gap: 0.03em;
   --hw-size-mult: 1.16;
+  --pink-hw-mult: 1.14;
 }
 
-/* Apply to ALL academic content inside chapters & book flow, shielding KaTeX, code, technical controls */
+/* Apply to ALL academic content inside chapters, book flow, pink hooks & purple supplementary notes */
 body:not([data-hw="off"]) .chapter-section,
 body:not([data-hw="off"]) .book-page-flow,
 body:not([data-hw="off"]) .chapter-body p,
@@ -2288,10 +2373,12 @@ body:not([data-hw="off"]) .book-page-flow blockquote,
 body:not([data-hw="off"]) .book-page-flow figcaption,
 body:not([data-hw="off"]) .v-explanation,
 body:not([data-hw="off"]) .ai-hook-body,
-body:not([data-hw="off"]) .ai-hook-header strong,
+body:not([data-hw="off"]) .ai-hook-header .ai-hook-title,
 body:not([data-hw="off"]) .editorial-diagram-sub,
-body:not([data-hw="off"]) .journal-cover .cover-subtitle {
-  font-family: var(--hw-body-font) !important;
+body:not([data-hw="off"]) .journal-cover .cover-subtitle,
+body:not([data-hw="off"]) .lab-body .formula-lab-card p,
+body:not([data-hw="off"]) .lab-body .lab-exam-note {
+  font-family: var(--hw-body-font);
   letter-spacing: var(--hw-track);
   word-spacing: var(--hw-word-gap);
 }
@@ -2303,22 +2390,22 @@ body:not([data-hw="off"]) .chapter-header h1,
 body:not([data-hw="off"]) .journal-cover .cover-title,
 body:not([data-hw="off"]) .editorial-diagram-title,
 body:not([data-hw="off"]) .kpi-callout {
-  font-family: var(--hw-head-font) !important;
+  font-family: var(--hw-head-font);
   letter-spacing: var(--hw-track);
 }
 body:not([data-hw="off"]) .chapter-body h3.sec-h3,
 body:not([data-hw="off"]) .book-page-flow h3.sec-h3 {
-  font-family: var(--hw-sub-font) !important;
+  font-family: var(--hw-sub-font);
   font-size: 1.14em;
 }
 body:not([data-hw="off"]) table.acct-table,
 body:not([data-hw="off"]) table.acct-table th,
 body:not([data-hw="off"]) table.acct-table td {
-  font-family: var(--hw-body-font) !important;
+  font-family: var(--hw-body-font);
 }
-body:not([data-hw="off"]) .pink-memory-text,
-body:not([data-hw="off"]) .handwritten-note {
-  font-family: var(--hw-note-font) !important;
+.pink-memory-text,
+.handwritten-note {
+  font-family: var(--hw-note-font);
 }
 
 /* Visual personality distinctions per mode */
@@ -2625,11 +2712,27 @@ body.book-mode-active .sidebar { transform: translateX(-100%); box-shadow: var(-
 }
 [data-theme="evening"] .book-page-flow h3.sec-h3 { color: #E28B9E; }
 .book-page-flow .orig-figure img,
-.book-page-flow .ai-visual-img-wrap img,
+.book-page-flow .ai-visual-img-wrap img {
+  max-height: var(--book-img-max-h);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.book-page-flow .orig-figure img[data-img-role="wide"],
+.book-page-flow .ai-visual-img-wrap img[data-img-role="wide"] {
+  max-height: var(--book-wide-max-h);
+}
+.book-page-flow .orig-figure img[data-img-role="portrait"],
+.book-page-flow .ai-visual-img-wrap img[data-img-role="portrait"] {
+  max-height: var(--book-port-max-h);
+  max-width: min(100%, 340px);
+}
 .book-page-flow .svg-scroll svg {
-  max-height: 205px;
+  max-height: var(--book-diagram-max-h);
   width: auto;
   max-width: 100%;
+  height: auto;
 }
 .book-verso-break {
   height: 100%;
@@ -3254,7 +3357,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Remember this: Avoidable vs Unavoidable Fixed Cost Test</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Remember this: Avoidable vs Unavoidable Fixed Cost Test</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q1_1" onclick="toggleInlineHook('ih_q1_1', this)">Practise / Recall</button>
       </div>
@@ -3476,7 +3579,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Practise this formula: P/V Ratio Quick Check</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Practise this formula: P/V Ratio Quick Check</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q1_2" onclick="toggleInlineHook('ih_q1_2', this)">Practise / Recall</button>
       </div>
@@ -3609,7 +3712,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Quick recall: Reading the P/V Chart Coordinates</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Quick recall: Reading the P/V Chart Coordinates</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q1_3" onclick="toggleInlineHook('ih_q1_3', this)">Practise / Recall</button>
       </div>
@@ -3895,7 +3998,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Common mistake: 10% Price Cut ≠ 10% Volume Target!</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Common mistake: 10% Price Cut ≠ 10% Volume Target!</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q1_4" onclick="toggleInlineHook('ih_q1_4', this)">Practise / Recall</button>
       </div>
@@ -3994,7 +4097,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Apply this concept: Mix Shift Leverage (40:40:20 → 40:50:10)</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Apply this concept: Mix Shift Leverage (40:40:20 → 40:50:10)</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q1_5" onclick="toggleInlineHook('ih_q1_5', this)">Practise / Recall</button>
       </div>
@@ -4542,7 +4645,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Quick recall: Three A&#x27;s of Overhead Costing</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Quick recall: Three A&#x27;s of Overhead Costing</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q2_1" onclick="toggleInlineHook('ih_q2_1', this)">Practise / Recall</button>
       </div>
@@ -4868,7 +4971,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Practise this formula: Solving Reciprocal Service Equations</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Practise this formula: Solving Reciprocal Service Equations</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q2_2" onclick="toggleInlineHook('ih_q2_2', this)">Practise / Recall</button>
       </div>
@@ -5071,7 +5174,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Common mistake: Match the Rate to the Dominant Driver</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Common mistake: Match the Rate to the Dominant Driver</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q2_3" onclick="toggleInlineHook('ih_q2_3', this)">Practise / Recall</button>
       </div>
@@ -5189,7 +5292,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Test yourself: Job J-117 Cost Build-Up Check</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Test yourself: Job J-117 Cost Build-Up Check</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q2_4" onclick="toggleInlineHook('ih_q2_4', this)">Practise / Recall</button>
       </div>
@@ -5663,7 +5766,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Remember this: Scale Standard Input to Actual Output FIRST!</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Remember this: Scale Standard Input to Actual Output FIRST!</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q3_1" onclick="toggleInlineHook('ih_q3_1', this)">Practise / Recall</button>
       </div>
@@ -5824,7 +5927,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Common mistake: Outer Multiplier Rule: AQ vs SP</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Common mistake: Outer Multiplier Rule: AQ vs SP</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q3_2" onclick="toggleInlineHook('ih_q3_2', this)">Practise / Recall</button>
       </div>
@@ -6108,7 +6211,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Practise this formula: Two Ways to Verify MYV = ₹1,36,000 A</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Practise this formula: Two Ways to Verify MYV = ₹1,36,000 A</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q3_3" onclick="toggleInlineHook('ih_q3_3', this)">Practise / Recall</button>
       </div>
@@ -6669,7 +6772,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Practise this formula: Collections First, Cash Budget Second</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Practise this formula: Collections First, Cash Budget Second</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q4_1" onclick="toggleInlineHook('ih_q4_1', this)">Practise / Recall</button>
       </div>
@@ -6970,7 +7073,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Common mistake: Minimum Cash Floor + ₹1L Multiple Rounding</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Common mistake: Minimum Cash Floor + ₹1L Multiple Rounding</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q4_2" onclick="toggleInlineHook('ih_q4_2', this)">Practise / Recall</button>
       </div>
@@ -7333,7 +7436,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Remember this: P&amp;L Accrual vs Cash Budget Flow</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Remember this: P&amp;L Accrual vs Cash Budget Flow</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q4_3" onclick="toggleInlineHook('ih_q4_3', this)">Practise / Recall</button>
       </div>
@@ -7576,7 +7679,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Practise this formula: ΔProfit ÷ ΔSales Eliminates Fixed Cost</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Practise this formula: ΔProfit ÷ ΔSales Eliminates Fixed Cost</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q5_1" onclick="toggleInlineHook('ih_q5_1', this)">Practise / Recall</button>
       </div>
@@ -7971,7 +8074,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Common mistake: The 10% Price-Cut Double Trap</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Common mistake: The 10% Price-Cut Double Trap</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q5_2" onclick="toggleInlineHook('ih_q5_2', this)">Practise / Recall</button>
       </div>
@@ -8193,7 +8296,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Test yourself: Interactive Check — Kaveri Handloom (5 Questions)</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Test yourself: Interactive Check — Kaveri Handloom (5 Questions)</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q5_3" onclick="toggleInlineHook('ih_q5_3', this)">Practise / Recall</button>
       </div>
@@ -8212,7 +8315,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Interactive 5-Question Quick Revision Check (Q5)</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Interactive 5-Question Quick Revision Check (Q5)</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="i5q_5" onclick="toggleInlineHook('5q_5', this)">Open 5 Questions</button>
       </div>
@@ -8367,7 +8470,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Common mistake: 2,000 Productive Hours (Not 2,250!)</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Common mistake: 2,000 Productive Hours (Not 2,250!)</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q6_1" onclick="toggleInlineHook('ih_q6_1', this)">Practise / Recall</button>
       </div>
@@ -8631,7 +8734,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Apply this concept: Split ₹860 MHR: ₹660 Fixed + ₹200 Variable</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Apply this concept: Split ₹860 MHR: ₹660 Fixed + ₹200 Variable</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q6_2" onclick="toggleInlineHook('ih_q6_2', this)">Practise / Recall</button>
       </div>
@@ -8928,7 +9031,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Test yourself: Interactive Check — Hosur CNC Works (5 Questions)</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Test yourself: Interactive Check — Hosur CNC Works (5 Questions)</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="hb_ih_q6_3" onclick="toggleInlineHook('ih_q6_3', this)">Practise / Recall</button>
       </div>
@@ -8947,7 +9050,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <div class="ai-hook-header">
         <div>
           <span class="ai-badge">AI STUDY AID — NOT IN ORIGINAL NOTES</span>
-          <strong style="margin-left:8px;font-family:Inter,sans-serif;font-size:14px;">Interactive 5-Question Quick Revision Check (Q6)</strong>
+          <strong class="ai-hook-title" style="margin-left:8px;">Interactive 5-Question Quick Revision Check (Q6)</strong>
         </div>
         <button type="button" class="ai-hook-btn" aria-expanded="false" aria-controls="i5q_6" onclick="toggleInlineHook('5q_6', this)">Open 5 Questions</button>
       </div>
@@ -9440,7 +9543,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
           <p style="margin:6px 0;color:var(--adv);"><strong>Common Exam Mistake:</strong> ${f.commonMistake}</p>
           <div style="background:var(--lavender);border:1px solid var(--purple-border);border-radius:8px;padding:8px 12px;margin-top:8px;">
             <span class="ai-badge">AI STUDY AID — EXAM NOTE</span>
-            <div style="margin-top:4px;font-size:13.5px;">${f.aiHook}</div>
+            <div class="lab-exam-note" style="margin-top:4px;">${f.aiHook}</div>
           </div>
         </div>
       `).join("");
@@ -9956,6 +10059,51 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     } catch (e) {}
   }
 
+  function updateResponsiveImageTokens(flowH, softCapH) {
+    const root = document.documentElement;
+    const sz = Math.min(26, Math.max(11, Math.round(rPrefs.fontSize)));
+    const ratio = (sz - 11) / (26 - 11);
+    const vh = Math.max(480, window.innerHeight || 800);
+
+    // Scroll Mode proportional image scaling (11px compact -> ~215px, 26px spacious -> ~410px, viewport capped)
+    const stdScroll = Math.round(Math.min(vh * 0.48, 215 + ratio * 195));
+    const wideScroll = Math.round(Math.min(vh * 0.42, stdScroll * 0.85));
+    const portScroll = Math.round(Math.min(vh * 0.56, stdScroll * 1.14));
+    const diagScroll = Math.round(Math.min(vh * 0.48, 205 + ratio * 180));
+    root.style.setProperty("--img-std-max-h", stdScroll + "px");
+    root.style.setProperty("--img-wide-max-h", wideScroll + "px");
+    root.style.setProperty("--img-port-max-h", portScroll + "px");
+    root.style.setProperty("--diagram-max-h", diagScroll + "px");
+
+    // Book Mode density & page-height aware image scaling
+    if (flowH && softCapH) {
+      const baseFrac = rPrefs.bookDensity === "relaxed" ? 0.44 : (rPrefs.bookDensity === "balanced" ? 0.36 : 0.27);
+      const szAdjust = (ratio - 0.45) * 28;
+      const bStd = Math.round(Math.max(135, Math.min(softCapH - 86, flowH * baseFrac + szAdjust)));
+      const bWide = Math.round(Math.max(118, bStd * 0.86));
+      const bPort = Math.round(Math.max(145, Math.min(softCapH - 72, bStd * 1.12)));
+      const bDiag = Math.round(Math.max(135, Math.min(softCapH - 76, bStd * 0.96)));
+      root.style.setProperty("--book-img-max-h", bStd + "px");
+      root.style.setProperty("--book-wide-max-h", bWide + "px");
+      root.style.setProperty("--book-port-max-h", bPort + "px");
+      root.style.setProperty("--book-diagram-max-h", bDiag + "px");
+    }
+  }
+
+  function classifyImages() {
+    document.querySelectorAll("#journalReader img").forEach(im => {
+      const applyRole = () => {
+        if (!im.naturalWidth || !im.naturalHeight) return;
+        const ar = im.naturalWidth / im.naturalHeight;
+        if (ar >= 1.55) im.setAttribute("data-img-role", "wide");
+        else if (ar <= 0.85) im.setAttribute("data-img-role", "portrait");
+        else im.setAttribute("data-img-role", "standard");
+      };
+      if (im.complete) applyRole();
+      else im.addEventListener("load", () => { applyRole(); scheduleBookRepaginate(); }, { once: true });
+    });
+  }
+
   function applyTypographyAndDensity() {
     const sz = Math.min(26, Math.max(11, Math.round(rPrefs.fontSize)));
     rPrefs.fontSize = sz;
@@ -9976,6 +10124,11 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     root.style.setProperty("--table-pad-x", (7.5 + ratio * 10.5).toFixed(1) + "px");
     root.style.setProperty("--table-font", Math.max(10.5, sz * 0.88).toFixed(1) + "px");
     root.style.setProperty("--chap-pad", (15 + ratio * 23).toFixed(1) + "px");
+    root.style.setProperty("--supp-size", Math.max(10.5, sz * 0.90).toFixed(1) + "px");
+    root.style.setProperty("--caption-size", Math.max(10.0, sz * 0.80).toFixed(1) + "px");
+    root.style.setProperty("--badge-size", Math.max(9.5, Math.min(13.5, 9.2 + ratio * 4.0)).toFixed(1) + "px");
+    root.style.setProperty("--pink-lh", Math.max(1.26, Number((lh * 0.90).toFixed(2))).toString());
+    updateResponsiveImageTokens();
 
     const hwAttr = rPrefs.hwEnabled ? rPrefs.hwStyle : "off";
     document.body.setAttribute("data-hw", hwAttr);
@@ -10265,6 +10418,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       ? Math.min(flowH * densityMult, Math.max(300, flowH - 84))
       : Math.floor(flowH * densityMult);
     const splitMaxH = Math.max(240, softCapH);
+    updateResponsiveImageTokens(flowH, softCapH);
 
     measureCol.style.width = flowW + "px";
     measureCol.innerHTML = "";
@@ -10499,22 +10653,31 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       }
 
       // Keep-with-next rule: keep headings attached to their following paragraph or visual/formula card
+      const isVisualOrCardEl = el => !!(el && el.classList && (
+        el.classList.contains("ai-visual-card") ||
+        el.classList.contains("orig-figure") ||
+        el.classList.contains("editorial-diagram") ||
+        el.classList.contains("formula-block-group") ||
+        el.classList.contains("formula-panel") ||
+        el.classList.contains("kpi-callout")
+      ));
       const nextB = finalBlocks[i + 1];
       let keepWithNextExtra = 0;
       if (b.isHeading && nextB && nextB.chap === b.chap) {
-        const isVisualOrCard = nextB.el.classList && (
-          nextB.el.classList.contains("ai-visual-card") ||
-          nextB.el.classList.contains("formula-block-group") ||
-          nextB.el.classList.contains("formula-panel") ||
-          nextB.el.classList.contains("kpi-callout")
-        );
-        keepWithNextExtra = isVisualOrCard ? Math.min(240, nextB.h) : Math.min(72, nextB.h);
+        const nextGap = Math.max(8, Math.min(18, nextB.mb));
+        keepWithNextExtra = isVisualOrCardEl(nextB.el)
+          ? Math.min(softCapH, nextB.h + nextGap)
+          : Math.min(72, nextB.h + nextGap);
       }
       const effH = b.h + (curPage.nodes.length > 0 ? Math.max(8, Math.min(18, b.mb)) : 0);
 
-      // Gentle pull for last tiny tail block of a chapter (avoid lonely 1-line trailing pages)
+      // Gentle pull for last tiny tail block of a chapter (avoid lonely 1-line trailing pages),
+      // and keep a visual/card attached when the current page so far only holds its heading.
       const isLastOfChap = !nextB || nextB.chap !== b.chap;
-      const limitH = (isLastOfChap && b.h < softCapH * 0.22) ? Math.floor(flowH * 0.94) : softCapH;
+      const followsLoneHeading = curPage.nodes.length === 1 && /^H[1-3]$/.test(curPage.nodes[0].tagName) && isVisualOrCardEl(b.el);
+      const limitH = ((isLastOfChap && b.h < softCapH * 0.22) || followsLoneHeading)
+        ? Math.floor(flowH * 0.94)
+        : softCapH;
 
       if (curPage.nodes.length > 0 && (curH + effH + keepWithNextExtra > limitH)) {
         startNewPage(b.chap, b.chapTitle, curPart, false);
@@ -11026,14 +11189,21 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     }
   });
 
-  // Debounced resize / tablet rotation handler
-  window.addEventListener("resize", () => scheduleBookRepaginate());
-  window.addEventListener("orientationchange", () => scheduleBookRepaginate());
+  // Debounced resize / tablet rotation handler (updates both Scroll image tokens and Book pagination)
+  window.addEventListener("resize", () => {
+    updateResponsiveImageTokens();
+    scheduleBookRepaginate();
+  });
+  window.addEventListener("orientationchange", () => {
+    updateResponsiveImageTokens();
+    scheduleBookRepaginate();
+  });
 
   // Initialize Reading Studio & Book Mode cleanly AFTER main script DOMContentLoaded
   document.addEventListener("DOMContentLoaded", function () {
     // Re-run after existing inline DOMContentLoaded completes
     setTimeout(function () {
+      classifyImages();
       applyTypographyAndDensity();
       if (rPrefs.readingMode === "book") {
         const restoreKey = rPrefs.lastAnchor?.key || "cover";
