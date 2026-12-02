@@ -4119,6 +4119,131 @@ html[data-sv-focus="active"] body.book-mode-active .main-stage {
 }
 
 </style>
+<style id="bookEngineV2Css">
+/* ==================== BOOK ENGINE v2 : tablet geometry, composition, page turn ==================== */
+body.book-mode-active { --topbar-h: 46px; }
+body.book-mode-active .topbar { height: 46px; min-height: 46px; padding-top: 0; padding-bottom: 0; }
+body.book-mode-active .reader-shell { padding: 4px 6px 46px; height: calc(100vh - 46px); height: calc(100dvh - 46px); }
+body.book-mode-active .reader-shell .book-binding { max-width: var(--bk-max-w, 1380px); padding: 5px; }
+body.book-mode-active .reader-shell .book-reader-shell[data-layout="single"] .book-spread { max-width: none; }
+.book-reader-shell { touch-action: pan-y pinch-zoom; }
+.book-spread { touch-action: pan-y pinch-zoom; }
+
+body.bk-immersive .topbar,
+body.bk-immersive .progress-strip,
+body.bk-immersive .book-bottom-bar { display: none !important; }
+body.bk-immersive.book-mode-active .reader-shell {
+  height: 100vh; height: 100dvh; margin-top: 0 !important;
+  padding: max(3px, env(safe-area-inset-top)) 3px max(3px, env(safe-area-inset-bottom)) !important;
+}
+body.bk-immersive.book-mode-active .workspace,
+body.bk-immersive.book-mode-active .app-shell { padding-top: 0 !important; margin-top: 0 !important; }
+.bk-exit { display: none; }
+body.bk-immersive .bk-exit {
+  display: block; position: fixed; bottom: 4px; left: 50%; transform: translateX(-50%); z-index: 600; width: 34px; height: 34px;
+  border-radius: 50%; border: 1px solid rgba(196,164,106,.45); background: rgba(23,25,30,.28); color: #fff; cursor: pointer; opacity: .55;
+}
+
+/* Page box: identical for the measuring host and the visible page, so what is measured is what is shown. */
+.book-page-flow { display: flow-root; overflow: hidden; padding-right: 0; overflow-wrap: break-word; }
+.book-page-flow.bk-scrollable { overflow-y: auto; }
+.book-page-flow.bk-measure {
+  position: absolute; left: 0; top: 0; flex: none; height: auto; min-height: 0;
+  visibility: hidden; pointer-events: none; z-index: -1; contain: layout style;
+}
+.book-page-flow > * { max-width: 100%; box-sizing: border-box; }
+.book-page-flow > :first-child { margin-top: 0 !important; }
+.book-page-flow > :last-child { margin-bottom: 0 !important; }
+.book-page-flow p, .book-page-flow li { orphans: 2; widows: 2; }
+.book-page-flow p.bk-more { margin-bottom: 0; text-align-last: auto; }
+.book-page-flow ul.bk-cont, .book-page-flow ol.bk-cont { margin-top: 0; }
+.book-page-flow .table-wrap.bk-cont::before {
+  content: "table continued"; display: block; font: 600 9.5px/1.6 Inter, sans-serif;
+  letter-spacing: .8px; text-transform: uppercase; color: var(--muted); text-align: right;
+}
+.book-page-flow .table-wrap { overflow: visible; }
+.book-page-flow .formula-panel, .book-page-flow .svg-scroll { overflow: hidden; }
+.book-page-flow .editorial-diagram .svg-scroll svg { display: block; margin: 0 auto; }
+.book-page-flow h3.sec-h3 { font-size: calc(1.05em * var(--sv-heading-scale, 1)); }
+
+/* Space economy inside the page. Scroll Mode is untouched. */
+.book-reader-shell .book-page-flow .table-wrap { margin-top: calc(var(--p-gap) * .55); margin-bottom: calc(var(--p-gap) * .8); }
+.book-reader-shell .book-page-flow .formula-block-group,
+.book-reader-shell .book-page-flow > .formula-panel { margin-top: calc(var(--p-gap) * .45); margin-bottom: calc(var(--p-gap) * .7); }
+.book-reader-shell .book-page-flow .formula-block-group .formula-panel { margin-bottom: 3px; }
+.book-reader-shell .book-page-flow .formula-panel { padding-top: calc(7px * var(--sv-formula-pad-scale, 1)); padding-bottom: calc(7px * var(--sv-formula-pad-scale, 1)); }
+.book-reader-shell .book-page-flow .katex-display { margin-top: .25em; margin-bottom: .25em; }
+.book-reader-shell .book-page-flow .ai-visual-card,
+.book-reader-shell .book-page-flow .orig-figure { margin-top: calc(var(--p-gap) * .55 * var(--sv-img-gap-mod, 1)); margin-bottom: calc(var(--p-gap) * .75 * var(--sv-img-gap-mod, 1)); }
+.book-reader-shell .book-page-flow .orig-figure figcaption { margin-top: 3px; line-height: 1.3; }
+.book-reader-shell .book-page-flow .ai-study-hook { margin-top: calc(var(--p-gap) * .5); margin-bottom: calc(var(--p-gap) * .7); padding-top: 6px; padding-bottom: 6px; }
+.book-reader-shell .book-page-flow .ai-hook-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
+.book-reader-shell .book-page-flow .ai-hook-btn { min-height: 28px; height: auto; padding: 2px 10px; font-size: 11.5px; line-height: 1.3; margin: 0; width: auto; }
+.book-reader-shell .book-page-flow .chapter-footer-nav { margin-top: calc(var(--p-gap) * .6); padding-top: 8px; padding-bottom: 0; gap: 8px; flex-wrap: wrap; }
+
+/* One-step tightening used only when a block would otherwise miss the page by a few pixels. */
+.book-reader-shell .book-page-flow .bk-tight { margin-top: 3px !important; margin-bottom: 3px !important; padding-top: 3px !important; padding-bottom: 3px !important; }
+.book-reader-shell .book-page-flow .bk-tight .formula-panel { padding-top: 2px !important; padding-bottom: 2px !important; margin: 0 0 2px !important; }
+.book-reader-shell .book-page-flow .bk-tight .katex-display { margin: .05em 0 !important; }
+.book-reader-shell .book-page-flow .bk-tight [class*="hook"] { padding-top: 3px !important; padding-bottom: 3px !important; margin-top: 2px !important; margin-bottom: 0 !important; line-height: 1.25; }
+
+/* Gutter: wider setting adds real inner space as well as a deeper spine shadow. */
+.book-reader-shell[data-layout="double"] .book-page-left { padding-right: calc(var(--sv-margin-inner, 26px) + var(--bk-gutter-pad, 0px)) !important; border-right: 0; }
+.book-reader-shell[data-layout="double"] .book-page-right { padding-left: calc(var(--sv-margin-inner, 26px) + var(--bk-gutter-pad, 0px)) !important; }
+.book-reader-shell[data-layout="double"][data-book-density="compact"] .book-page-left { padding-right: calc(var(--sv-margin-inner, 26px) * .8 + var(--bk-gutter-pad, 0px)) !important; }
+.book-reader-shell[data-layout="double"][data-book-density="compact"] .book-page-right { padding-left: calc(var(--sv-margin-inner, 26px) * .8 + var(--bk-gutter-pad, 0px)) !important; }
+.book-spread::after {
+  width: calc(var(--sv-gutter-w, 26px) * 2.2);
+  background: linear-gradient(90deg, transparent 0%, rgba(60,44,26,.05) 28%, rgba(60,44,26,.16) 46%, rgba(40,28,16,.34) 50%, rgba(255,255,255,.28) 52%, rgba(60,44,26,.10) 60%, transparent 100%);
+}
+.book-reader-shell[data-layout="double"] .book-page-left { box-shadow: inset 3px 0 0 rgba(120,96,60,.10), inset 6px 0 0 rgba(255,255,255,.35), inset 8px 0 0 rgba(120,96,60,.07); }
+.book-reader-shell[data-layout="double"] .book-page-right { box-shadow: inset -3px 0 0 rgba(120,96,60,.10), inset -6px 0 0 rgba(255,255,255,.35), inset -8px 0 0 rgba(120,96,60,.07); }
+.book-page-right .book-running-head > span:last-child { margin-left: auto; }
+.book-running-head { min-height: 17px; }
+.book-running-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
+.book-reader-shell[data-layout="single"] .book-running-head > span:first-child { flex-shrink: 0; }
+.book-edge-zone { width: var(--bk-edge-w, 30px); }
+.book-reader-shell .book-page-flow .journal-cover { box-shadow: none; }
+
+/* Paper colour (shared preference). Evening theme keeps its own paper. */
+html[data-sv-paper="white"]:not([data-theme="evening"]) .book-page-slot,
+html[data-sv-paper="white"]:not([data-theme="evening"]) .bk-face { background: #FFFFFF; }
+html[data-sv-paper="sepia"]:not([data-theme="evening"]) .book-page-slot,
+html[data-sv-paper="sepia"]:not([data-theme="evening"]) .bk-face { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
+html[data-sv-paper="sage"]:not([data-theme="evening"]) .book-page-slot,
+html[data-sv-paper="sage"]:not([data-theme="evening"]) .bk-face { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
+
+/* Page turn: a two-sided leaf hinged on the spine. */
+.book-flip-sheet { display: none !important; }
+.book-spread { perspective: 2600px; }
+.bk-leaf { position: absolute; top: 0; bottom: 0; z-index: 20; pointer-events: none; transform-style: preserve-3d; will-change: transform; }
+.bk-leaf.bk-leaf.bk-fwd { left: 50%; width: 50%; transform-origin: left center; }
+.bk-leaf.bk-leaf.bk-back { left: 0; width: 50%; transform-origin: right center; }
+.bk-leaf.bk-fold, .bk-leaf.bk-slide { left: 0; width: 100%; transform-origin: left center; }
+.bk-face { position: absolute; inset: 0; display: flex; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--cream); overflow: hidden; }
+.bk-face > .book-page-slot { flex: 1; display: flex !important; }
+.bk-rear { transform: rotateY(180deg); }
+.bk-shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.bk-fwd .bk-shade { background: linear-gradient(90deg, rgba(40,28,16,.22), rgba(255,255,255,.35) 62%, rgba(40,28,16,.30)); }
+.bk-back .bk-shade { background: linear-gradient(270deg, rgba(40,28,16,.22), rgba(255,255,255,.35) 62%, rgba(40,28,16,.30)); }
+
+.bk-busy {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30;
+  background: rgba(23,25,30,.86); color: #F5F0E6; font: 600 12.5px Inter, sans-serif; padding: 8px 14px; border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  body.book-mode-active .topbar-actions { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; scrollbar-width: none; min-width: 0; }
+  body.book-mode-active .topbar-actions > * { flex-shrink: 0; }
+  #btnBookProofPdf { display: none; }
+  body.book-mode-active .book-bottom-bar [data-bar-density] { padding: 0 6px !important; font-size: 10.5px !important; }
+}
+
+@media print {
+  html.printing-book-proof .book-proof-shell .chapter-footer-nav { display: flex !important; }
+  html.printing-book-proof .book-proof-shell .book-binding { max-width: none !important; }
+  html.printing-book-proof .bk-measure, html.printing-book-proof .bk-exit { display: none !important; }
+}</style>
 <style id="bookProofDynamicPageRule">@page { size: A4 portrait; margin: 14mm 12mm; }</style>
 </head>
 <body data-vault-subject="cost-management">
@@ -11101,6 +11226,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     quizSpacingScale: 1.0,
     // 4. Themes & Appearance
     theme: 'day', // day | evening
+    paperTone: 'ivory', // ivory | white | sepia | sage (Book Mode)
     // 5. Focus & Timer
     focusDefaultMode: 'timed', // timed | open
     focusDefaultMinutes: 25,
@@ -11161,6 +11287,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       showBookHeaders: p.showBookHeaders !== false,
       showBookFooters: p.showBookFooters !== false,
       pageAnim: p.pageAnim === 'slide' ? 'slide' : '3d',
+      paperTone: ['white', 'sepia', 'sage'].includes(p.paperTone) ? p.paperTone : 'ivory',
       imgSizePreset,
       imgMaxHeightPct: Math.round(clamp(p.imgMaxHeightPct, 65, 135, d.imgMaxHeightPct)),
       imgWidthPct: Math.round(clamp(p.imgWidthPct, 60, 100, d.imgWidthPct)),
@@ -11309,6 +11436,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     root.setAttribute('data-sv-ai-style', prefs.aiPanelStyle);
     root.setAttribute('data-sv-book-heads', prefs.showBookHeaders ? 'show' : 'hide');
     root.setAttribute('data-sv-book-foots', prefs.showBookFooters ? 'show' : 'hide');
+    root.setAttribute('data-sv-paper', prefs.paperTone || 'ivory');
     root.setAttribute('data-theme', prefs.theme === 'evening' ? 'evening' : 'day');
   }
 
@@ -11506,6 +11634,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
               ${segRow('bookLayoutPref', 'Orientation Spread Rule', [['auto', 'Auto (S9 FE+)'], ['double', '2-Page Spread'], ['single', '1-Page Folio']], 'Auto switches cleanly between facing 2-page spreads in landscape and 1-page reading in portrait.')}
               ${segRow('bookDensity', 'Page Density Preset', [['compact', 'Compact'], ['balanced', 'Balanced'], ['relaxed', 'Relaxed']], 'Balanced targets 70–85% textbook fill; A− / A+ works independently.')}
               ${segRow('pageAnim', 'Page Turn Animation', [['3d', '3D Book Turn'], ['slide', 'Quick Slide']], '')}
+              ${segRow('paperTone', 'Book Paper Colour', [['ivory', 'Ivory'], ['white', 'White'], ['sepia', 'Sepia'], ['sage', 'Sage']], '', true)}
               ${sliderRow('contentWidthCh', 'Scroll Reading Width', 54, 84, 2, 'ch')}
             </div>
           </div>
@@ -12837,804 +12966,1235 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     }
   });
 
-  // ==================== BOOK MODE CONTENT-AWARE PAGINATION ENGINE ====================
-  let bookInitialized = false;
-  let originalNodes = []; // [{ chap: 0..6, bodyEl, nodes: [Element] }]
-  let bookItems = [];     // Flat atomic/splittable descriptors referencing real DOM nodes
-  let splitCleanups = []; // Restore spliced tables/lists back cleanly
-  let bookPages = [];     // [{ index, chap, chapTitle, partTitle, nodes: [], anchors: [], spreadIdx }]
-  let bookSpreads = [];   // [{ left: PageObj, right: PageObj|null, singleCentered: boolean }]
-  let currentSpread = 0;  // Index into bookSpreads
-  let currentLayout = "double"; // 'double' | 'single'
-  let bookIsTurning = false;
-  let repagTimer = null;
-  let preservedAnchorKey = null;
-  let focusHintTimer = null;
+  // ==================== BOOK ENGINE v2 — MEASURED FRAGMENTATION PAGINATOR ====================
+  // Four separate layers:
+  //   1. Content     : the original chapter DOM. It is never moved or edited by Book Mode.
+  //   2. Pagination  : composeChapter() measures clones in a real page box and emits page records.
+  //   3. Layout/turn : renderSpread() materialises only the visible pages; BookTurn animates a leaf.
+  //   4. Performance : time-sliced composition, per-settings layout cache, no off-screen page DOM.
+  const ENGINE_VERSION = "be2.1";
+  const OFFSET_KEY = "studyvault:anchor-offset:v1:cost-management";
+  const CACHE_KEY = "studyvault:bookcache:v2:cost-management";
 
-  function detectBookLayout() {
-    if (rPrefs.bookLayoutPref === "double") return "double";
-    if (rPrefs.bookLayoutPref === "single") return "single";
-    return (window.innerWidth >= 1024 && window.innerWidth > window.innerHeight) ? "double" : "single";
+  let chapters = null;           // [{ c, title, blocks: [Block] }]
+  const blockByKey = new Map();
+  const idToBlock = new Map();
+  let L = null;                  // active layout
+  const layoutCache = new Map(); // signature -> finished layout (in memory)
+  let anchor = null;             // { k, o } semantic reading position
+  let curSpread = 0;
+  let curLayout = "double";
+  let jobTimer = null;
+  let repagTimer = null;
+  let measureHost = null;
+  let assetsPromise = null;
+  const imgDims = new Map();
+  const stats = { composeMs: 0, firstSpreadMs: 0, lastRepagMs: 0, turnMs: 0, pages: 0, cacheHit: false };
+
+  // ---------------------------------------------------------------- content model
+  function classifyBlock(el) {
+    const cl = el.classList;
+    if (cl.contains("journal-cover")) return "cover";
+    if (cl.contains("chapter-header")) return "header";
+    if (cl.contains("chapter-footer-nav")) return "footer";
+    const tag = el.tagName;
+    if (tag === "HR") return "hr";
+    if (/^H[1-4]$/.test(tag)) return "heading";
+    if (tag === "P") {
+      const t = el.textContent.trim();
+      const only = el.children.length === 1 && el.children[0].tagName === "STRONG" && el.children[0].textContent.trim() === t;
+      if (only && t.length < 96) return "heading";
+      if (t.length <= 60 && (/[:?]$/.test(t) || el.nextElementSibling?.classList.contains("kpi-callout"))) return "leadin";
+      if (el.querySelector("button, input, .katex, img, svg, table")) return "atomic";
+      return "text";
+    }
+    if (tag === "UL" || tag === "OL") return "list";
+    if (cl.contains("table-wrap") && el.querySelector("table tbody")) return "table";
+    if (cl.contains("orig-figure") || cl.contains("ai-visual-card")) return "visual";
+    if (cl.contains("editorial-diagram")) return "diagram";
+    if (cl.contains("formula-block-group") || cl.contains("formula-panel")) return "formula";
+    return "atomic";
   }
 
-  function snapshotOriginalDomOnce() {
-    if (bookInitialized) return;
-    bookInitialized = true;
+  function buildContentModel() {
+    if (chapters) return;
+    chapters = [];
+    const add = (chap, el, key) => {
+      el.dataset.bookKey = key;
+      const type = classifyBlock(el);
+      const b = { key, el, type, c: chap.c, i: chap.blocks.length };
+      chap.blocks.push(b);
+      blockByKey.set(key, b);
+      if (el.id) idToBlock.set(el.id, b);
+      el.querySelectorAll("[id]").forEach(n => { if (!idToBlock.has(n.id)) idToBlock.set(n.id, b); });
+    };
     const cover = document.querySelector(".journal-cover");
-    const readerInner = document.querySelector(".reader-inner");
-    if (cover && readerInner) {
-      cover.dataset.bookChap = "0";
-      cover.dataset.bookKey = "cover";
-      originalNodes.push({ chap: 0, parent: readerInner, nodes: [cover] });
+    if (cover) {
+      const ch = { c: 0, title: "The Executive Costing Journal", blocks: [] };
+      add(ch, cover, "cover");
+      chapters.push(ch);
     }
-    const chapTitles = {};
-    document.querySelectorAll(".chapter-section").forEach((sec) => {
+    document.querySelectorAll(".chapter-section").forEach(sec => {
       const q = Number(sec.dataset.q || 1);
       const header = sec.querySelector(".chapter-header");
       const body = sec.querySelector(".chapter-body");
       const footer = sec.querySelector(".chapter-footer-nav");
-      chapTitles[q] = header?.querySelector("h1")?.textContent?.trim() || ("Question " + q);
-      if (header) {
-        header.dataset.bookChap = String(q);
-        header.dataset.bookKey = `q${q}_header`;
-      }
-      const list = Array.from(body ? body.children : []);
-      list.forEach((el, idx) => {
-        el.dataset.bookChap = String(q);
-        el.dataset.bookKey = `q${q}_b${idx}`;
-      });
-      if (footer) {
-        footer.dataset.bookChap = String(q);
-        footer.dataset.bookKey = `q${q}_footer`;
-      }
-      originalNodes.push({
-        chap: q,
-        chapTitle: chapTitles[q],
-        sec,
-        header,
-        body,
-        footer,
-        nodes: list
-      });
+      const ch = { c: q, sec, title: header?.querySelector("h1")?.textContent.trim() || ("Question " + q), blocks: [] };
+      if (header) add(ch, header, `q${q}_header`);
+      Array.from(body ? body.children : []).forEach((el, idx) => add(ch, el, `q${q}_b${idx}`));
+      if (footer) add(ch, footer, `q${q}_footer`);
+      idToBlock.set(sec.id, ch.blocks[0]);
+      chapters.push(ch);
     });
   }
 
-  function restoreSplitFragments() {
-    for (let i = splitCleanups.length - 1; i >= 0; i--) {
-      splitCleanups[i]();
-    }
-    splitCleanups = [];
+  function unitCount(b) {
+    if (b.type === "text") return b.el.textContent.length;
+    if (b.type === "list") return b.el.children.length;
+    if (b.type === "table") return b.el.querySelector("table tbody").rows.length;
+    return 1;
   }
 
-  function restoreOriginalScrollDom() {
-    restoreSplitFragments();
-    const readerInner = document.querySelector(".reader-inner");
-    const firstChap = document.getElementById("chapter-1");
-    originalNodes.forEach(entry => {
-      if (entry.chap === 0 && entry.nodes[0] && readerInner) {
-        readerInner.insertBefore(entry.nodes[0], firstChap || readerInner.firstChild);
-        return;
-      }
-      if (entry.header && entry.sec) {
-        entry.sec.insertBefore(entry.header, entry.body || entry.sec.firstChild);
-      }
-      if (entry.body) {
-        entry.nodes.forEach(el => entry.body.appendChild(el));
-      }
-      if (entry.footer && entry.sec) {
-        entry.sec.appendChild(entry.footer);
-      }
-    });
+  // ---------------------------------------------------------------- assets
+  function loadAssets() {
+    const faces = [];
+    // Every bundled face is loaded before measuring: pink memory tricks use handwriting
+    // fonts even when Handwriting Mode is off, and KaTeX faces are otherwise lazy.
+    if (document.fonts) document.fonts.forEach(f => { if (f.status !== "loaded") faces.push(f.load().catch(() => {})); });
+    const imgs = Array.from(document.querySelectorAll("#journalReader img")).filter(im => !imgDims.has(im.getAttribute("src")));
+    const loads = imgs.map(im => new Promise(res => {
+      const src = im.getAttribute("src");
+      const probe = new Image();
+      probe.onload = () => { imgDims.set(src, [probe.naturalWidth, probe.naturalHeight]); res(); };
+      probe.onerror = () => res();
+      probe.src = src;
+    }));
+    const cap = new Promise(res => setTimeout(res, 4000));
+    return Promise.race([Promise.all(faces.concat(loads)).then(() => document.fonts ? document.fonts.ready : null), cap]);
   }
 
-  function getActiveBookAnchor() {
-    const sp = bookSpreads[currentSpread];
-    const pages = sp ? [sp.left, sp.right].filter(Boolean) : [];
-    for (const pg of pages) {
-      if (pg.anchors && pg.anchors.length) return pg.anchors[0];
-    }
-    return preservedAnchorKey || rPrefs.lastAnchor?.key || "cover";
+  // ---------------------------------------------------------------- geometry & signature
+  function detectBookLayout() {
+    if (rPrefs.bookLayoutPref === "double") return "double";
+    if (rPrefs.bookLayoutPref === "single") return "single";
+    return (window.innerWidth >= 900 && window.innerWidth > window.innerHeight * 1.08) ? "double" : "single";
   }
 
-  function getScrollAnchor() {
-    const blocks = [];
-    originalNodes.forEach(e => {
-      if (e.chap === 0) blocks.push(e.nodes[0]);
-      else {
-        if (e.header) blocks.push(e.header);
-        blocks.push(...e.nodes);
-      }
-    });
-    for (const b of blocks) {
-      if (!b) continue;
-      const r = b.getBoundingClientRect();
-      if (r.bottom > 82 && b.dataset.bookKey) {
-        return b.dataset.bookKey;
-      }
-    }
-    return "cover";
-  }
+  function shellEl() { return document.getElementById("bookReaderShell"); }
 
-  function buildBookPages(targetAnchorKey) {
-    snapshotOriginalDomOnce();
-    restoreSplitFragments();
-
-    currentLayout = detectBookLayout();
-    const shell = document.getElementById("bookReaderShell");
-    const leftFlow = document.getElementById("bookLeftFlow");
-    const measureCol = document.getElementById("bookMeasureCol");
-    const pool = document.getElementById("bookPool");
-    if (!shell || !leftFlow || !measureCol || !pool) return;
-
-    shell.setAttribute("data-layout", currentLayout);
+  function applyPageGeometry() {
+    const shell = shellEl();
+    curLayout = detectBookLayout();
+    shell.setAttribute("data-layout", curLayout);
     shell.setAttribute("data-book-density", rPrefs.bookDensity);
     shell.removeAttribute("data-spread-mode");
-
-    // Measure exact available inner width and height of one rendered page flow container
-    const flowRect = leftFlow.getBoundingClientRect();
-    const flowW = Math.max(280, Math.floor(flowRect.width - 4));
-    const flowH = Math.max(320, Math.floor(flowRect.height - 4));
-    const g = S ? S.get() : { pageMaxHeightPct: 98 };
-    const densityMult = rPrefs.bookDensity === "compact" ? 0.96 : (rPrefs.bookDensity === "relaxed" ? 0.80 : 0.89);
-    const softCapH = Math.floor(flowH * densityMult * ((g.pageMaxHeightPct || 98) / 100));
-    const splitMaxH = Math.max(240, softCapH);
-    updateResponsiveImageTokens(flowH, softCapH);
-
-    measureCol.style.width = flowW + "px";
-    measureCol.innerHTML = "";
-
-    // Move all candidate blocks into single measurement column (1 single layout pass!)
-    const rawEntries = [];
-    originalNodes.forEach(entry => {
-      if (entry.chap === 0) {
-        const el = entry.nodes[0];
-        if (el) {
-          measureCol.appendChild(el);
-          rawEntries.push({ chap: 0, chapTitle: "The Executive Costing Journal", partTitle: "Contents", el, isChapStart: false });
-        }
-        return;
-      }
-      if (entry.header) {
-        measureCol.appendChild(entry.header);
-        rawEntries.push({ chap: entry.chap, chapTitle: entry.chapTitle, partTitle: "Chapter Opening", el: entry.header, isChapStart: true });
-      }
-      let curPart = entry.chapTitle;
-      entry.nodes.forEach(el => {
-        measureCol.appendChild(el);
-        rawEntries.push({ chap: entry.chap, chapTitle: entry.chapTitle, el, isChapStart: false });
-      });
-      if (entry.footer) {
-        measureCol.appendChild(entry.footer);
-        rawEntries.push({ chap: entry.chap, chapTitle: entry.chapTitle, el: entry.footer, isChapStart: false });
-      }
-    });
-
-    // Pure Read Loop #1: batch read outer rects & computed vertical margins (no DOM mutations!)
-    const measured = rawEntries.map(item => {
-      const r = item.el.getBoundingClientRect();
-      const cs = getComputedStyle(item.el);
-      const mt = parseFloat(cs.marginTop) || 0;
-      const mb = parseFloat(cs.marginBottom) || 0;
-      return {
-        ...item,
-        h: Math.ceil(r.height),
-        mt: Math.ceil(mt),
-        mb: Math.ceil(mb),
-        tag: item.el.tagName,
-        isHeading: /^H[1-3]$/.test(item.el.tagName),
-        isTableWrap: item.el.classList.contains("table-wrap") && !!item.el.querySelector("table.acct-table tbody"),
-        isList: (item.el.tagName === "UL" || item.el.tagName === "OL") && item.el.children.length > 2
-      };
-    });
-
-    // Read inner rows/items ONLY for large tables or long lists (still pure read phase!)
-    const rowMeasurements = new Map();
-    measured.forEach(m => {
-      if (m.isTableWrap && m.h > flowH * 0.34) {
-        const tbl = m.el.querySelector("table.acct-table");
-        const thead = tbl.querySelector("thead");
-        const tbody = tbl.querySelector("tbody");
-        const thH = thead ? Math.ceil(thead.getBoundingClientRect().height) : 0;
-        const rows = Array.from(tbody.rows);
-        const rHs = rows.map(tr => Math.max(20, Math.ceil(tr.getBoundingClientRect().height)));
-        rowMeasurements.set(m.el, { kind: "table", tbl, thead, tbody, thH, rows, rHs });
-      } else if (m.isList && m.h > flowH * 0.30) {
-        const items = Array.from(m.el.children);
-        const iHs = items.map(li => Math.max(18, Math.ceil(li.getBoundingClientRect().height + 5)));
-        rowMeasurements.set(m.el, { kind: "list", items, iHs });
-      }
-    });
-
-    // Pure Write Pass: build reversible fragments if needed, and pack pages greedily
-    const finalBlocks = [];
-    for (let i = 0; i < measured.length; i++) {
-      const m = measured[i];
-      const splitInfo = rowMeasurements.get(m.el);
-      if (splitInfo && m.h > flowH * 0.35) {
-        if (splitInfo.kind === "table" && splitInfo.rows.length > 2) {
-          const { tbl, thead, tbody, thH, rows, rHs } = splitInfo;
-          const maxBodyH = Math.max(110, splitMaxH - thH - 28);
-          // Group rows into chunks that never exceed 1 page
-          const chunks = [];
-          let curChunk = [];
-          let accH = 0;
-          rows.forEach((tr, rIdx) => {
-            const rh = rHs[rIdx];
-            if (curChunk.length > 0 && accH + rh > maxBodyH) {
-              chunks.push(curChunk);
-              curChunk = [tr];
-              accH = rh;
-            } else {
-              curChunk.push(tr);
-              accH += rh;
-            }
-          });
-          if (curChunk.length) chunks.push(curChunk);
-
-          if (chunks.length > 1) {
-            const origKey = m.el.dataset.bookKey;
-            const origRows = rows.slice();
-            const createdWraps = [];
-            // Register restoration BEFORE splitting
-            splitCleanups.push(() => {
-              origRows.forEach(tr => tbody.appendChild(tr));
-              createdWraps.forEach(w => w.remove());
-            });
-            // Keep first chunk inside original table-wrap
-            tbody.innerHTML = "";
-            chunks[0].forEach(tr => tbody.appendChild(tr));
-            const h0 = thH + chunks[0].reduce((a, tr) => a + rHs[rows.indexOf(tr)], 0) + 18;
-            finalBlocks.push({ ...m, h: h0, key: origKey });
-
-            for (let c = 1; c < chunks.length; c++) {
-              const wrap = document.createElement("div");
-              wrap.className = "table-wrap book-split-table";
-              wrap.dataset.bookKey = origKey + "_part" + c;
-              wrap.dataset.bookChap = String(m.chap);
-              const subTbl = document.createElement("table");
-              subTbl.className = tbl.className;
-              if (thead) subTbl.appendChild(thead.cloneNode(true));
-              const subBody = document.createElement("tbody");
-              chunks[c].forEach(tr => subBody.appendChild(tr));
-              subTbl.appendChild(subBody);
-              wrap.appendChild(subTbl);
-              pool.appendChild(wrap);
-              createdWraps.push(wrap);
-              const hc = thH + chunks[c].reduce((a, tr) => a + rHs[rows.indexOf(tr)], 0) + 18;
-              finalBlocks.push({
-                ...m,
-                el: wrap,
-                h: hc,
-                key: origKey + "_part" + c,
-                isChapStart: false,
-                isHeading: false
-              });
-            }
-            continue;
-          }
-        } else if (splitInfo.kind === "list" && splitInfo.items.length > 3) {
-          const { items, iHs } = splitInfo;
-          const maxListH = Math.max(110, splitMaxH - 24);
-          const chunks = [];
-          let curChunk = [];
-          let accH = 0;
-          let startIdx = m.el.tagName === "OL" ? (Number(m.el.getAttribute("start")) || 1) : 1;
-          const chunkStarts = [startIdx];
-          items.forEach((li, lIdx) => {
-            const ih = iHs[lIdx];
-            if (curChunk.length > 0 && accH + ih > maxListH) {
-              chunks.push(curChunk);
-              startIdx += curChunk.length;
-              chunkStarts.push(startIdx);
-              curChunk = [li];
-              accH = ih;
-            } else {
-              curChunk.push(li);
-              accH += ih;
-            }
-          });
-          if (curChunk.length) chunks.push(curChunk);
-
-          if (chunks.length > 1) {
-            const origKey = m.el.dataset.bookKey;
-            const origList = m.el;
-            const origItems = items.slice();
-            const createdLists = [];
-            splitCleanups.push(() => {
-              origItems.forEach(li => origList.appendChild(li));
-              createdLists.forEach(l => l.remove());
-            });
-            origList.innerHTML = "";
-            chunks[0].forEach(li => origList.appendChild(li));
-            const h0 = chunks[0].reduce((a, li) => a + iHs[origItems.indexOf(li)], 0) + 12;
-            finalBlocks.push({ ...m, h: h0, key: origKey });
-
-            for (let c = 1; c < chunks.length; c++) {
-              const subList = document.createElement(origList.tagName);
-              subList.className = (origList.className || "") + " book-split-list";
-              subList.dataset.bookKey = origKey + "_part" + c;
-              subList.dataset.bookChap = String(m.chap);
-              if (origList.tagName === "OL") subList.setAttribute("start", String(chunkStarts[c]));
-              chunks[c].forEach(li => subList.appendChild(li));
-              pool.appendChild(subList);
-              createdLists.push(subList);
-              const hc = chunks[c].reduce((a, li) => a + iHs[origItems.indexOf(li)], 0) + 12;
-              finalBlocks.push({
-                ...m,
-                el: subList,
-                h: hc,
-                key: origKey + "_part" + c,
-                isChapStart: false,
-                isHeading: false
-              });
-            }
-            continue;
-          }
-        }
-      }
-      finalBlocks.push({ ...m, key: m.el.dataset.bookKey });
-    }
-
-    // Move all final nodes into #bookPool initially
-    finalBlocks.forEach(b => pool.appendChild(b.el));
-
-    // Greedy Pagination with Keep-With-Next Heading Rule + Content-Aware Flow
-    let pages = [];
-    let curPage = null;
-    let curH = 0;
-    let curPart = "Cover & Contents";
-
-    function startNewPage(chap, chapTitle, partTitle, isVersoBreak) {
-      curPage = {
-        index: pages.length,
-        chap,
-        chapTitle,
-        partTitle: partTitle || chapTitle,
-        isVersoBreak: !!isVersoBreak,
-        nodes: [],
-        _blocks: [],
-        _h: 0,
-        anchors: []
-      };
-      pages.push(curPage);
-      curH = 0;
-    }
-
-    const isVisualOrCardEl = el => !!(el && el.classList && (
-      el.classList.contains("ai-visual-card") ||
-      el.classList.contains("orig-figure") ||
-      el.classList.contains("editorial-diagram") ||
-      el.classList.contains("formula-block-group") ||
-      el.classList.contains("formula-panel") ||
-      el.classList.contains("kpi-callout")
-    ));
-
-    for (let i = 0; i < finalBlocks.length; i++) {
-      const b = finalBlocks[i];
-      if (b.isHeading) {
-        curPart = b.el.textContent.trim().slice(0, 48);
-      }
-
-      if (b.isChapStart) {
-        startNewPage(b.chap, b.chapTitle, b.chapTitle, false);
-        curPart = b.chapTitle;
-      } else if (!curPage) {
-        startNewPage(b.chap, b.chapTitle, curPart, false);
-      }
-
-      const nextB = finalBlocks[i + 1];
-      let keepWithNextExtra = 0;
-      if (b.isHeading && nextB && nextB.chap === b.chap) {
-        const nextGap = Math.max(6, Math.min(14, nextB.mb));
-        keepWithNextExtra = (isVisualOrCardEl(nextB.el) && nextB.h <= softCapH * 0.62)
-          ? Math.min(softCapH * 0.62, nextB.h + nextGap)
-          : Math.min(72, nextB.h + nextGap);
-      }
-      const effH = b.h + (curPage.nodes.length > 0 ? Math.max(6, Math.min(14, b.mb)) : 0);
-
-      const isLastOfChap = !nextB || nextB.chap !== b.chap;
-      const followsLoneHeading = curPage.nodes.length === 1 && /^H[1-3]$/.test(curPage.nodes[0].tagName) && isVisualOrCardEl(b.el);
-      const limitH = ((isLastOfChap && b.h < softCapH * 0.25) || followsLoneHeading)
-        ? Math.floor(flowH * 0.95)
-        : softCapH;
-
-      if (curPage.nodes.length > 0 && (curH + effH + keepWithNextExtra > limitH)) {
-        startNewPage(b.chap, b.chapTitle, curPart, false);
-      }
-
-      curPage.nodes.push(b.el);
-      curPage._blocks.push(b);
-      if (b.key) curPage.anchors.push(b.key);
-      if (b.el.id) curPage.anchors.push(b.el.id);
-      b.el.querySelectorAll?.("[id]").forEach(sub => curPage.anchors.push(sub.id));
-
-      curH += (curPage.nodes.length > 1 ? effH : b.h);
-      curPage._h = curH;
-    }
-
-    // Spread-Balance Refinement Pass (reduces half-empty pages & sparse trailing pages while keeping headings anchored)
-    for (let pi = 0; pi < pages.length - 1; pi++) {
-      const pA = pages[pi];
-      const pB = pages[pi + 1];
-      if (!pA || !pB || pA.chap !== pB.chap || pA.chap === 0 || pB._blocks.length === 0) continue;
-
-      const isTrailingSparse = (pi + 1 === pages.length - 1 || pages[pi + 2]?.chap !== pB.chap) && pB._h < softCapH * 0.26;
-      const maxPullCap = isTrailingSparse ? Math.floor(flowH * 0.96) : Math.floor(flowH * 0.92);
-
-      while (pB._blocks.length > 0 && (isTrailingSparse || pA._h < softCapH * 0.68)) {
-        const cand = pB._blocks[0];
-        const addGap = Math.max(6, Math.min(14, cand.mb));
-        const candEff = cand.h + (pA.nodes.length > 0 ? addGap : 0);
-        // Never pull a heading unless its following block on pB also pulls or fits cleanly
-        if (cand.isHeading && pB._blocks.length > 1) {
-          const afterCand = pB._blocks[1];
-          const minFollow = Math.min(72, afterCand.h + 8);
-          if (pA._h + candEff + minFollow > maxPullCap) break;
-        }
-        if (pA._h + candEff <= maxPullCap) {
-          pB._blocks.shift();
-          pB.nodes.shift();
-          pA._blocks.push(cand);
-          pA.nodes.push(cand.el);
-          pA._h += candEff;
-          pB._h = Math.max(0, pB._h - cand.h - addGap);
-          if (cand.key) pA.anchors.push(cand.key);
-          if (cand.el.id) pA.anchors.push(cand.el.id);
-        } else {
-          break;
-        }
-      }
-    }
-    pages = pages.filter(pg => pg.nodes.length > 0);
-    pages.forEach((pg, idx) => { pg.index = idx; });
-
-    // Build intelligent spreads (avoid sparse/empty half-spreads: Cover & odd trailing folios render centered cleanly)
-    bookPages = pages;
-    bookSpreads = [];
-    if (currentLayout === "single") {
-      bookPages.forEach((pg, idx) => {
-        pg.spreadIdx = idx;
-        bookSpreads.push({ left: pg, right: null, singleCentered: false });
-      });
-    } else {
-      let idx = 0;
-      while (idx < bookPages.length) {
-        const pg = bookPages[idx];
-        if (pg.chap === 0) {
-          pg.spreadIdx = bookSpreads.length;
-          bookSpreads.push({ left: pg, right: null, singleCentered: true });
-          idx += 1;
-          continue;
-        }
-        const nextPg = bookPages[idx + 1];
-        if (nextPg && nextPg.chap === pg.chap) {
-          const spIdx = bookSpreads.length;
-          pg.spreadIdx = spIdx;
-          nextPg.spreadIdx = spIdx;
-          bookSpreads.push({ left: pg, right: nextPg, singleCentered: false });
-          idx += 2;
-        } else {
-          // Chapter finished on odd page count -> render single centered folio instead of blank empty facing half
-          pg.spreadIdx = bookSpreads.length;
-          bookSpreads.push({ left: pg, right: null, singleCentered: true });
-          idx += 1;
-        }
-      }
-    }
-
-    // Resolve target spread index from preserved anchor key
-    let targetSpreadIdx = 0;
-    if (targetAnchorKey) {
-      for (let pi = 0; pi < bookPages.length; pi++) {
-        if (bookPages[pi].anchors.includes(targetAnchorKey)) {
-          targetSpreadIdx = bookPages[pi].spreadIdx || 0;
-          break;
-        }
-      }
-    }
-    currentSpread = Math.min(Math.max(0, bookSpreads.length - 1), Math.max(0, targetSpreadIdx));
-    renderCurrentSpread(false);
+    const g = S ? S.get() : {};
+    const h = shell.clientHeight || (window.innerHeight - 90);
+    const userMax = g.pageMaxWidth || 1380;
+    const ratio = 0.95; // widest page (width / height) before the book gains side margins
+    const natural = curLayout === "double" ? Math.round(h * ratio * 2) : Math.round(h * 0.86);
+    const maxW = Math.min(natural, curLayout === "double" ? Math.max(userMax, 700) : 820);
+    shell.style.setProperty("--bk-max-w", maxW + "px");
+    shell.style.setProperty("--bk-gutter-pad", Math.max(-8, ((g.gutterWidth ?? 26) - 26) / 2) + "px");
+    shell.style.setProperty("--bk-edge-w", Math.max(26, Math.min(44, (g.marginOuter || 24) + 4)) + "px");
   }
 
-  function flushSlotToPool(flowEl) {
-    const pool = document.getElementById("bookPool");
-    if (!flowEl) return;
-    while (flowEl.firstChild) {
-      const ch = flowEl.firstChild;
-      if (ch.classList && ch.classList.contains("book-verso-break")) ch.remove();
-      else if (pool) pool.appendChild(ch);
-      else ch.remove();
-    }
-    flowEl.scrollTop = 0;
+  function measureBox() {
+    const lf = document.getElementById("bookLeftFlow");
+    const rf = document.getElementById("bookRightFlow");
+    let { width: w, height: h } = lf.getBoundingClientRect();
+    const r = rf.getBoundingClientRect();
+    if (curLayout === "double" && r.width > 0) { w = Math.min(w, r.width); h = Math.min(h, r.height); }
+    // Measure one pixel narrower than the narrowest page: a fractional page width can then only
+    // ever give the visible page fewer lines than were measured, never more.
+    return { W: Math.floor(w) - 1, H: Math.floor(h) };
   }
 
-  function populatePageSlotEl(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum) {
-    if (!flowEl) return;
-    if (!pageObj) {
-      if (headLeftEl) headLeftEl.textContent = "THE EXECUTIVE COSTING JOURNAL";
-      if (headRightEl) headRightEl.textContent = "END OF JOURNAL";
-      if (footNumEl) footNumEl.textContent = "";
-      const endDiv = document.createElement("div");
-      endDiv.className = "book-verso-break";
-      endDiv.innerHTML = `<div class="verso-ornament">❦</div><div>End of Study Journal</div>`;
-      flowEl.appendChild(endDiv);
+  function signature(box) {
+    const g = S ? S.get() : {};
+    return [ENGINE_VERSION, curLayout, box.W, box.H, rPrefs.hwEnabled, rPrefs.hwStyle,   // the style also letters the pink tricks when handwriting is off
+      rPrefs.fontSize, rPrefs.lineHeight, rPrefs.bookDensity, g.hwFontScale, g.headingScale, g.formulaScale,
+      g.memoryHookScale, g.tableFontScale, g.captionScale, g.paragraphSpacing, g.letterSpacing, g.sectionSpacing,
+      g.marginInner, g.marginOuter, g.marginTop, g.marginBottom, g.gutterWidth, g.pageMaxHeightPct,
+      g.imgSizePreset, g.imgMaxHeightPct, g.imgWidthPct, g.imgSpacing, g.showCaptions, g.imgFrameStyle,
+      g.formulaPadScale, g.formulaGapScale, g.tableDensity, g.tableColGapScale, g.pinkHookStyle, g.aiPanelStyle,
+      g.showBookHeaders, g.showBookFooters].join("|");
+  }
+
+  function imageCap(box, nw, nh) {
+    const g = S ? S.get() : {};
+    const mod = Number(getComputedStyle(document.documentElement).getPropertyValue("--sv-img-max-h-mod")) || 1;
+    const base = { compact: 0.27, balanced: 0.32, relaxed: 0.37 }[rPrefs.bookDensity] || 0.32;
+    const ar = nw / nh;
+    const f = ar <= 0.85 ? base * 1.18 : (ar >= 1.55 ? base * 0.92 : base);
+    return { maxH: Math.round(Math.min(box.H * 0.66, Math.max(90, box.H * f * mod))), widthPct: (g.imgWidthPct || 100) / 100 };
+  }
+
+  // ---------------------------------------------------------------- fragment -> DOM
+  function textPoint(root, off) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n, acc = 0, last = null;
+    while ((n = w.nextNode())) {
+      if (acc + n.length >= off) return [n, off - acc];
+      acc += n.length; last = n;
+    }
+    return last ? [last, last.length] : [root, 0];
+  }
+
+  function sliceText(el, s, e) {
+    const total = el.textContent.length;
+    if (e < total) {
+      const r = document.createRange();
+      const [n, o] = textPoint(el, e);
+      r.setStart(n, o); r.setEnd(el, el.childNodes.length); r.deleteContents();
+    }
+    if (s > 0) {
+      const r = document.createRange();
+      const [n, o] = textPoint(el, s);
+      r.setStart(el, 0); r.setEnd(n, o); r.deleteContents();
+    }
+  }
+
+  function materialise(f, box) {
+    const b = blockByKey.get(f.k);
+    const el = b.el.cloneNode(true);
+    el.removeAttribute("data-book-key");
+    el.dataset.key = f.k;
+    const strip = n => {
+      if (n.id && !n.closest("svg")) { n.dataset.oid = n.id; n.removeAttribute("id"); }
+    };
+    strip(el);
+    el.querySelectorAll("[id]").forEach(strip);
+    el.classList.remove("flash-highlight");
+
+    const total = unitCount(b);
+    const partial = f.s > 0 || f.e < total;
+    if (partial) {
+      if (b.type === "text") sliceText(el, f.s, f.e);
+      else if (b.type === "list") {
+        Array.from(el.children).forEach((li, i) => { if (i < f.s || i >= f.e) li.remove(); });
+        if (el.tagName === "OL") el.setAttribute("start", String((Number(b.el.getAttribute("start")) || 1) + f.s));
+      } else if (b.type === "table") {
+        const tb = el.querySelector("table tbody");
+        Array.from(tb.rows).forEach((tr, i) => { if (i < f.s || i >= f.e) tr.remove(); });
+        if (f.e < total) el.querySelector("table tfoot")?.remove();
+      }
+      if (f.s > 0) el.classList.add("bk-cont");
+      if (f.e < total) el.classList.add("bk-more");
+    }
+    if (f.t) el.classList.add("bk-tight");
+
+    el.querySelectorAll("img").forEach(im => {
+      const d = imgDims.get(im.getAttribute("src"));
+      im.setAttribute("loading", "eager");
+      im.setAttribute("draggable", "false");
+      if (!d) return;
+      const [nw, nh] = d;
+      const cap = imageCap(box, nw, nh);
+      const maxH = f.ih ? Math.min(cap.maxH, f.ih) : cap.maxH;
+      const maxW = Math.max(80, (box.W - 22) * Math.min(1, cap.widthPct));
+      const k = Math.min(maxH / nh, maxW / nw, 1.35);
+      im.style.cssText += `;width:${Math.floor(nw * k)}px;height:${Math.floor(nh * k)}px;max-width:100%;max-height:none;object-fit:contain;`;
+    });
+    if (b.type === "diagram") {
+      const maxH = f.ih || Math.round(box.H * 0.5);
+      el.querySelectorAll("svg").forEach(sv => {
+        const vb = (sv.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number);
+        const vw = vb[2] || Number(sv.getAttribute("width")) || 800;
+        const vh = vb[3] || Number(sv.getAttribute("height")) || 300;
+        const k = Math.min((box.W - 30) / vw, maxH / vh);
+        sv.style.cssText += `;width:${Math.floor(vw * k)}px;height:${Math.floor(vh * k)}px;min-width:0;max-width:100%;max-height:none;`;
+      });
+    }
+    if (f.z) el.style.zoom = String(f.z);
+    return el;
+  }
+
+  // Shrinks only the over-wide formula or table inside a placed block (never clips, never scrolls sideways).
+  function fitWidths(el) {
+    el.querySelectorAll(".katex-display > .katex").forEach(k => {
+      const holder = k.parentElement;
+      const need = k.getBoundingClientRect().width, have = holder.clientWidth;
+      if (have > 0 && need > have + 1) k.style.fontSize = (Math.max(0.55, (have / need)) * 1.21).toFixed(3) + "em";
+    });
+    el.querySelectorAll("table").forEach(t => {
+      const holder = t.parentElement;
+      if (holder.clientWidth > 0 && t.offsetWidth > holder.clientWidth + 1) t.style.zoom = String(Math.max(0.6, (holder.clientWidth - 1) / t.offsetWidth));
+    });
+  }
+
+  // ---------------------------------------------------------------- measurement
+  function ensureHost(box) {
+    if (!measureHost) {
+      measureHost = document.createElement("div");
+      measureHost.className = "book-page-flow bk-measure";
+      measureHost.setAttribute("aria-hidden", "true");
+    }
+    if (measureHost.parentElement !== shellEl()) shellEl().appendChild(measureHost);
+    measureHost.style.width = box.W + "px";
+    measureHost.textContent = "";
+    return measureHost;
+  }
+
+  function bottomOf(host) {
+    const last = host.lastElementChild;
+    if (!last) return 0;
+    return last.getBoundingClientRect().bottom - host.getBoundingClientRect().top;
+  }
+
+  function place(host, f, box) {
+    const el = materialise(f, box);
+    host.appendChild(el);
+    fitWidths(el);
+    return el;
+  }
+
+  function lineHeightOf(el) {
+    const cs = getComputedStyle(el);
+    return parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
+  }
+
+  // Largest fragment of block b (starting at unit s) that still fits below the current content.
+  function trySplit(host, b, s, box, limit) {
+    const total = unitCount(b);
+    if (b.type === "text") {
+      const text = b.el.textContent;
+      const cuts = [];
+      const re = /\s+/g; let m;
+      re.lastIndex = s;
+      while ((m = re.exec(text))) if (m.index > s) cuts.push(m.index + m[0].length);
+      if (cuts.length < 3) return null;
+      const probe = place(host, { k: b.key, s, e: total }, box);
+      const lh = lineHeightOf(probe);
+      const fullH = probe.getBoundingClientRect().height;
+      probe.remove();
+      if (fullH < lh * 3.6) return null;
+      let room = limit;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        let lo = 0, hi = cuts.length - 1, best = -1;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          const el = place(host, { k: b.key, s, e: cuts[mid] }, box);
+          const ok = bottomOf(host) <= room;
+          el.remove();
+          if (ok) { best = mid; lo = mid + 1; } else hi = mid - 1;
+        }
+        if (best < 0) return null;
+        const f = { k: b.key, s, e: cuts[best] };
+        const head = place(host, f, box);
+        const headH = head.getBoundingClientRect().height;
+        head.remove();
+        const tail = place(host, { k: b.key, s: cuts[best], e: total }, box);
+        const tailH = tail.getBoundingClientRect().height;
+        tail.remove();
+        if (headH < lh * 1.7) return null;        // no orphan line
+        if (tailH >= lh * 1.7) return f;          // no widow line
+        room -= lh;
+      }
+      return null;
+    }
+    if (b.type === "list" || b.type === "table") {
+      const minHead = 2, minTail = b.type === "table" ? 2 : 1;
+      const remaining = total - s;
+      if (remaining < minHead + minTail || (b.type === "table" && remaining < 5)) return null;
+      let lo = s + minHead, hi = total - minTail, best = -1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const el = place(host, { k: b.key, s, e: mid }, box);
+        const ok = bottomOf(host) <= limit;
+        el.remove();
+        if (ok) { best = mid; lo = mid + 1; } else hi = mid - 1;
+      }
+      return best < 0 ? null : { k: b.key, s, e: best };
+    }
+    return null;
+  }
+
+  // Lets a figure, diagram or formula give up a little space rather than strand half a page.
+  function trySqueeze(host, b, box, limit) {
+    const full = { k: b.key, s: 0, e: 1 };
+    let el = place(host, full, box);
+    const over = bottomOf(host) - limit;
+    const h = el.getBoundingClientRect().height;
+    const media = el.querySelector(b.type === "diagram" ? "svg" : "img");
+    const mediaH = media ? media.getBoundingClientRect().height : 0;
+    el.remove();
+    if ((b.type === "visual" || b.type === "diagram") && mediaH) {
+      const target = Math.floor(mediaH - over - 2);
+      if (target >= Math.max(b.type === "diagram" ? 130 : 96, mediaH * 0.58)) {
+        const f = { ...full, ih: target };
+        el = place(host, f, box);
+        const ok = bottomOf(host) <= limit; el.remove();
+        if (ok) return f;
+      }
+    }
+    if (over <= h * 0.2) {
+      const f = { ...full, t: 1 };
+      el = place(host, f, box);
+      const ok = bottomOf(host) <= limit; el.remove();
+      if (ok) return f;
+    }
+    return null;
+  }
+
+  function limitFor(box) {
+    const g = S ? S.get() : {};
+    const d = { compact: 1, balanced: 0.99, relaxed: 0.93 }[rPrefs.bookDensity] || 0.99;
+    return Math.floor(box.H * d * Math.min(1, (g.pageMaxHeightPct || 98) / 98)) - 1;
+  }
+
+  const KEEP_NEXT = t => t === "heading" || t === "leadin" || t === "header";
+
+  function measureFrags(frags, box) {
+    const host = ensureHost(box);
+    frags.forEach(f => place(host, f, box));
+    return bottomOf(host);
+  }
+
+  // ---------------------------------------------------------------- composer (generator, time-sliceable)
+  function* composeChapter(ch, box, out, fromBlock, fromUnit) {
+    const limit = limitFor(box);
+    let host = ensureHost(box);
+    let page = null;
+    let section = ch.title;
+    for (let n = 0; n < (fromBlock || 0); n++) if (ch.blocks[n].type === "heading") section = ch.blocks[n].el.textContent.trim().slice(0, 64);
+    const open = () => { page = { c: ch.c, frags: [], u: 0, part: section, why: "" }; host = ensureHost(box); };
+    const close = why => {
+      while (page.frags.length > 1 && blockByKey.get(page.frags[page.frags.length - 1].k).type === "hr") {
+        page.frags.pop(); host.lastElementChild.remove();
+      }
+      page.u = Math.min(1, bottomOf(host) / box.H);
+      page.why = why;
+      out.push(page);
+    };
+    open();
+    let i = fromBlock || 0, s = fromUnit || 0;
+    while (i < ch.blocks.length) {
+      if (measureHost.childElementCount !== page.frags.length) {      // host was borrowed between slices
+        host = ensureHost(box); page.frags.forEach(f => place(host, f, box));
+      }
+      const b = ch.blocks[i];
+      const total = unitCount(b);
+      if (b.type === "hr" && !page.frags.length) { i++; continue; }
+      if (b.type === "heading") section = b.el.textContent.trim().slice(0, 64);
+      if (!page.frags.length) page.part = section;
+      const f = { k: b.key, s, e: total };
+      const el = place(host, f, box);
+      if (bottomOf(host) <= limit) {
+        page.frags.push(f); i++; s = 0;
+        yield;
+        continue;
+      }
+      el.remove();
+
+      // 1) fragment text, lists and tables across the page boundary
+      const part = trySplit(host, b, s, box, limit);
+      if (part) {
+        page.frags.push(part); place(host, part, box);
+        close("continues: " + b.type);
+        s = part.e; open();
+        yield; continue;
+      }
+      // 2) squeeze figures / formulas that almost fit
+      if (s === 0 && page.frags.length && /visual|diagram|formula|atomic|cover|footer/.test(b.type)) {
+        const sq = trySqueeze(host, b, box, limit);
+        if (sq) { page.frags.push(sq); place(host, sq, box); i++; yield; continue; }
+      }
+      // 3) nothing on the page yet: the block is taller than a page by itself
+      if (!page.frags.length) {
+        const probe = place(host, f, box);
+        const z = Math.max(0.6, Math.floor((limit / bottomOf(host)) * 97) / 100);
+        probe.remove();
+        const zf = { ...f, z };
+        page.frags.push(zf); place(host, zf, box);
+        i++; s = 0;
+        close("oversize block fitted");
+        open(); yield; continue;
+      }
+      // 4) break here, carrying headings and lead-ins with the content they introduce
+      let carry = 0;
+      for (let n = page.frags.length - 1; n >= 0; n--) {
+        const t = blockByKey.get(page.frags[n].k).type;
+        if (KEEP_NEXT(t) || t === "hr") carry++; else break;
+      }
+      if (carry && carry < page.frags.length) {
+        for (let n = 0; n < carry; n++) {
+          const back = page.frags.pop(); host.lastElementChild.remove();
+          i = blockByKey.get(back.k).i; s = back.s;
+        }
+        section = page.part;
+        for (let n = 0; n < page.frags.length; n++) {
+          const pb = blockByKey.get(page.frags[n].k);
+          if (pb.type === "heading") section = pb.el.textContent.trim().slice(0, 64);
+        }
+        close("kept heading with next block");
+      } else if (carry) {
+        // the page holds only headings: force the block underneath, fitted, instead of orphaning them
+        const probe = place(host, f, box);
+        const h = probe.getBoundingClientRect().height;
+        const over = bottomOf(host) - limit;
+        probe.remove();
+        const zf = { ...f, z: Math.max(0.6, Math.floor(((h - over) / h) * 97) / 100) };
+        page.frags.push(zf); place(host, zf, box); i++; s = 0;
+        close("fitted under heading");
+      } else {
+        close(`next ${b.type} did not fit and cannot split`);
+      }
+      open();
+      yield;
+    }
+    if (page.frags.length) close("chapter end");
+    balanceTail(out, box, limit);
+  }
+
+  // The last page of a chapter borrows from its neighbour so a chapter never ends on a stranded line.
+  function balanceTail(pages, box, limit) {
+    if (pages.length < 2) return;
+    const last = pages[pages.length - 1], prev = pages[pages.length - 2];
+    let guard = 0;
+    while (last.u < 0.34 && prev.frags.length > 2 && guard++ < 12) {
+      let n = 1;
+      while (n < prev.frags.length - 1 && KEEP_NEXT(blockByKey.get(prev.frags[prev.frags.length - n - 1].k).type)) n++;
+      const moved = prev.frags.slice(-n), rest = prev.frags.slice(0, -n);
+      if (!rest.length) break;
+      const joined = moved.slice();
+      const head = last.frags.slice();
+      const tailEnd = joined[joined.length - 1];
+      if (head.length && tailEnd.k === head[0].k && tailEnd.e === head[0].s) {
+        joined[joined.length - 1] = { ...tailEnd, e: head[0].e }; head.shift();
+      }
+      const nextFrags = joined.concat(head);
+      const hNext = measureFrags(nextFrags, box);
+      const hPrev = measureFrags(rest, box);
+      if (hNext > limit || hPrev / box.H < 0.52 || hPrev < hNext - box.H * 0.16) break;
+      prev.frags = rest; prev.u = hPrev / box.H; prev.why = "balanced chapter ending";
+      last.frags = nextFrags; last.u = hNext / box.H;
+    }
+  }
+
+  // ---------------------------------------------------------------- layout object & scheduler
+  function newLayout(sig, box) {
+    return { sig, box, byChap: chapters.map(() => null), next: 0, gen: null, partial: null, done: false, started: performance.now(), busyMs: 0 };
+  }
+
+  function allPages() {
+    const arr = [];
+    if (!L) return arr;
+    for (let c = 0; c < L.byChap.length; c++) {
+      if (!L.byChap[c]) { if (L.partial && c === L.next) arr.push(...L.partial); break; }
+      arr.push(...L.byChap[c]);
+    }
+    return arr;
+  }
+
+  function stepLayout(budgetMs) {
+    const t0 = performance.now();
+    while (!L.done && performance.now() - t0 < budgetMs) {
+      if (!L.gen) { L.partial = []; L.gen = composeChapter(chapters[L.next], L.box, L.partial); }
+      if (L.gen.next().done) {
+        L.byChap[L.next] = L.partial; L.partial = null; L.gen = null; L.next++;
+        if (L.next >= chapters.length) L.done = true;
+      }
+    }
+    L.busyMs += performance.now() - t0;
+    if (L.done && !L.reported) {
+      L.reported = true;
+      stats.composeMs = Math.round(L.busyMs);
+      stats.pages = allPages().length;
+      layoutCache.set(L.sig, L);
+      if (layoutCache.size > 6) layoutCache.delete(layoutCache.keys().next().value);
+      persistLayout();
+      measureHost?.remove();
+    }
+  }
+
+  function finishLayoutNow() { while (L && !L.done) stepLayout(1e9); }
+
+  function persistLayout() {
+    if (L.dirty) return;
+    try {
+      const store = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]").filter(x => x.sig !== L.sig && x.v === contentVersion());
+      store.unshift({ v: contentVersion(), sig: L.sig, byChap: L.byChap });
+      localStorage.setItem(CACHE_KEY, JSON.stringify(store.slice(0, 3)));
+    } catch (e) { try { localStorage.removeItem(CACHE_KEY); } catch (x) {} }
+  }
+
+  let versionMemo = null;
+  function contentVersion() {
+    if (!versionMemo) versionMemo = ENGINE_VERSION + ":" + chapters.reduce((a, c) => a + c.blocks.reduce((x, b) => x + b.el.textContent.length, 0), 0);
+    return versionMemo;
+  }
+
+  function restorePersisted(sig, box) {
+    try {
+      const hit = JSON.parse(localStorage.getItem(CACHE_KEY) || "[]").find(x => x.sig === sig && x.v === contentVersion());
+      if (!hit) return null;
+      const lay = newLayout(sig, box);
+      lay.byChap = hit.byChap; lay.next = chapters.length; lay.done = true; lay.reported = true;
+      return lay;
+    } catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------- anchors
+  function loadAnchor() {
+    if (anchor) return anchor;
+    try {
+      const a = JSON.parse(localStorage.getItem(OFFSET_KEY) || "null");
+      const key = localStorage.getItem(SUBJECT_ANCHOR_KEY);
+      if (a && (!key || key === a.k)) return (anchor = a);
+      if (key) return (anchor = { k: key.replace(/_part\d+$/, ""), o: 0 });
+    } catch (e) {}
+    return (anchor = { k: "cover", o: 0 });
+  }
+
+  function setAnchor(k, o) {
+    anchor = { k, o: o || 0 };
+    rPrefs.lastAnchor = { key: k, chap: blockByKey.get(k)?.c || 1 };
+    try {
+      localStorage.setItem(SUBJECT_ANCHOR_KEY, k);
+      localStorage.setItem(OFFSET_KEY, JSON.stringify(anchor));
+      localStorage.setItem(READING_PREFS_KEY, JSON.stringify(rPrefs));
+    } catch (e) {}
+  }
+
+  function pageOfAnchor(pages, a) {
+    const b = blockByKey.get(a.k);
+    if (!b) return 0;
+    let fallback = -1;
+    for (let p = 0; p < pages.length; p++) {
+      for (const f of pages[p].frags) {
+        if (f.k === a.k) {
+          if (a.o >= f.s && a.o < f.e) return p;
+          fallback = p;
+        } else if (fallback < 0) {
+          const fb = blockByKey.get(f.k);
+          if (fb.c === b.c && fb.i > b.i) return p;   // dropped rule at a page break
+        }
+      }
+    }
+    return fallback;
+  }
+
+  const perSpread = () => (curLayout === "double" ? 2 : 1);
+
+  function anchorFromSpread() {
+    const pages = allPages();
+    const pg = pages[curSpread * perSpread()];
+    const f = pg?.frags[0];
+    if (f) setAnchor(f.k, f.s);
+  }
+
+  // ---------------------------------------------------------------- rendering
+  function headText(page, side) {
+    if (!page) return ["THE EXECUTIVE COSTING JOURNAL", ""];
+    const q = page.c ? `QUESTION 0${page.c}` : "CONTENTS";
+    const title = chapters.find(c => c.c === page.c)?.title || "";
+    if (curLayout === "single") return [`COST & MANAGEMENT · ${q}`, (page.part || title).toUpperCase()];
+    return side === 0 ? [`COST & MANAGEMENT · ${q}`, page.c ? title.toUpperCase() : ""] : ["", (page.part || title).toUpperCase()];
+  }
+
+  function fillFlow(flow, page, box) {
+    flow.textContent = "";
+    flow.scrollTop = 0;
+    if (!page) {
+      const d = document.createElement("div");
+      d.className = "book-verso-break";
+      d.innerHTML = '<div class="verso-ornament">❦</div><div>End of Study Journal</div>';
+      flow.appendChild(d);
       return;
     }
-
-    if (headLeftEl) {
-      headLeftEl.textContent = pageObj.chap > 0
-        ? `COST & MANAGEMENT · QUESTION 0${pageObj.chap}`
-        : "THE EXECUTIVE COSTING JOURNAL";
-    }
-    if (headRightEl) {
-      headRightEl.textContent = (pageObj.partTitle || pageObj.chapTitle || "").toUpperCase();
-    }
-    if (footNumEl) {
-      footNumEl.textContent = String(displayNum).padStart(2, "0");
-    }
-
-    if (pageObj.isVersoBreak) {
-      const vDiv = document.createElement("div");
-      vDiv.className = "book-verso-break";
-      vDiv.innerHTML = `<div class="verso-ornament">✦</div><div>Turn to face Question 0${pageObj.chap}</div><div style="margin-top:4px;font-weight:700;color:var(--navy);">${pageObj.chapTitle}</div>`;
-      flowEl.appendChild(vDiv);
-      return;
-    }
-
-    pageObj.nodes.forEach(el => flowEl.appendChild(el));
+    const frag = document.createDocumentFragment();
+    page.frags.forEach(f => frag.appendChild(materialise(f, box)));
+    flow.appendChild(frag);
+    Array.from(flow.children).forEach(fitWidths);
+    flow.classList.toggle("bk-scrollable", flow.scrollHeight > flow.clientHeight + 4);
   }
 
-  function renderPageSlot(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum) {
-    if (!flowEl) return;
-    flushSlotToPool(flowEl);
-    populatePageSlotEl(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum);
+  function slotRefs(side) {
+    const S_ = side === 0 ? "Left" : "Right";
+    return {
+      slot: document.getElementById(`book${S_}Slot`), flow: document.getElementById(`book${S_}Flow`),
+      h1: document.getElementById(`book${S_}HeadLeft`), h2: document.getElementById(`book${S_}HeadRight`),
+      num: document.getElementById(`book${S_}PageNum`)
+    };
   }
 
-  function renderCurrentSpread(animateDir) {
-    const totalPages = Math.max(1, bookPages.length);
-    const maxSpread = Math.max(0, bookSpreads.length - 1);
-    currentSpread = Math.min(maxSpread, Math.max(0, currentSpread));
+  function paintSide(side, pages, idx) {
+    const r = slotRefs(side), page = pages[idx] || null;
+    const [a, b] = headText(page, side);
+    r.h1.textContent = a; r.h2.textContent = b;
+    r.num.textContent = page ? String(idx + 1).padStart(2, "0") : "";
+    fillFlow(r.flow, page, L.box);
+    r.slot.dataset.page = page ? String(idx + 1) : "";
+  }
 
-    const sp = bookSpreads[currentSpread] || { left: null, right: null, singleCentered: false };
-    const leftPage = sp.left || null;
-    const rightPage = (currentLayout === "double" && !sp.singleCentered) ? (sp.right || null) : null;
-    const leftNum = leftPage ? (leftPage.index + 1) : 1;
-    const rightNum = rightPage ? (rightPage.index + 1) : leftNum;
+  function renderSpread() {
+    const t0 = performance.now();
+    const pages = allPages();
+    const n = perSpread();
+    const max = Math.max(0, Math.ceil(pages.length / n) - 1);
+    curSpread = Math.min(max, Math.max(0, curSpread));
+    const first = curSpread * n;
+    paintSide(0, pages, first);
+    if (n === 2) paintSide(1, pages, first + 1);
+    updateChrome(pages);
+    stats.turnMs = Math.round((performance.now() - t0) * 10) / 10;
+  }
 
-    const shell = document.getElementById("bookReaderShell");
-    if (shell) {
-      if (currentLayout === "double" && sp.singleCentered) shell.setAttribute("data-spread-mode", "single-centered");
-      else shell.removeAttribute("data-spread-mode");
-    }
-
-    const leftFlow = document.getElementById("bookLeftFlow");
-    const rightFlow = document.getElementById("bookRightFlow");
-    const flipSheet = document.getElementById("bookFlipSheet");
-
-    // Capture lightweight clone for 3D page turn animation BEFORE swapping
-    if (animateDir && flipSheet) {
-      const useRightSlot = (currentLayout === "double" && !sp.singleCentered && animateDir > 0);
-      const srcSlot = document.getElementById(useRightSlot ? "bookRightSlot" : "bookLeftSlot");
-      if (srcSlot) {
-        flipSheet.innerHTML = srcSlot.innerHTML.replace(/\sid="[^"]*"/g, "");
-        flipSheet.classList.remove("turning-forward", "turning-backward");
-        void flipSheet.offsetWidth;
-        flipSheet.classList.add(animateDir > 0 ? "turning-forward" : "turning-backward");
-        clearTimeout(flipSheet._tid);
-        flipSheet._tid = setTimeout(() => {
-          flipSheet.classList.remove("turning-forward", "turning-backward");
-          flipSheet.innerHTML = "";
-        }, 380);
-      }
-    }
-
-    renderPageSlot(
-      leftFlow,
-      leftPage,
-      document.getElementById("bookLeftHeadLeft"),
-      document.getElementById("bookLeftHeadRight"),
-      document.getElementById("bookLeftPageNum"),
-      leftNum
-    );
-
-    if (currentLayout === "double" && !sp.singleCentered) {
-      renderPageSlot(
-        rightFlow,
-        rightPage,
-        document.getElementById("bookRightHeadLeft"),
-        document.getElementById("bookRightHeadRight"),
-        document.getElementById("bookRightPageNum"),
-        rightNum
-      );
-      const st = document.getElementById("bookSingleTotalFoot");
-      if (st) st.style.display = "none";
-    } else {
-      const st = document.getElementById("bookSingleTotalFoot");
-      if (st) {
-        st.style.display = "inline";
-        st.textContent = `of ${String(totalPages).padStart(2, "0")}`;
-      }
-    }
-
-    // Update docked book controls & progress bar
-    const prevBtn = document.getElementById("btnBookPrev");
-    const nextBtn = document.getElementById("btnBookNext");
-    if (prevBtn) prevBtn.disabled = currentSpread <= 0;
-    if (nextBtn) nextBtn.disabled = currentSpread >= maxSpread;
-
+  function updateChrome(pages) {
+    const n = perSpread(), first = curSpread * n, total = pages.length;
+    const max = Math.max(0, Math.ceil(total / n) - 1);
+    const more = L && !L.done ? "+" : "";
     const status = document.getElementById("bookStatusText");
     if (status) {
-      if (currentLayout === "double" && rightPage) {
-        status.textContent = `Pages ${String(leftNum).padStart(2, "0")}–${String(rightNum).padStart(2, "0")} of ${totalPages} · Spread ${currentSpread + 1}/${maxSpread + 1}`;
-      } else {
-        status.textContent = `Page ${String(leftNum).padStart(2, "0")} of ${totalPages}`;
-      }
+      status.textContent = n === 2 && pages[first + 1]
+        ? `Pages ${first + 1}–${first + 2} of ${total}${more}`
+        : `Page ${first + 1} of ${total}${more}`;
     }
-    const jumpInp = document.getElementById("bookPageJumpInput");
-    if (jumpInp) {
-      jumpInp.max = String(totalPages);
-      jumpInp.value = String(leftNum);
-    }
+    const tf = document.getElementById("bookSingleTotalFoot");
+    if (tf) { tf.style.display = n === 1 ? "inline" : "none"; tf.textContent = `of ${total}${more}`; }
+    const prev = document.getElementById("btnBookPrev"), next = document.getElementById("btnBookNext");
+    if (prev) prev.disabled = curSpread <= 0;
+    if (next) next.disabled = curSpread >= max;
+    const inp = document.getElementById("bookPageJumpInput");
+    if (inp && document.activeElement !== inp) { inp.max = String(total); inp.value = String(first + 1); }
     const pf = document.getElementById("progressFill");
-    if (pf) {
-      const pct = maxSpread > 0 ? (currentSpread / maxSpread) * 100 : 100;
-      pf.style.width = pct.toFixed(1) + "%";
-    }
-
-    // Sync active sidebar chapter + persist exact block anchor
-    const refPage = leftPage || rightPage;
-    if (refPage) {
-      const activeChap = Math.max(1, refPage.chap || 1);
+    if (pf) pf.style.width = (max ? (curSpread / max) * 100 : 100).toFixed(1) + "%";
+    const pg = pages[first];
+    if (pg) {
+      const q = Math.max(1, pg.c);
       document.querySelectorAll(".chap-nav-btn").forEach(b => {
         const bq = Number(b.dataset.q);
-        b.classList.toggle("active", bq === activeChap);
-        const tocEl = document.getElementById("toc-q" + bq);
-        if (tocEl) tocEl.style.display = bq === activeChap ? "block" : "none";
+        b.classList.toggle("active", bq === q);
+        const toc = document.getElementById("toc-q" + bq);
+        if (toc) toc.style.display = bq === q ? "block" : "none";
       });
-      if (refPage.anchors && refPage.anchors.length) {
-        preservedAnchorKey = refPage.anchors[0];
-        rPrefs.lastAnchor = { key: preservedAnchorKey, chap: activeChap };
-        saveReadingPrefs();
-      }
     }
   }
 
-  window.turnPage = function (delta) {
-    if (rPrefs.readingMode !== "book" || bookIsTurning) return;
-    const maxSpread = Math.max(0, bookSpreads.length - 1);
-    const target = Math.min(maxSpread, Math.max(0, currentSpread + delta));
-    if (target === currentSpread) return;
-    bookIsTurning = true;
-    currentSpread = target;
-    renderCurrentSpread(delta);
-    setTimeout(() => { bookIsTurning = false; }, 160);
-  };
+  function setBusy(msg) {
+    let el = document.getElementById("bkBusy");
+    if (!msg) { el?.remove(); return; }
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "bkBusy"; el.className = "bk-busy"; el.setAttribute("role", "status");
+      shellEl().appendChild(el);
+    }
+    el.textContent = msg;
+  }
 
-  window.jumpToBookPage = function (pageNum) {
+  // ---------------------------------------------------------------- build / repaginate
+  let buildToken = 0;
+  async function openBook(opts) {
+    opts = opts || {};
     if (rPrefs.readingMode !== "book") return;
-    const n = Math.min(bookPages.length, Math.max(1, Math.round(Number(pageNum) || 1)));
-    const targetSpread = bookPages[n - 1]?.spreadIdx ?? 0;
-    const dir = targetSpread > currentSpread ? 1 : (targetSpread < currentSpread ? -1 : 0);
-    currentSpread = targetSpread;
-    renderCurrentSpread(dir);
-  };
+    const token = ++buildToken;
+    const t0 = performance.now();
+    buildContentModel();
+    clearTimeout(jobTimer);
+    BookTurn.cancel();
+    applyPageGeometry();
+    await loadAssets();
+    if (token !== buildToken || rPrefs.readingMode !== "book") return;
+    applyPageGeometry();
+    const box = measureBox();
+    if (box.W < 120 || box.H < 160) return;
+    const sig = signature(box);
+    const a = loadAnchor();
+    let hit = !opts.force && ((L && L.sig === sig && L) || layoutCache.get(sig) || restorePersisted(sig, box));
+    stats.cacheHit = !!hit;
+    L = hit || newLayout(sig, box);
 
-  window.setReadingMode = function (mode) {
-    if (mode !== "scroll" && mode !== "book") return;
-    if (mode === rPrefs.readingMode) {
-      if (mode === "book" && !document.body.classList.contains("book-mode-active")) {
-        // Initial boot into Book Mode
-      } else {
-        return;
+    const ready = () => {
+      const pages = allPages();
+      const p = pageOfAnchor(pages, a);
+      if (p < 0) return L.done ? 0 : -1;
+      const need = Math.floor(p / perSpread()) * perSpread() + perSpread();
+      return (L.done || pages.length > need) ? p : -1;
+    };
+    const finish = () => {
+      if (token !== buildToken) return;
+      stepLayout(rendered ? 14 : 40);
+      if (rendered) { updateChrome(allPages()); }
+      else {
+        const p = ready();
+        if (p >= 0) show(p);
+        else setBusy(`Numbering pages… ${Math.round((L.next / chapters.length) * 100)}%`);
       }
-    }
+      // before the first real spread: yield only long enough to paint; afterwards: stay out of the way
+      if (!L.done) { if (rendered) jobTimer = setTimeout(finish, 0); else nextSlice(finish); }
+      else updateChrome(allPages());
+    };
+    let rendered = false;
+    const show = p => {
+      rendered = true;
+      curSpread = Math.floor(p / perSpread());
+      setBusy("");
+      renderSpread();
+      stats.firstSpreadMs = Math.round(performance.now() - t0);
+      stats.lastRepagMs = stats.firstSpreadMs;
+      document.documentElement.setAttribute("data-book-ready", "true");
+    };
+    document.documentElement.removeAttribute("data-book-ready");
+    if (L.done) return show(Math.max(0, pageOfAnchor(allPages(), a)));
+    preview(a, box);
+    stats.previewMs = Math.round(performance.now() - t0);
+    jobTimer = setTimeout(finish, 30);
+  }
 
-    if (mode === "book") {
-      preservedAnchorKey = getScrollAnchor();
-      rPrefs.readingMode = "book";
-      document.body.classList.add("book-mode-active");
-      applyTypographyAndDensity();
-      syncDefaultPageRule();
-      saveReadingPrefs();
-      requestAnimationFrame(() => buildBookPages(preservedAnchorKey));
-    } else {
-      const backKey = getActiveBookAnchor();
-      rPrefs.readingMode = "scroll";
-      document.body.classList.remove("book-mode-active");
-      restoreOriginalScrollDom();
-      applyTypographyAndDensity();
-      syncDefaultPageRule();
-      saveReadingPrefs();
-      requestAnimationFrame(() => {
-        const el = backKey ? document.querySelector(`[data-book-key="${backKey}"]`) : null;
-        if (el) {
-          const y = el.getBoundingClientRect().top + window.scrollY - 76;
-          window.scrollTo({ top: Math.max(0, y), behavior: "instant" });
-        }
-      });
+  // Instant feedback: the pages that begin exactly at the reading position, composed on their own
+  // while the full pagination (which fixes global page numbers and spread pairing) catches up.
+  function preview(a, box) {
+    const b = blockByKey.get(a.k);
+    if (!b) return;
+    const ch = chapters.find(c => c.c === b.c);
+    const out = [];
+    const gen = composeChapter(ch, box, out, b.i, a.o > 0 && a.o < unitCount(b) ? a.o : 0);
+    while (out.length < perSpread() && !gen.next().done) {}
+    for (let side = 0; side < perSpread(); side++) {
+      const r = slotRefs(side);
+      const [x, y] = headText(out[side], side);
+      r.h1.textContent = x; r.h2.textContent = y; r.num.textContent = "·"; r.slot.dataset.page = "";
+      fillFlow(r.flow, out[side], box);
     }
-  };
+    measureHost.textContent = "";
+    setBusy("Numbering pages…");
+  }
 
-  function scheduleBookRepaginate() {
+  // setTimeout is clamped to 4ms+ between slices; a message channel is not.
+  const slicer = new MessageChannel();
+  let sliceTask = null;
+  slicer.port1.onmessage = () => { const f = sliceTask; sliceTask = null; f?.(); };
+  function nextSlice(f) { sliceTask = f; slicer.port2.postMessage(0); }
+
+  function scheduleBookRepaginate(delay) {
     if (rPrefs.readingMode !== "book") return;
-    const keepKey = getActiveBookAnchor();
     clearTimeout(repagTimer);
     repagTimer = setTimeout(() => {
-      if (rPrefs.readingMode === "book") {
-        buildBookPages(keepKey);
+      if (rPrefs.readingMode !== "book" || !shellEl()) return;
+      buildContentModel();
+      if (L) {
+        applyPageGeometry();
+        if (L.sig === signature(measureBox())) return;   // nothing that affects layout changed
       }
-    }, 90);
+      openBook();
+    }, typeof delay === "number" ? delay : 140);
+  }
+  window.scheduleBookRepaginate = scheduleBookRepaginate;
+
+  // Recompose one chapter after an in-page control changed its content (AI explanation, quiz, hook).
+  function recomposeChapterOf(key) {
+    finishLayoutNow();
+    const b = blockByKey.get(key);
+    const ci = chapters.findIndex(c => c.c === b.c);
+    const out = [];
+    const gen = composeChapter(chapters[ci], L.box, out);
+    while (!gen.next().done) {}
+    L.byChap[ci] = out; L.dirty = true;
+    layoutCache.delete(L.sig);
+    measureHost?.remove();
+    const pages = allPages();
+    const visible = pages.slice(curSpread * perSpread(), curSpread * perSpread() + perSpread()).some(p => p.frags.some(f => f.k === key));
+    if (!visible) curSpread = Math.floor(Math.max(0, pageOfAnchor(pages, { k: key, o: 0 })) / perSpread());
+    renderSpread();
   }
 
-  // Override navigation helpers so Chapters / TOC / Search work seamlessly in Book Mode too!
+  // ---------------------------------------------------------------- navigation & page turn
+  const BookTurn = (function () {
+    let leaf = null, anim = null, state = null;
+    const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function snapshot(side) {
+      const c = slotRefs(side).slot.cloneNode(true);
+      c.querySelectorAll("[id]").forEach(n => { if (!n.closest("svg")) n.removeAttribute("id"); });
+      c.removeAttribute("id");
+      return c;
+    }
+
+    function begin(dir) {
+      cancel();
+      const n = perSpread(), pages = allPages();
+      const max = Math.max(0, Math.ceil(pages.length / n) - 1);
+      const target = curSpread + dir;
+      if (target < 0 || target > max) return null;
+      const from = curSpread;
+      const spread = document.getElementById("bookSpread");
+      const mode = reduced() ? "none" : (rPrefs.pageAnim === "slide" ? "slide" : (n === 2 ? "leaf" : "fold"));
+      state = { dir, from, target, mode, p: 0 };
+      if (mode === "none") return state;
+      leaf = document.createElement("div");
+      leaf.className = `bk-leaf bk-${mode} ${dir > 0 ? "bk-fwd" : "bk-back"}`;
+      leaf.setAttribute("aria-hidden", "true");
+      const front = document.createElement("div"); front.className = "bk-face bk-front";
+      const back = document.createElement("div"); back.className = "bk-face bk-rear";
+      const shade = document.createElement("div"); shade.className = "bk-shade";
+      if (mode === "leaf") {
+        const lift = dir > 0 ? 1 : 0;
+        front.appendChild(snapshot(lift));
+        curSpread = target; renderSpread();
+        back.appendChild(snapshot(1 - lift));
+        // the page that stays put must keep showing the old content until the leaf covers it
+        const stay = dir > 0 ? 0 : 1;
+        paintSide(stay, pages, from * n + stay);
+      } else {
+        if (dir > 0 || mode === "slide") { front.appendChild(snapshot(0)); curSpread = target; renderSpread(); }
+        else { curSpread = target; renderSpread(); front.appendChild(snapshot(0)); curSpread = from; renderSpread(); }
+      }
+      front.appendChild(shade);
+      leaf.appendChild(front);
+      if (mode === "leaf") leaf.appendChild(back);
+      spread.appendChild(leaf);
+      draw(0);
+      return state;
+    }
+
+    function draw(p) {
+      if (!state) return;
+      state.p = p;
+      if (!leaf) return;
+      const d = state.dir, curl = Math.sin(Math.PI * p);
+      const shade = leaf.querySelector(".bk-shade");
+      if (state.mode === "leaf") {
+        leaf.style.transform = `rotateY(${-d * 180 * p}deg) skewY(${-d * curl * 1.1}deg)`;
+        leaf.style.boxShadow = `${-d * 18 * curl}px 0 ${36 * curl}px rgba(20,16,12,${0.3 * curl})`;
+        leaf.querySelector(".bk-rear").style.filter = `brightness(${1 - 0.14 * curl})`;
+        leaf.querySelector(".bk-front").style.filter = `brightness(${1 - 0.1 * curl})`;
+      } else if (state.mode === "fold") {
+        const q = d > 0 ? p : 1 - p;
+        leaf.style.transform = `rotateY(${-100 * q}deg)`;
+        leaf.style.boxShadow = `14px 0 30px rgba(20,16,12,${0.28 * curl})`;
+      } else {
+        leaf.style.transform = `translateX(${-d * 26 * p}px)`;
+        leaf.style.opacity = String(1 - p);
+      }
+      if (shade) shade.style.opacity = String(curl);
+    }
+
+    function settle(commit, velocity) {
+      if (!state) return;
+      const st = state, from = st.p, to = commit ? 1 : 0;
+      const base = st.mode === "leaf" ? 430 : (st.mode === "fold" ? 300 : 170);
+      const dur = st.mode === "none" ? 0 : Math.max(110, base * Math.abs(to - from) / Math.max(1, Math.abs(velocity || 0) * 1.4));
+      const t0 = performance.now();
+      const done = () => {
+        if (state !== st) return;
+        curSpread = commit ? st.target : st.from;
+        leaf?.remove(); leaf = null; state = null; anim = null;
+        renderSpread();
+        if (commit) anchorFromSpread();
+      };
+      if (!dur) return done();
+      st.commit = commit;
+      st.finish = done;
+      const tick = now => {
+        if (state !== st) return;
+        const t = Math.min(1, (now - t0) / dur);
+        const e = 1 - Math.pow(1 - t, 2.4);
+        draw(from + (to - from) * e);
+        if (t < 1) anim = requestAnimationFrame(tick); else done();
+      };
+      anim = requestAnimationFrame(tick);
+    }
+
+    function cancel() {
+      if (anim) cancelAnimationFrame(anim);
+      if (state) curSpread = state.commit === false ? state.from : state.target;
+      const had = !!state;
+      leaf?.remove(); leaf = null; state = null; anim = null;
+      if (had && L) { renderSpread(); anchorFromSpread(); }
+    }
+
+    return { begin, draw, settle, cancel, get active() { return !!state; } };
+  })();
+
+  window.turnPage = function (delta) {
+    if (rPrefs.readingMode !== "book" || !L) return;
+    if (document.documentElement.getAttribute("data-book-ready") !== "true") return;   // still numbering pages
+    const dir = delta > 0 ? 1 : -1;
+    if (!BookTurn.begin(dir)) return;
+    BookTurn.settle(true);
+  };
+
+  function goToPage(idx) {
+    BookTurn.cancel();
+    curSpread = Math.floor(Math.max(0, idx) / perSpread());
+    renderSpread();
+    anchorFromSpread();
+  }
+
+  window.jumpToBookPage = function (num) {
+    if (rPrefs.readingMode !== "book" || !L) return;
+    finishLayoutNow();
+    goToPage(Math.min(allPages().length, Math.max(1, Math.round(Number(num) || 1))) - 1);
+  };
+
+  function goToBlock(b, oid) {
+    finishLayoutNow();
+    const p = pageOfAnchor(allPages(), { k: b.key, o: 0 });
+    if (p < 0) return;
+    BookTurn.cancel();
+    curSpread = Math.floor(p / perSpread());
+    renderSpread();
+    setAnchor(b.key, 0);
+    const hit = document.querySelector(`#bookSpread [data-oid="${oid}"]`) || document.querySelector(`#bookSpread [data-key="${b.key}"]`);
+    hit?.classList.add("flash-highlight");
+  }
+
   const origJumpToChapter = window.jumpToChapter;
   window.jumpToChapter = function (qNum) {
-    if (rPrefs.readingMode === "book") {
-      const key = `q${qNum}_header`;
-      for (let i = 0; i < bookPages.length; i++) {
-        if (bookPages[i].chap === qNum || bookPages[i].anchors.includes(key)) {
-          const targetSpread = bookPages[i].spreadIdx ?? 0;
-          const dir = targetSpread > currentSpread ? 1 : (targetSpread < currentSpread ? -1 : 0);
-          currentSpread = targetSpread;
-          renderCurrentSpread(dir);
-          break;
-        }
-      }
-      if (window.innerWidth <= 1120) document.body.classList.remove("sidebar-open-mobile");
-      document.body.classList.remove("book-sidebar-peek");
-      return;
-    }
-    if (origJumpToChapter) origJumpToChapter(qNum);
+    if (rPrefs.readingMode !== "book") return origJumpToChapter?.(qNum);
+    buildContentModel();
+    const b = blockByKey.get(`q${qNum}_header`);
+    if (b && L) goToBlock(b, "chapter-" + qNum);
+    document.body.classList.remove("sidebar-open-mobile", "book-sidebar-peek");
   };
 
   const origJumpToSection = window.jumpToSection;
   window.jumpToSection = function (secId) {
-    if (rPrefs.readingMode === "book") {
-      for (let i = 0; i < bookPages.length; i++) {
-        if (bookPages[i].anchors.includes(secId)) {
-          const targetSpread = bookPages[i].spreadIdx ?? 0;
-          const dir = targetSpread > currentSpread ? 1 : (targetSpread < currentSpread ? -1 : 0);
-          currentSpread = targetSpread;
-          renderCurrentSpread(dir);
-          const targetEl = document.getElementById(secId);
-          if (targetEl) {
-            targetEl.classList.remove("flash-highlight");
-            void targetEl.offsetWidth;
-            targetEl.classList.add("flash-highlight");
-            targetEl.scrollIntoView({ block: "nearest" });
+    if (rPrefs.readingMode !== "book") return origJumpToSection?.(secId);
+    buildContentModel();
+    const b = idToBlock.get(secId);
+    if (b && L) goToBlock(b, secId);
+    document.body.classList.remove("sidebar-open-mobile", "book-sidebar-peek");
+  };
+
+  window.jumpFromSearch = function (id) {
+    const overlay = document.getElementById("labOverlay");
+    if (overlay) { overlay.classList.remove("open"); overlay.setAttribute("aria-hidden", "true"); }
+    document.documentElement.style.overflow = "";
+    window.jumpToSection(id);
+  };
+
+  // ---------------------------------------------------------------- scroll <-> book position
+  function getScrollAnchor() {
+    buildContentModel();
+    const line = 82;
+    for (const ch of chapters) {
+      for (const b of ch.blocks) {
+        const r = b.el.getBoundingClientRect();
+        if (!r.height || r.bottom <= line + 4) continue;
+        let o = 0;
+        if (r.top < line) {
+          if (b.type === "text") {
+            let lo = 0, hi = b.el.textContent.length - 1;
+            while (lo < hi) {
+              const mid = (lo + hi) >> 1;
+              const rg = document.createRange();
+              const [n, off] = textPoint(b.el, mid);
+              rg.setStart(n, off); rg.setEnd(n, Math.min(n.length, off + 1));
+              if (rg.getBoundingClientRect().bottom <= line + 4) lo = mid + 1; else hi = mid;
+            }
+            o = lo;
+          } else if (b.type === "list" || b.type === "table") {
+            const items = b.type === "list" ? Array.from(b.el.children) : Array.from(b.el.querySelector("tbody").rows);
+            o = Math.max(0, items.findIndex(x => x.getBoundingClientRect().bottom > line + 4));
           }
-          break;
         }
+        return { k: b.key, o };
       }
-      if (window.innerWidth <= 1120) document.body.classList.remove("sidebar-open-mobile");
-      document.body.classList.remove("book-sidebar-peek");
+    }
+    return { k: "cover", o: 0 };
+  }
+
+  function scrollToAnchor(a) {
+    const b = blockByKey.get(a.k);
+    if (!b) return;
+    let top = b.el.getBoundingClientRect().top;
+    if (a.o > 0) {
+      if (b.type === "text") {
+        const rg = document.createRange();
+        const [n, off] = textPoint(b.el, a.o);
+        rg.setStart(n, off); rg.setEnd(n, Math.min(n.length, off + 1));
+        top = rg.getBoundingClientRect().top || top;
+      } else if (b.type === "list") top = b.el.children[a.o]?.getBoundingClientRect().top ?? top;
+      else if (b.type === "table") top = b.el.querySelector("tbody").rows[a.o]?.getBoundingClientRect().top ?? top;
+    }
+    window.scrollTo({ top: Math.max(0, top + window.scrollY - 84), behavior: "instant" });
+  }
+
+  let scrollModeEntry = null; // { anchor, scrollY } used for an exact round trip
+
+  window.setReadingMode = function (mode) {
+    if (mode !== "scroll" && mode !== "book") return;
+    const active = document.body.classList.contains("book-mode-active");
+    if (mode === rPrefs.readingMode && (mode === "scroll" || active)) return;
+    if (mode === "book") {
+      const a = getScrollAnchor();
+      scrollModeEntry = { a, y: window.scrollY };
+      rPrefs.readingMode = "book";
+      document.body.classList.add("book-mode-active");
+      setAnchor(a.k, a.o);
+      applyTypographyAndDensity();
+      syncDefaultPageRule();
+      saveReadingPrefs();
+      openBook();
+    } else {
+      BookTurn.cancel();
+      buildContentModel();
+      const a = loadAnchor();
+      rPrefs.readingMode = "scroll";
+      clearTimeout(jobTimer); buildToken++;
+      document.body.classList.remove("book-mode-active", "bk-immersive");
+      measureHost?.remove();
+      if (L && !L.done) L = null;
+      applyTypographyAndDensity();
+      syncDefaultPageRule();
+      saveReadingPrefs();
+      requestAnimationFrame(() => {
+        if (scrollModeEntry && scrollModeEntry.a.k === a.k && scrollModeEntry.a.o === a.o) window.scrollTo({ top: scrollModeEntry.y, behavior: "instant" });
+        else scrollToAnchor(a);
+      });
+    }
+  };
+
+  // ---------------------------------------------------------------- input: controls, taps, swipe, pen, keys
+  function originalTwin(target) {
+    const root = target.closest("[data-key]");
+    if (!root) return null;
+    const path = [];
+    for (let n = target; n !== root; n = n.parentElement) path.unshift(Array.prototype.indexOf.call(n.parentElement.children, n));
+    let o = blockByKey.get(root.dataset.key).el;
+    for (const i of path) o = o?.children[i];
+    return o ? { key: root.dataset.key, el: o } : null;
+  }
+
+  let swallowClickUntil = 0;
+  function onSpreadActivate(ev) {
+    if (ev.type === "keydown" && ev.key !== "Enter" && ev.key !== " ") return;
+    if (ev.type === "click" && performance.now() < swallowClickUntil) { ev.preventDefault(); ev.stopPropagation(); return; }
+    const flow = ev.target.closest?.(".book-page-flow");
+    if (!flow) return;
+    const ctl = ev.target.closest("[onclick], button, [role=button]");
+    if (!ctl || !flow.contains(ctl)) {
+      if (ev.type !== "click" || ev.target.closest("a, input, select, textarea, label, summary")) return;
+      if (window.getSelection().toString().trim()) return;
+      const root = ev.target.closest("[data-key]");
+      if (root) {                                  // tapping a passage pins it as the reading position
+        const page = allPages()[Number(flow.parentElement.dataset.page) - 1];
+        const f = page?.frags.find(x => x.k === root.dataset.key);
+        if (f) setAnchor(f.k, f.s);
+      }
       return;
     }
-    if (origJumpToSection) origJumpToSection(secId);
-  };
-
-  // Override openLab / closeLab so Lab search & return preserves exact Book Mode spread OR Scroll Y
-  const origOpenLab = window.openLab;
-  const origCloseLab = window.closeLab;
-  let savedBookAnchorForLab = null;
-
-  window.openLab = function (tabName, chapterFilter) {
-    if (rPrefs.readingMode === "book") {
-      savedBookAnchorForLab = { spread: currentSpread, key: getActiveBookAnchor() };
+    ev.preventDefault();
+    ev.stopPropagation();
+    const twin = originalTwin(ctl);
+    if (!twin) return;
+    const blockEl = blockByKey.get(twin.key).el;
+    const before = blockEl.innerHTML;
+    setAnchor(twin.key, 0);
+    twin.el.click();
+    if (rPrefs.readingMode === "book" && blockEl.innerHTML !== before) {
+      recomposeChapterOf(twin.key);
+      document.querySelector(`#bookSpread [data-key="${twin.key}"] [aria-controls], #bookSpread [data-key="${twin.key}"] button`)?.focus({ preventScroll: true });
     }
-    if (origOpenLab) origOpenLab(tabName, chapterFilter);
-  };
+  }
 
-  window.closeLab = function () {
-    if (origCloseLab) origCloseLab();
-    if (rPrefs.readingMode === "book" && savedBookAnchorForLab) {
-      currentSpread = savedBookAnchorForLab.spread;
-      renderCurrentSpread(0);
-      savedBookAnchorForLab = null;
+  function bindBookInput() {
+    const spread = document.getElementById("bookSpread");
+    spread.addEventListener("click", onSpreadActivate, true);
+    spread.addEventListener("keydown", onSpreadActivate, true);
+    let g = null;
+    spread.addEventListener("pointerdown", e => {
+      if (!e.isPrimary || e.pointerType === "mouse") return;
+      if (e.target.closest("button:not(.book-edge-zone), input, select, textarea, a")) return;
+      // The S Pen over text belongs to selection; pen page turns start in the margins.
+      if (e.pointerType === "pen" && e.target.closest(".book-page-flow [data-key]")) return;
+      if (window.getSelection().toString()) return;
+      g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lastX: e.clientX, lastT: performance.now(), v: 0, drag: false };
+    });
+    spread.addEventListener("pointermove", e => {
+      if (!g || e.pointerId !== g.id) return;
+      const dx = e.clientX - g.x, dy = e.clientY - g.y, now = performance.now();
+      if (!g.drag) {
+        if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; return; }
+        if (Math.abs(dx) < 16 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if (now - g.t > 600 || window.getSelection().toString()) { g = null; return; }  // long press = selecting
+        if (!BookTurn.begin(dx < 0 ? 1 : -1)) { g = null; return; }
+        g.drag = true; g.dir = dx < 0 ? 1 : -1;
+        try { spread.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      g.v = (e.clientX - g.lastX) / Math.max(1, now - g.lastT);
+      g.lastX = e.clientX; g.lastT = now;
+      const span = spread.clientWidth * (perSpread() === 2 ? 0.72 : 0.9);
+      BookTurn.draw(Math.max(0, Math.min(0.995, (-dx * g.dir) / span)));
+    });
+    const end = (e, cancelled) => {
+      if (!g || e.pointerId !== g.id) return;
+      if (g.drag) {
+        const dx = (e.clientX - g.x) * -g.dir;
+        const v = -g.v * g.dir;
+        const commit = !cancelled && (v > 0.35 || (dx > spread.clientWidth * 0.14 && v > -0.2));
+        swallowClickUntil = performance.now() + 350;
+        BookTurn.settle(commit, v);
+      }
+      g = null;
+    };
+    spread.addEventListener("pointerup", e => end(e, false));
+    spread.addEventListener("pointercancel", e => end(e, true));
+
+    // Tapping the blank outer margin of a page turns it.
+    spread.addEventListener("click", e => {
+      if (performance.now() < swallowClickUntil) return;
+      const slot = e.target.closest(".book-page-slot");
+      if (!slot || e.target.closest(".book-page-flow [data-key], button, a") || window.getSelection().toString()) return;
+      const r = spread.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+      if (x < 0.09) window.turnPage(-1); else if (x > 0.91) window.turnPage(1);
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    const overlay = document.getElementById("labOverlay");
+    const labOpen = overlay && overlay.classList.contains("open");
+    if (e.key === "Escape") {
+      if (labOpen) return;
+      const pPop = document.getElementById("printChoicePopover");
+      if (pPop && !pPop.hasAttribute("hidden")) return window.closePrintPopover();
+      const pop = document.getElementById("readingStudioPopover");
+      if (pop && !pop.hasAttribute("hidden")) return window.closeReadingPopover();
+      if (document.body.classList.contains("bk-immersive")) return setImmersive(false);
+      if (document.body.getAttribute("data-focus") === "true") window.toggleFocusMode();
+      return;
     }
-  };
+    if (rPrefs.readingMode !== "book" || labOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.shiftKey) return;
+    if (document.querySelector(".sv-s-overlay:not([hidden]), .sv-forest-backdrop:not([hidden])")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); window.turnPage(1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); window.turnPage(-1); }
+    else if (e.key === "Home") { e.preventDefault(); window.jumpToBookPage(1); }
+    else if (e.key === "End") { e.preventDefault(); finishLayoutNow(); window.jumpToBookPage(allPages().length); }
+  });
 
-  // Override focus, theme & sidebar toggles so density tokens + Forest Sanctuary + Vault Settings stay in sync
+  // ---------------------------------------------------------------- immersive reading, theme, sidebar, focus
+  function setImmersive(on) {
+    document.body.classList.toggle("bk-immersive", on);
+    try {
+      if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    } catch (e) {}
+    scheduleBookRepaginate(220);
+  }
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && document.body.classList.contains("bk-immersive")) setImmersive(false);
+  });
+
+  function addImmersiveControls() {
+    const bar = document.querySelector("#bookBottomBar .book-bar-group:last-child");
+    if (!bar || document.getElementById("btnBookImmersive")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "btnBookImmersive"; b.className = "book-nav-btn";
+    b.textContent = "⛶ Full page"; b.setAttribute("aria-label", "Read full screen");
+    b.onclick = () => setImmersive(true);
+    bar.insertBefore(b, bar.firstChild);
+    const x = document.createElement("button");
+    x.type = "button"; x.id = "btnBookImmersiveExit"; x.className = "bk-exit";
+    x.textContent = "⛶"; x.setAttribute("aria-label", "Exit full screen reading");
+    x.onclick = () => setImmersive(false);
+    document.body.appendChild(x);
+    document.getElementById("bookStatusText")?.setAttribute("aria-live", "polite");
+  }
+
   const origToggleTheme = window.toggleTheme;
   window.toggleTheme = function () {
     if (origToggleTheme) origToggleTheme();
@@ -13642,38 +14202,29 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     if (S) S.update({ theme: t }, { silent: true });
     applyTypographyAndDensity();
   };
+
+  let focusHintTimer = null;
   function revealFocusExitBriefly(ms) {
     const pill = document.getElementById("focusExitHint");
     if (!pill || document.body.getAttribute("data-focus") !== "true") return;
     pill.classList.add("visible");
     clearTimeout(focusHintTimer);
-    focusHintTimer = setTimeout(() => {
-      pill.classList.remove("visible");
-    }, ms || 2800);
+    focusHintTimer = setTimeout(() => pill.classList.remove("visible"), ms || 2800);
   }
 
   let enteredFullscreenWithFocus = false;
   const origToggleFocus = window.toggleFocusMode;
   window.toggleFocusMode = function () {
-    if (window.StudyVaultForest) {
-      window.StudyVaultForest.open();
-      return;
-    }
-    const keepKey = rPrefs.readingMode === "book" ? getActiveBookAnchor() : null;
+    if (window.StudyVaultForest) { window.StudyVaultForest.open(); return; }
     const keepScrollY = window.scrollY;
     if (origToggleFocus) origToggleFocus();
-    const isNowFocus = document.body.getAttribute("data-focus") === "true";
+    const on = document.body.getAttribute("data-focus") === "true";
     window.closeReadingPopover();
     applyTypographyAndDensity();
-
-    if (isNowFocus) {
+    if (on) {
       revealFocusExitBriefly(2600);
       if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        try {
-          document.documentElement.requestFullscreen().then(() => {
-            enteredFullscreenWithFocus = true;
-          }).catch(() => {});
-        } catch (e) {}
+        try { document.documentElement.requestFullscreen().then(() => { enteredFullscreenWithFocus = true; }).catch(() => {}); } catch (e) {}
       }
     } else {
       clearTimeout(focusHintTimer);
@@ -13683,22 +14234,15 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
         try { document.exitFullscreen().catch(() => {}); } catch (e) {}
       }
     }
-
-    if (rPrefs.readingMode === "book") {
-      requestAnimationFrame(() => buildBookPages(keepKey));
-    } else if (keepScrollY > 0) {
-      requestAnimationFrame(() => window.scrollTo({ top: keepScrollY, behavior: "instant" }));
-    }
+    if (rPrefs.readingMode === "book") scheduleBookRepaginate(220);
+    else if (keepScrollY > 0) requestAnimationFrame(() => window.scrollTo({ top: keepScrollY, behavior: "instant" }));
   };
-
   document.addEventListener("fullscreenchange", function () {
     if (!document.fullscreenElement && enteredFullscreenWithFocus && document.body.getAttribute("data-focus") === "true") {
       enteredFullscreenWithFocus = false;
       window.toggleFocusMode();
     }
   });
-
-  // Single quiet tap in Focus Mode briefly reveals the minimal exit pill (ignoring links/buttons/selection/edge-turns)
   document.addEventListener("click", function (ev) {
     if (document.body.getAttribute("data-focus") !== "true") return;
     if (ev.target.closest("a, button, input, select, textarea, .book-edge-zone, .focus-exit-pill, .lab-overlay")) return;
@@ -13707,130 +14251,32 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
   });
   const origToggleSidebar = window.toggleSidebar;
   window.toggleSidebar = function () {
-    if (rPrefs.readingMode === "book" && window.innerWidth > 1120) {
-      document.body.classList.toggle("book-sidebar-peek");
-      return;
-    }
+    if (rPrefs.readingMode === "book" && window.innerWidth > 1120) { document.body.classList.toggle("book-sidebar-peek"); return; }
     if (origToggleSidebar) origToggleSidebar();
-    scheduleBookRepaginate();
   };
 
-  // Override jumpFromSearch safely
-  window.jumpFromSearch = function (id) {
-    const overlay = document.getElementById("labOverlay");
-    if (overlay) {
-      overlay.classList.remove("open");
-      overlay.setAttribute("aria-hidden", "true");
-    }
-    document.documentElement.style.overflow = "";
-    savedBookAnchorForLab = null;
-    window.jumpToSection(id);
-  };
-
-  // Keyboard navigation in Book Mode & Escape exits Popovers / Focus Mode
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      const overlay = document.getElementById("labOverlay");
-      if (overlay && overlay.classList.contains("open")) return;
-      const pPop = document.getElementById("printChoicePopover");
-      if (pPop && !pPop.hasAttribute("hidden")) {
-        window.closePrintPopover();
-        return;
-      }
-      const pop = document.getElementById("readingStudioPopover");
-      if (pop && !pop.hasAttribute("hidden")) {
-        window.closeReadingPopover();
-        return;
-      }
-      if (document.body.getAttribute("data-focus") === "true") {
-        window.toggleFocusMode();
-      }
-      return;
-    }
-    if (rPrefs.readingMode !== "book") return;
-    const overlay = document.getElementById("labOverlay");
-    if (overlay && overlay.classList.contains("open")) return;
-    const tag = document.activeElement?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-
-    if (e.key === "ArrowRight" || e.key === "PageDown") {
-      e.preventDefault();
-      window.turnPage(1);
-    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-      e.preventDefault();
-      window.turnPage(-1);
-    }
-  });
-
-  // Touch swipe navigation in Book Mode (respecting portrait vertical scroll & wide tables)
-  let touchStartX = 0, touchStartY = 0, touchIgnore = false;
-  document.addEventListener("touchstart", function (e) {
-    if (rPrefs.readingMode !== "book" || e.touches.length !== 1) return;
-    const spread = document.getElementById("bookSpread");
-    if (!spread || !spread.contains(e.target)) { touchIgnore = true; return; }
-    const scrollable = e.target.closest(".table-wrap, .formula-panel, .svg-scroll");
-    if (scrollable && scrollable.scrollWidth > scrollable.clientWidth + 4) {
-      touchIgnore = true;
-      return;
-    }
-    touchIgnore = false;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-
-  document.addEventListener("touchend", function (e) {
-    if (rPrefs.readingMode !== "book" || touchIgnore || e.changedTouches.length !== 1) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.45) {
-      window.turnPage(dx < 0 ? 1 : -1);
-    }
-  }, { passive: true });
-
-  // Dual Print System:
-  //   1) Standard Study PDF (continuous A4 portrait academic workbook)
-  //   2) Book Mode Proof PDF (faithful facing-page Book Mode spreads on A4 landscape pages)
-  let pendingPrintMode = null; // "standard" | "book" | null
+  // ---------------------------------------------------------------- printing
+  let pendingPrintMode = null;
   let activePrintCleanup = null;
 
   function syncDefaultPageRule(overrideMode) {
-    const ruleEl = document.getElementById("bookProofDynamicPageRule");
-    if (!ruleEl) return;
-    const useBook = overrideMode ? (overrideMode === "book") : (rPrefs.readingMode === "book");
-    ruleEl.textContent = useBook
-      ? "@page { size: A4 landscape; margin: 4mm; }"
-      : "@page { size: A4 portrait; margin: 14mm 12mm; }";
+    const rule = document.getElementById("bookProofDynamicPageRule");
+    if (!rule) return;
+    const useBook = overrideMode ? overrideMode === "book" : rPrefs.readingMode === "book";
+    rule.textContent = useBook ? "@page { size: A4 landscape; margin: 4mm; }" : "@page { size: A4 portrait; margin: 14mm 12mm; }";
   }
 
-  function createProofSlotEl(sideClass, pageObj, displayNum, totalPages, showSingleTotal) {
+  function proofSlot(side, page, idx, total) {
     const slot = document.createElement("section");
-    slot.className = "book-page-slot " + sideClass;
-
-    const rHead = document.createElement("div");
-    rHead.className = "book-running-head";
-    const hL = document.createElement("span");
-    const hR = document.createElement("span");
-    rHead.appendChild(hL);
-    rHead.appendChild(hR);
-
-    const flow = document.createElement("div");
-    flow.className = "book-page-flow";
-
-    const rFoot = document.createElement("div");
-    rFoot.className = "book-running-foot";
-    const fNum = document.createElement("span");
-    rFoot.appendChild(fNum);
-    if (showSingleTotal) {
-      const fTot = document.createElement("span");
-      fTot.textContent = `of ${String(totalPages).padStart(2, "0")}`;
-      rFoot.appendChild(fTot);
-    }
-
-    slot.appendChild(rHead);
-    slot.appendChild(flow);
-    slot.appendChild(rFoot);
-
-    populatePageSlotEl(flow, pageObj, hL, hR, fNum, displayNum);
+    slot.className = "book-page-slot " + (side ? "book-page-right" : "book-page-left");
+    const [a, b] = headText(page, side);
+    slot.innerHTML = '<div class="book-running-head"><span></span><span></span></div><div class="book-page-flow"></div><div class="book-running-foot"><span></span></div>';
+    const head = slot.querySelectorAll(".book-running-head span");
+    head[0].textContent = a; head[1].textContent = b;
+    slot.querySelector(".book-running-foot span").textContent = page ? String(idx + 1).padStart(2, "0") : "";
+    if (page) page.frags.forEach(f => slot.querySelector(".book-page-flow").appendChild(materialise(f, L.box)));
+    else slot.querySelector(".book-page-flow").innerHTML = '<div class="book-verso-break"><div class="verso-ornament">❦</div><div>End of Study Journal</div></div>';
+    void total;
     return slot;
   }
 
@@ -13839,271 +14285,137 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     syncDefaultPageRule("standard");
     document.documentElement.classList.remove("printing-book-proof");
     document.body.classList.remove("printing-book-proof");
-
-    const wasBook = (rPrefs.readingMode === "book");
-    let prePrintKey = null;
-    let savedSpreadIdx = currentSpread;
-    if (wasBook) {
-      prePrintKey = getActiveBookAnchor();
-      document.body.classList.remove("book-mode-active");
-      restoreOriginalScrollDom();
-    }
-
+    const wasBook = rPrefs.readingMode === "book";
+    if (wasBook) document.body.classList.remove("book-mode-active");
     activePrintCleanup = function () {
-      activePrintCleanup = null;
-      pendingPrintMode = null;
-      if (wasBook) {
-        document.body.classList.add("book-mode-active");
-        requestAnimationFrame(() => {
-          buildBookPages(prePrintKey);
-          if (savedSpreadIdx >= 0 && savedSpreadIdx < bookSpreads.length) {
-            currentSpread = savedSpreadIdx;
-            renderCurrentSpread(false);
-          }
-          syncDefaultPageRule();
-        });
-      } else {
-        syncDefaultPageRule();
-      }
+      activePrintCleanup = null; pendingPrintMode = null;
+      if (wasBook) { document.body.classList.add("book-mode-active"); renderSpread(); }
+      syncDefaultPageRule();
     };
   }
 
-  function prepareBookProofDom() {
+  function prepareBookProofDom(range) {
     if (activePrintCleanup) activePrintCleanup();
-
-    const wasBook = (rPrefs.readingMode === "book");
-    const savedScrollY = window.scrollY;
-    const savedSpreadIdx = currentSpread;
-    const leftFlow = document.getElementById("bookLeftFlow");
-    const rightFlow = document.getElementById("bookRightFlow");
-    const savedLeftScroll = leftFlow ? leftFlow.scrollTop : 0;
-    const savedRightScroll = rightFlow ? rightFlow.scrollTop : 0;
-
-    if (!wasBook) {
-      snapshotOriginalDomOnce();
-      const scrollKey = getScrollAnchor();
-      document.body.classList.add("book-mode-active");
-      buildBookPages(scrollKey);
-    } else if (!bookSpreads.length) {
-      buildBookPages(getActiveBookAnchor());
-    }
-
-    const shellEl = document.getElementById("bookReaderShell");
-    const sRect = shellEl ? shellEl.getBoundingClientRect() : null;
-    const maxBindW = currentLayout === "single" ? 780 : 1380;
-    const proofW = Math.max(
-      680,
-      Math.min(maxBindW, Math.round((sRect && sRect.width > 200) ? sRect.width : Math.min(maxBindW, window.innerWidth - 36)))
-    );
-    const proofH = Math.max(
-      420,
-      Math.round((sRect && sRect.height > 200) ? sRect.height : Math.max(480, window.innerHeight - 130))
-    );
-    // Fit exact screen spread box proportionally inside A4 landscape printable box (297x210mm minus 4mm margins)
-    const proofZoom = Math.min(1, 1074 / proofW, 744 / proofH);
-
-    // Move live nodes out of active spread slots cleanly into #bookPool without triggering repagination
-    flushSlotToPool(leftFlow);
-    flushSlotToPool(rightFlow);
-
+    const wasBook = rPrefs.readingMode === "book";
+    const savedY = window.scrollY;
+    buildContentModel();
+    if (!wasBook) { document.body.classList.add("book-mode-active"); applyPageGeometry(); }
+    const box = (wasBook && L) ? L.box : measureBox();
+    const sig = signature(box);
+    if (!L || L.sig !== sig) L = layoutCache.get(sig) || newLayout(sig, box);
+    finishLayoutNow();
+    const pages = allPages(), n = perSpread();
+    const shell = shellEl();
+    const rect = shell.querySelector(".book-binding").getBoundingClientRect();
+    const W = Math.round(rect.width), H = Math.round(rect.height);
     const root = document.getElementById("bookProofPrintRoot");
-    if (root) {
-      root.innerHTML = "";
-      root.style.setProperty("--proof-w", proofW + "px");
-      root.style.setProperty("--proof-h", proofH + "px");
-      root.style.setProperty("--proof-zoom", proofZoom.toFixed(4));
-
-      const totalPages = Math.max(1, bookPages.length);
-      const frag = document.createDocumentFragment();
-
-      bookSpreads.forEach(sp => {
-        const sheet = document.createElement("div");
-        sheet.className = "book-proof-sheet";
-
-        const stage = document.createElement("div");
-        stage.className = "book-proof-stage";
-
-        const frame = document.createElement("div");
-        frame.className = "book-proof-frame";
-
-        const proofShell = document.createElement("div");
-        proofShell.className = "book-reader-shell book-proof-shell";
-        proofShell.setAttribute("data-layout", currentLayout);
-        proofShell.setAttribute("data-book-density", rPrefs.bookDensity);
-        if (currentLayout === "double" && sp.singleCentered) {
-          proofShell.setAttribute("data-spread-mode", "single-centered");
-        }
-
-        const binding = document.createElement("div");
-        binding.className = "book-binding";
-
-        const spread = document.createElement("div");
-        spread.className = "book-spread";
-
-        const leftPage = sp.left || null;
-        const rightPage = (currentLayout === "double" && !sp.singleCentered) ? (sp.right || null) : null;
-        const leftNum = leftPage ? (leftPage.index + 1) : 1;
-        const rightNum = rightPage ? (rightPage.index + 1) : leftNum;
-        const singleModeFoot = !(currentLayout === "double" && !sp.singleCentered);
-
-        spread.appendChild(createProofSlotEl("book-page-left", leftPage, leftNum, totalPages, singleModeFoot));
-        if (currentLayout === "double" && !sp.singleCentered) {
-          spread.appendChild(createProofSlotEl("book-page-right", rightPage, rightNum, totalPages, false));
-        }
-
-        binding.appendChild(spread);
-        proofShell.appendChild(binding);
-        frame.appendChild(proofShell);
-        stage.appendChild(frame);
-        sheet.appendChild(stage);
-        frag.appendChild(sheet);
-      });
-
-      root.appendChild(frag);
+    root.textContent = "";
+    root.style.setProperty("--proof-w", W + "px");
+    root.style.setProperty("--proof-h", H + "px");
+    root.style.setProperty("--proof-zoom", Math.min(1.2, 1088 / W, 748 / H).toFixed(4));
+    const frag = document.createDocumentFragment();
+    const spreads = Math.ceil(pages.length / n);
+    const [a, z] = range || [0, spreads];
+    for (let s = a; s < Math.min(spreads, z); s++) {
+      const sheet = document.createElement("div"); sheet.className = "book-proof-sheet";
+      sheet.innerHTML = '<div class="book-proof-stage"><div class="book-proof-frame"><div class="book-reader-shell book-proof-shell"><div class="book-binding"><div class="book-spread"></div></div></div></div></div>';
+      const ps = sheet.querySelector(".book-proof-shell");
+      ps.setAttribute("data-layout", curLayout);
+      ps.setAttribute("data-book-density", rPrefs.bookDensity);
+      ps.style.cssText = shell.style.cssText;
+      const sp = sheet.querySelector(".book-spread");
+      for (let side = 0; side < n; side++) sp.appendChild(proofSlot(side, pages[s * n + side] || null, s * n + side, pages.length));
+      frag.appendChild(sheet);
     }
-
+    root.appendChild(frag);
     syncDefaultPageRule("book");
     document.documentElement.classList.add("printing-book-proof");
     document.body.classList.add("printing-book-proof");
-
+    root.querySelectorAll(".book-page-flow > *").forEach(fitWidths);
     activePrintCleanup = function () {
-      activePrintCleanup = null;
-      pendingPrintMode = null;
+      activePrintCleanup = null; pendingPrintMode = null;
       document.documentElement.classList.remove("printing-book-proof");
       document.body.classList.remove("printing-book-proof");
-
-      const pool = document.getElementById("bookPool");
-      const rootEl = document.getElementById("bookProofPrintRoot");
-      if (rootEl) {
-        rootEl.querySelectorAll(".book-page-flow").forEach(flow => {
-          while (flow.firstChild) {
-            const ch = flow.firstChild;
-            if (ch.classList && ch.classList.contains("book-verso-break")) ch.remove();
-            else if (pool) pool.appendChild(ch);
-            else ch.remove();
-          }
-        });
-        rootEl.innerHTML = "";
-      }
-
+      root.textContent = "";
+      measureHost?.remove();
       if (!wasBook) {
         document.body.classList.remove("book-mode-active");
-        restoreOriginalScrollDom();
-        syncDefaultPageRule();
-        requestAnimationFrame(() => window.scrollTo({ top: savedScrollY, behavior: "instant" }));
-      } else {
-        syncDefaultPageRule();
-        currentSpread = Math.min(Math.max(0, bookSpreads.length - 1), Math.max(0, savedSpreadIdx));
-        renderCurrentSpread(false);
-        if (leftFlow) leftFlow.scrollTop = savedLeftScroll;
-        if (rightFlow) rightFlow.scrollTop = savedRightScroll;
-      }
+        requestAnimationFrame(() => window.scrollTo({ top: savedY, behavior: "instant" }));
+      } else renderSpread();
+      syncDefaultPageRule();
     };
   }
 
   window.printStandardStudyPdf = function () {
-    window.closePrintPopover?.();
-    pendingPrintMode = "standard";
-    prepareStandardPrintDom();
-    window.print();
+    window.closePrintPopover?.(); pendingPrintMode = "standard"; prepareStandardPrintDom(); window.print();
   };
-
-  window.printBookModeProofPdf = function () {
-    window.closePrintPopover?.();
-    pendingPrintMode = "book";
-    prepareBookProofDom();
-    window.print();
+  window.printBookModeProofPdf = async function () {
+    window.closePrintPopover?.(); pendingPrintMode = "book";
+    buildContentModel(); await loadAssets();
+    prepareBookProofDom(); window.print();
   };
-
   window.addEventListener("beforeprint", function () {
     if (activePrintCleanup) return;
     const mode = pendingPrintMode || (rPrefs.readingMode === "book" ? "book" : "standard");
-    if (mode === "book") {
-      prepareBookProofDom();
-    } else {
-      prepareStandardPrintDom();
-    }
+    if (mode === "book") prepareBookProofDom(); else prepareStandardPrintDom();
   });
+  window.addEventListener("afterprint", () => activePrintCleanup?.());
 
-  window.addEventListener("afterprint", function () {
-    if (activePrintCleanup) activePrintCleanup();
-  });
-
-  // Subscribe cleanly to Study Vault Global Settings (multi-tab + Settings modal live updates)
+  // ---------------------------------------------------------------- settings, viewport, boot
   if (S) {
-    let lastSig = "";
     S.subscribe(function (g) {
       const changedMode = g.readingMode !== rPrefs.readingMode;
-      const repagSig = [
-        g.hwEnabled, g.hwStyle, g.fontSize, g.lineHeight, g.hwFontScale, g.headingScale,
-        g.paragraphSpacing, g.letterSpacing, g.bookDensity, g.bookLayoutPref,
-        g.marginInner, g.marginOuter, g.marginTop, g.marginBottom, g.pageMaxWidth, g.pageMaxHeightPct,
-        g.imgSizePreset, g.imgMaxHeightPct, g.imgWidthPct, g.imgSpacing, g.showCaptions,
-        g.formulaPadScale, g.formulaGapScale, g.tableDensity, g.tableFontScale, g.aiPanelStyle,
-        g.showBookHeaders, g.showBookFooters
-      ].join("|");
-
-      rPrefs.hwEnabled = g.hwEnabled;
-      rPrefs.hwStyle = g.hwStyle;
-      rPrefs.fontSize = g.fontSize;
-      rPrefs.lineHeight = g.lineHeight;
-      rPrefs.bookDensity = g.bookDensity;
-      rPrefs.bookLayoutPref = g.bookLayoutPref || "auto";
-      rPrefs.pageAnim = g.pageAnim;
-
+      Object.assign(rPrefs, {
+        hwEnabled: g.hwEnabled, hwStyle: g.hwStyle, fontSize: g.fontSize, lineHeight: g.lineHeight,
+        bookDensity: g.bookDensity, bookLayoutPref: g.bookLayoutPref || "auto", pageAnim: g.pageAnim
+      });
       applyTypographyAndDensity();
-      if (changedMode && document.readyState !== "loading") {
-        window.setReadingMode(g.readingMode);
-      } else if (rPrefs.readingMode === "book" && lastSig && lastSig !== repagSig) {
-        scheduleBookRepaginate();
-      }
-      lastSig = repagSig;
+      document.documentElement.setAttribute("data-sv-paper", g.paperTone || "ivory");
+      if (changedMode && document.readyState !== "loading") window.setReadingMode(g.readingMode);
+      else scheduleBookRepaginate();
     });
   }
 
-  // Debounced resize / ResizeObserver / tablet rotation handler (updates both Scroll image tokens and Book pagination)
-  window.addEventListener("resize", () => {
+  let lastViewport = "";
+  function onViewportChange() {
     updateResponsiveImageTokens();
-    scheduleBookRepaginate();
-  });
-  window.addEventListener("orientationchange", () => {
-    updateResponsiveImageTokens();
-    scheduleBookRepaginate();
-  });
-  if (typeof ResizeObserver !== "undefined") {
-    let roTimer = null;
-    const shellRo = new ResizeObserver(() => {
-      if (rPrefs.readingMode !== "book") return;
-      clearTimeout(roTimer);
-      roTimer = setTimeout(() => scheduleBookRepaginate(), 110);
-    });
-    const bookShellObs = document.getElementById("bookReaderShell");
-    if (bookShellObs) shellRo.observe(bookShellObs);
+    if (rPrefs.readingMode !== "book" || document.documentElement.classList.contains("printing-book-proof")) return;
+    if (window.visualViewport && window.visualViewport.scale > 1.05) return;           // pinch zoom must not reflow
+    if (document.activeElement?.matches?.("input[type=number], input[type=search], textarea")) return; // soft keyboard
+    const v = window.innerWidth + "x" + window.innerHeight;
+    if (v === lastViewport) return;
+    lastViewport = v;
+    scheduleBookRepaginate(180);
   }
+  window.addEventListener("resize", onViewportChange);
+  window.visualViewport?.addEventListener("resize", onViewportChange);
 
-  // Initialize Reading Studio & Book Mode cleanly AFTER main script DOMContentLoaded
+  window.StudyVaultBookEngine = {
+    stats,
+    ready: () => document.documentElement.getAttribute("data-book-ready") === "true" && !!L && L.done,
+    pages: () => allPages().map(p => ({ c: p.c, u: p.u, why: p.why, part: p.part, frags: p.frags })),
+    box: () => L && L.box,
+    anchor: () => ({ ...loadAnchor() }),
+    spread: () => curSpread,
+    goToAnchor: (k, o) => { finishLayoutNow(); setAnchor(k, o); goToPage(Math.max(0, pageOfAnchor(allPages(), anchor))); setAnchor(k, o); },
+    blocks: () => { buildContentModel(); return chapters.flatMap(c => c.blocks.map(b => ({ k: b.key, c: b.c, type: b.type, n: unitCount(b), len: b.el.textContent.length }))); },
+    prepareProof: async range => { buildContentModel(); await loadAssets(); pendingPrintMode = "book"; prepareBookProofDom(range); },
+    endProof: () => activePrintCleanup?.(),
+    clearCache: () => { layoutCache.clear(); L = null; try { localStorage.removeItem(CACHE_KEY); } catch (e) {} }
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
-    // Re-run after existing inline DOMContentLoaded completes
     setTimeout(function () {
       classifyImages();
       applyTypographyAndDensity();
+      document.documentElement.setAttribute("data-sv-paper", (S && S.get().paperTone) || "ivory");
       syncDefaultPageRule();
+      bindBookInput();
+      addImmersiveControls();
       if (rPrefs.readingMode === "book") {
-        const restoreKey = rPrefs.lastAnchor?.key || "cover";
         document.body.classList.add("book-mode-active");
-        buildBookPages(restoreKey);
+        openBook();
       }
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => {
-          if (rPrefs.readingMode === "book") scheduleBookRepaginate();
-        });
-      }
-      // Watch image loads in journal for dynamic repagination
-      document.querySelectorAll("#journalReader img").forEach(img => {
-        if (!img.complete) {
-          img.addEventListener("load", () => scheduleBookRepaginate(), { once: true });
-        }
-      });
     }, 20);
   });
 })();

@@ -87,6 +87,7 @@
     quizSpacingScale: 1.0,
     // 4. Themes & Appearance
     theme: 'day', // day | evening
+    paperTone: 'ivory', // ivory | white | sepia | sage (Book Mode)
     // 5. Focus & Timer
     focusDefaultMode: 'timed', // timed | open
     focusDefaultMinutes: 25,
@@ -147,6 +148,7 @@
       showBookHeaders: p.showBookHeaders !== false,
       showBookFooters: p.showBookFooters !== false,
       pageAnim: p.pageAnim === 'slide' ? 'slide' : '3d',
+      paperTone: ['white', 'sepia', 'sage'].includes(p.paperTone) ? p.paperTone : 'ivory',
       imgSizePreset,
       imgMaxHeightPct: Math.round(clamp(p.imgMaxHeightPct, 65, 135, d.imgMaxHeightPct)),
       imgWidthPct: Math.round(clamp(p.imgWidthPct, 60, 100, d.imgWidthPct)),
