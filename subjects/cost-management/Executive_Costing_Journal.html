@@ -1885,8 +1885,70 @@ table.acct-table tr.total-row td {
 .topbar-actions { gap: 4px; padding-left: 4px; }
 .topbar-actions .btn-ui { padding: 0 8px; font-size: 11.8px; min-width: 40px; }
 
-/* Auto-collapse desktop sidebar in Book Mode so two facing pages get full hardcover width (~600px/page on 1280px) */
-body.book-mode-active .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+/* Focus Mode: True distraction-free full-viewport reading (hides ALL app UI chrome in both Scroll & Book modes) */
+body[data-focus="true"] .topbar,
+body[data-focus="true"] .progress-strip,
+body[data-focus="true"] .sidebar,
+body[data-focus="true"] .book-bottom-bar,
+body[data-focus="true"] .back-to-top,
+body[data-focus="true"] .studio-popover {
+  display: none !important;
+}
+body[data-focus="true"] .workspace {
+  padding-top: 0 !important;
+}
+body[data-focus="true"]:not(.book-mode-active) .reader-shell {
+  margin-left: 0 !important;
+  padding: 28px 24px 72px !important;
+}
+body[data-focus="true"].book-mode-active .reader-shell {
+  margin-left: 0 !important;
+  padding: 8px 12px !important;
+  height: 100vh !important;
+}
+body[data-focus="true"] .book-binding {
+  max-width: 1460px;
+}
+body[data-focus="true"] .book-running-head { opacity: 0.58; }
+body[data-focus="true"] .book-running-foot { opacity: 0.68; }
+body[data-focus="true"] .book-edge-zone { color: transparent; }
+body[data-focus="true"] .book-edge-zone:hover { background: transparent; color: rgba(196, 164, 106, 0.45); }
+
+/* Subtle Auto-Hiding Focus Mode Exit Pill (appears only briefly on entry or quiet tap) */
+.focus-exit-pill {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 600;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(23, 25, 30, 0.84);
+  backdrop-filter: blur(8px);
+  color: #F5F0E6;
+  border: 1px solid rgba(196, 164, 106, 0.55);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+  box-shadow: var(--shadow-md);
+}
+body[data-focus="true"] .focus-exit-pill {
+  display: inline-flex;
+}
+body[data-focus="true"] .focus-exit-pill.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-exit-pill { transition: none; }
+}
 body.book-mode-active.book-sidebar-peek .sidebar { transform: translateX(0); }
 body.book-mode-active .reader-shell { margin-left: 0 !important; }
 body.book-mode-active .book-bottom-bar { left: 0 !important; }
@@ -2275,12 +2337,15 @@ body[data-hw="notebook"] .book-page-flow h1.sec-h1 {
   font-weight: 700;
 }
 body[data-hw="notebook"] .chapter-body strong,
-body[data-hw="notebook"] .book-page-flow strong {
+body[data-hw="notebook"] .book-page-flow > :not(.chapter-header):not(.journal-cover) strong {
   color: var(--navy);
 }
 [data-theme="evening"] body[data-hw="notebook"] .chapter-body strong,
-[data-theme="evening"] body[data-hw="notebook"] .book-page-flow strong {
+[data-theme="evening"] body[data-hw="notebook"] .book-page-flow > :not(.chapter-header):not(.journal-cover) strong {
   color: var(--gold-soft);
+}
+.book-page-flow .chapter-header strong {
+  color: var(--gold-soft) !important;
 }
 body[data-hw="studygram"] .chapter-body h1.sec-h1,
 body[data-hw="studygram"] .book-page-flow h1.sec-h1 {
@@ -2379,6 +2444,49 @@ body.book-mode-active .book-reader-shell {
   perspective: 2400px;
   transform-style: preserve-3d;
 }
+/* Auto-collapse desktop sidebar in Book Mode so two facing pages get full hardcover width (~600px/page on 1280px) */
+body.book-mode-active .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+
+/* Book Page Density Variations (Relaxed default = breathing room, generous margins) */
+.book-reader-shell[data-book-density="relaxed"] .book-page-slot {
+  padding: 22px 42px 16px;
+}
+.book-reader-shell[data-book-density="relaxed"] .book-page-left { padding-right: 46px; }
+.book-reader-shell[data-book-density="relaxed"] .book-page-right { padding-left: 46px; }
+.book-reader-shell[data-book-density="relaxed"] .book-page-flow p {
+  margin-bottom: calc(var(--p-gap) * 1.18);
+}
+
+.book-reader-shell[data-book-density="balanced"] .book-page-slot {
+  padding: 16px 32px 13px;
+}
+.book-reader-shell[data-book-density="balanced"] .book-page-left { padding-right: 36px; }
+.book-reader-shell[data-book-density="balanced"] .book-page-right { padding-left: 36px; }
+
+.book-reader-shell[data-book-density="compact"] .book-page-slot {
+  padding: 12px 22px 10px;
+}
+.book-reader-shell[data-book-density="compact"] .book-page-left { padding-right: 26px; }
+.book-reader-shell[data-book-density="compact"] .book-page-right { padding-left: 26px; }
+
+/* Single-Centered Spread Mode (for Cover title page or odd chapter-end folio in Landscape — avoids awkward half-empty spreads) */
+.book-reader-shell[data-spread-mode="single-centered"] .book-spread {
+  grid-template-columns: 1fr;
+  max-width: 740px;
+  width: 100%;
+  margin: 0 auto;
+}
+.book-reader-shell[data-spread-mode="single-centered"] .book-binding {
+  max-width: 760px;
+}
+.book-reader-shell[data-spread-mode="single-centered"] .book-spread::after,
+.book-reader-shell[data-spread-mode="single-centered"] .book-page-right {
+  display: none;
+}
+.book-reader-shell[data-spread-mode="single-centered"] .book-page-left {
+  border-right: 0;
+}
+
 .book-reader-shell[data-layout="single"] .book-spread {
   grid-template-columns: 1fr;
   max-width: 760px;
@@ -2467,15 +2575,18 @@ body.book-mode-active .book-reader-shell {
 /* Harmonise content inside book pages */
 .book-page-flow > :first-child { margin-top: 0 !important; }
 .book-page-flow .journal-cover {
-  margin-bottom: 10px;
-  padding: 20px 20px;
+  margin-bottom: 6px;
+  padding: 16px 18px;
 }
+.book-page-flow .cover-title { font-size: clamp(24px, 3vw, 34px); margin-bottom: 8px; }
+.book-page-flow .cover-subtitle { font-size: 14.5px; margin-bottom: 12px; }
 .book-page-flow .cover-grid {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
-.book-page-flow .cover-card { padding: 9px 11px; }
+.book-page-flow .cover-card { padding: 8px 10px; }
+.book-page-flow .cover-tools-row { margin-top: 12px; gap: 8px; }
 .book-page-flow .chapter-header {
   margin: 0 0 calc(var(--p-gap) * 1.1) !important;
   padding: 16px 20px;
@@ -2553,9 +2664,10 @@ body.book-mode-active .book-reader-shell {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
-.book-page-left .book-running-foot { justify-content: flex-start; }
-.book-page-right .book-running-foot { justify-content: flex-end; }
-.book-reader-shell[data-layout="single"] .book-page-left .book-running-foot { justify-content: space-between; }
+.book-page-left .book-running-foot { justify-content: flex-start; gap: 6px; }
+.book-page-right .book-running-foot { justify-content: flex-end; gap: 6px; }
+.book-reader-shell[data-layout="single"] .book-page-left .book-running-foot,
+.book-reader-shell[data-spread-mode="single-centered"] .book-page-left .book-running-foot { justify-content: space-between; }
 
 /* 3D Page Turn Animation Overlay Sheet */
 .book-flip-sheet {
@@ -2609,18 +2721,46 @@ body[data-page-anim="slide"] .book-flip-sheet.turning-backward {
 }
 
 @keyframes bookTurnForward {
-  0% { transform: rotateY(0deg); opacity: 0.98; box-shadow: -6px 0 24px rgba(15,17,22,0.18); }
-  55% { transform: rotateY(-92deg) skewY(-0.6deg); opacity: 0.92; box-shadow: -18px 0 36px rgba(15,17,22,0.28); }
-  100% { transform: rotateY(-176deg); opacity: 0; box-shadow: 0 0 0 rgba(0,0,0,0); }
+  0% {
+    transform: rotateY(0deg);
+    opacity: 0.99;
+    box-shadow: -6px 0 22px rgba(15,17,22,0.16);
+    filter: brightness(1);
+  }
+  48% {
+    transform: rotateY(-88deg) skewY(-0.5deg);
+    opacity: 0.94;
+    box-shadow: -22px 0 42px rgba(15,17,22,0.28);
+    filter: brightness(0.95);
+  }
+  100% {
+    transform: rotateY(-174deg);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
 }
 @keyframes bookTurnBackward {
-  0% { transform: rotateY(0deg); opacity: 0.98; box-shadow: 6px 0 24px rgba(15,17,22,0.18); }
-  55% { transform: rotateY(92deg) skewY(0.6deg); opacity: 0.92; box-shadow: 18px 0 36px rgba(15,17,22,0.28); }
-  100% { transform: rotateY(176deg); opacity: 0; box-shadow: 0 0 0 rgba(0,0,0,0); }
+  0% {
+    transform: rotateY(0deg);
+    opacity: 0.99;
+    box-shadow: 6px 0 22px rgba(15,17,22,0.16);
+    filter: brightness(1);
+  }
+  48% {
+    transform: rotateY(88deg) skewY(0.5deg);
+    opacity: 0.94;
+    box-shadow: 22px 0 42px rgba(15,17,22,0.28);
+    filter: brightness(0.95);
+  }
+  100% {
+    transform: rotateY(174deg);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
 }
 @keyframes bookSlideSingle {
   0% { opacity: 0.88; transform: translateX(0); }
-  100% { opacity: 0; transform: translateX(-18px); }
+  100% { opacity: 0; transform: translateX(-16px); }
 }
 
 /* Edge Tap Zones for Tablet Thumb/S Pen */
@@ -2734,9 +2874,10 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
 
 @media print {
   .studio-popover, .book-reader-shell, .book-bottom-bar, .mode-switch-pill,
-  .btn-hw-toggle, .font-readout, .book-edge-zone {
+  .btn-hw-toggle, .font-readout, .book-edge-zone, .focus-exit-pill {
     display: none !important;
   }
+  body[data-focus="true"] .topbar { display: none !important; }
   body.book-mode-active .reader-shell {
     height: auto !important;
     overflow: visible !important;
@@ -2853,6 +2994,13 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <button type="button" class="studio-step-btn" onclick="adjustLineHeight(0.08)" title="Looser line spacing">↕+</button>
     </div>
 
+    <div class="studio-sec-label"><span>Book Page Composition Density</span></div>
+    <div class="density-row" style="margin-bottom:10px;">
+      <button type="button" class="preset-chip active" data-book-density="relaxed" onclick="setBookDensity('relaxed')">Relaxed<small>Default · Spacious book</small></button>
+      <button type="button" class="preset-chip" data-book-density="balanced" onclick="setBookDensity('balanced')">Balanced<small>Classic textbook</small></button>
+      <button type="button" class="preset-chip" data-book-density="compact" onclick="setBookDensity('compact')">Compact<small>More per page</small></button>
+    </div>
+
     <div class="studio-sec-label"><span>Book Mode &amp; Page Turn</span></div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
       <div class="seg-pair" role="group" aria-label="Reading layout">
@@ -2865,6 +3013,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       </div>
     </div>
   </div>
+  <button type="button" class="focus-exit-pill" id="focusExitHint" onclick="toggleFocusMode()" aria-label="Exit Focus Mode">✕ Exit Focus · Esc</button>
 
   <div class="progress-strip"><div class="progress-fill" id="progressFill"></div></div>
 
@@ -8871,6 +9020,11 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
         <div class="book-bar-group">
           <span class="book-page-status" id="bookStatusText">Spread 1 of 1</span>
           <input type="number" class="book-page-jump" id="bookPageJumpInput" min="1" value="1" aria-label="Jump to page number" onchange="jumpToBookPage(this.value)">
+          <div class="seg-pair" role="group" aria-label="Page density" style="margin-left:6px;background:rgba(255,255,255,0.08);">
+            <button type="button" class="seg-opt" style="min-height:34px;min-width:0;padding:0 9px;font-size:11.5px;color:#E2DAC8;" data-bar-density="relaxed" onclick="setBookDensity('relaxed')">Relaxed</button>
+            <button type="button" class="seg-opt" style="min-height:34px;min-width:0;padding:0 9px;font-size:11.5px;color:#E2DAC8;" data-bar-density="balanced" onclick="setBookDensity('balanced')">Balanced</button>
+            <button type="button" class="seg-opt" style="min-height:34px;min-width:0;padding:0 9px;font-size:11.5px;color:#E2DAC8;" data-bar-density="compact" onclick="setBookDensity('compact')">Compact</button>
+          </div>
         </div>
         <div class="book-bar-group">
           <button type="button" class="book-nav-btn" id="btnBookNext" onclick="turnPage(1)">Next ›</button>
@@ -9764,6 +9918,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     fontSize: 18,
     lineHeight: 1.72,
     densityPreset: "custom",
+    bookDensity: "relaxed",
     readingMode: "scroll",
     pageAnim: "3d",
     lastAnchor: null
@@ -9786,6 +9941,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     prefs.fontSize = Math.min(26, Math.max(11, Math.round(Number(prefs.fontSize) || 18)));
     prefs.lineHeight = Math.min(2.1, Math.max(1.25, Number(prefs.lineHeight) || 1.72));
     if (!["focus", "notebook", "studygram"].includes(prefs.hwStyle)) prefs.hwStyle = "notebook";
+    if (!["relaxed", "balanced", "compact"].includes(prefs.bookDensity)) prefs.bookDensity = "relaxed";
     if (!["scroll", "book"].includes(prefs.readingMode)) prefs.readingMode = "scroll";
     if (!["3d", "slide"].includes(prefs.pageAnim)) prefs.pageAnim = "3d";
     return prefs;
@@ -9849,9 +10005,20 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     document.querySelectorAll(".hw-style-card").forEach(c => {
       c.classList.toggle("active", c.dataset.hwStyle === rPrefs.hwStyle && rPrefs.hwEnabled);
     });
-    document.querySelectorAll(".preset-chip").forEach(c => {
+    document.querySelectorAll(".preset-chip[data-preset]").forEach(c => {
       c.classList.toggle("active", c.dataset.preset === rPrefs.densityPreset);
     });
+    document.querySelectorAll("[data-book-density]").forEach(c => {
+      c.classList.toggle("active", c.dataset.bookDensity === rPrefs.bookDensity);
+    });
+    document.querySelectorAll("[data-bar-density]").forEach(c => {
+      const act = c.dataset.barDensity === rPrefs.bookDensity;
+      c.classList.toggle("active", act);
+      c.style.background = act ? "var(--gold)" : "transparent";
+      c.style.color = act ? "var(--charcoal)" : "#E2DAC8";
+    });
+    const bookShell = document.getElementById("bookReaderShell");
+    if (bookShell) bookShell.setAttribute("data-book-density", rPrefs.bookDensity);
 
     const isBook = rPrefs.readingMode === "book";
     document.getElementById("btnModeScroll")?.classList.toggle("active", !isBook);
@@ -9922,6 +10089,14 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     saveReadingPrefs();
   };
 
+  window.setBookDensity = function (density) {
+    if (!["relaxed", "balanced", "compact"].includes(density)) return;
+    rPrefs.bookDensity = density;
+    applyTypographyAndDensity();
+    saveReadingPrefs();
+    scheduleBookRepaginate();
+  };
+
   window.toggleReadingPopover = function () {
     const pop = document.getElementById("readingStudioPopover");
     const btn = document.getElementById("btnHandwriting");
@@ -9955,12 +10130,14 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
   let originalNodes = []; // [{ chap: 0..6, bodyEl, nodes: [Element] }]
   let bookItems = [];     // Flat atomic/splittable descriptors referencing real DOM nodes
   let splitCleanups = []; // Restore spliced tables/lists back cleanly
-  let bookPages = [];     // [{ chap, chapTitle, partTitle, isVersoBreak, nodes: [], anchors: [] }]
-  let currentSpread = 0;  // Spread index (each spread shows 2 pages in double, 1 page in single)
+  let bookPages = [];     // [{ index, chap, chapTitle, partTitle, nodes: [], anchors: [], spreadIdx }]
+  let bookSpreads = [];   // [{ left: PageObj, right: PageObj|null, singleCentered: boolean }]
+  let currentSpread = 0;  // Index into bookSpreads
   let currentLayout = "double"; // 'double' | 'single'
   let bookIsTurning = false;
   let repagTimer = null;
   let preservedAnchorKey = null;
+  let focusHintTimer = null;
 
   function detectBookLayout() {
     return (window.innerWidth >= 1024 && window.innerWidth > window.innerHeight) ? "double" : "single";
@@ -10037,9 +10214,8 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
   }
 
   function getActiveBookAnchor() {
-    const pages = currentLayout === "double"
-      ? [bookPages[currentSpread * 2], bookPages[currentSpread * 2 + 1]].filter(Boolean)
-      : [bookPages[currentSpread]].filter(Boolean);
+    const sp = bookSpreads[currentSpread];
+    const pages = sp ? [sp.left, sp.right].filter(Boolean) : [];
     for (const pg of pages) {
       if (pg.anchors && pg.anchors.length) return pg.anchors[0];
     }
@@ -10077,11 +10253,18 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     if (!shell || !leftFlow || !measureCol || !pool) return;
 
     shell.setAttribute("data-layout", currentLayout);
+    shell.setAttribute("data-book-density", rPrefs.bookDensity);
+    shell.removeAttribute("data-spread-mode");
 
     // Measure exact available inner width and height of one rendered page flow container
     const flowRect = leftFlow.getBoundingClientRect();
     const flowW = Math.max(280, Math.floor(flowRect.width - 6));
-    const flowH = Math.max(320, Math.floor(flowRect.height - 6));
+    const flowH = Math.max(300, Math.floor(flowRect.height - 6));
+    const densityMult = rPrefs.bookDensity === "relaxed" ? 0.76 : (rPrefs.bookDensity === "balanced" ? 0.88 : 0.97);
+    const softCapH = rPrefs.bookDensity === "relaxed"
+      ? Math.min(flowH * densityMult, Math.max(300, flowH - 84))
+      : Math.floor(flowH * densityMult);
+    const splitMaxH = Math.max(240, softCapH);
 
     measureCol.style.width = flowW + "px";
     measureCol.innerHTML = "";
@@ -10153,10 +10336,10 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     for (let i = 0; i < measured.length; i++) {
       const m = measured[i];
       const splitInfo = rowMeasurements.get(m.el);
-      if (splitInfo && m.h > flowH * 0.72) {
+      if (splitInfo && m.h > splitMaxH * 0.85) {
         if (splitInfo.kind === "table" && splitInfo.rows.length > 3) {
           const { tbl, thead, tbody, thH, rows, rHs } = splitInfo;
-          const maxBodyH = Math.max(120, flowH - thH - 28);
+          const maxBodyH = Math.max(110, splitMaxH - thH - 28);
           // Group rows into chunks that never exceed 1 page
           const chunks = [];
           let curChunk = [];
@@ -10217,7 +10400,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
           }
         } else if (splitInfo.kind === "list" && splitInfo.items.length > 3) {
           const { items, iHs } = splitInfo;
-          const maxListH = Math.max(120, flowH - 24);
+          const maxListH = Math.max(110, splitMaxH - 24);
           const chunks = [];
           let curChunk = [];
           let accH = 0;
@@ -10308,15 +10491,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       }
 
       if (b.isChapStart) {
-        // In 2-page landscape (left=even index 0 -> Page 1?, wait: let Spread 0 = Cover on Left/Right OR Spread 0 = Page 01 Cover?
-        // Look at user's diagram: Left = Page 08 (even), Right = Page 09 (odd) -> index 0 = Page 01 (Cover Right), wait: index 1 = Left (02), index 2 = Right (03)!
-        // Let's make 1-based Page Number = index + 1:
-        // Spread 0: Left (index 0, Page 01 Cover) | Right (index 1, Page 02 Q1 start or vice versa) — OR cleanly:
-        // Every Left slot is index % 2 === 0, every Right slot is index % 2 === 1!
-        // Right-hand page = odd slot index (pages.length % 2 === 1) so left/right pairing aligns chapters on Right page!
-        if (currentLayout === "double" && pages.length > 0 && pages.length % 2 === 0) {
-          startNewPage(b.chap, b.chapTitle, "End of Previous Case", true);
-        }
+        // Start every new major chapter cleanly on a new page (bookSpreads pairs Left+Right cleanly per chapter)
         startNewPage(b.chap, b.chapTitle, b.chapTitle, false);
         curPart = b.chapTitle;
       } else if (!curPage) {
@@ -10333,40 +10508,71 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
           nextB.el.classList.contains("formula-panel") ||
           nextB.el.classList.contains("kpi-callout")
         );
-        keepWithNextExtra = isVisualOrCard ? Math.min(260, nextB.h) : Math.min(72, nextB.h);
+        keepWithNextExtra = isVisualOrCard ? Math.min(240, nextB.h) : Math.min(72, nextB.h);
       }
       const effH = b.h + (curPage.nodes.length > 0 ? Math.max(8, Math.min(18, b.mb)) : 0);
 
-      if (curPage.nodes.length > 0 && (curH + effH + keepWithNextExtra > flowH)) {
+      // Gentle pull for last tiny tail block of a chapter (avoid lonely 1-line trailing pages)
+      const isLastOfChap = !nextB || nextB.chap !== b.chap;
+      const limitH = (isLastOfChap && b.h < softCapH * 0.22) ? Math.floor(flowH * 0.94) : softCapH;
+
+      if (curPage.nodes.length > 0 && (curH + effH + keepWithNextExtra > limitH)) {
         startNewPage(b.chap, b.chapTitle, curPart, false);
       }
 
       curPage.nodes.push(b.el);
       if (b.key) curPage.anchors.push(b.key);
-      // Track any heading/section IDs inside
       if (b.el.id) curPage.anchors.push(b.el.id);
       b.el.querySelectorAll?.("[id]").forEach(sub => curPage.anchors.push(sub.id));
 
       curH += effH;
-      // If cover page alone fills cleanly, keep cover on its own opening spread page
-      if (b.chap === 0 && currentLayout === "double") {
-        // Reserve clean start for Chapter 1 on next Right-hand page (Handled cleanly above)
+    }
+
+    // Build intelligent spreads (avoid sparse/empty half-spreads: Cover & odd trailing folios render centered cleanly)
+    bookPages = pages;
+    bookSpreads = [];
+    if (currentLayout === "single") {
+      bookPages.forEach((pg, idx) => {
+        pg.spreadIdx = idx;
+        bookSpreads.push({ left: pg, right: null, singleCentered: false });
+      });
+    } else {
+      let idx = 0;
+      while (idx < bookPages.length) {
+        const pg = bookPages[idx];
+        if (pg.chap === 0) {
+          pg.spreadIdx = bookSpreads.length;
+          bookSpreads.push({ left: pg, right: null, singleCentered: true });
+          idx += 1;
+          continue;
+        }
+        const nextPg = bookPages[idx + 1];
+        if (nextPg && nextPg.chap === pg.chap) {
+          const spIdx = bookSpreads.length;
+          pg.spreadIdx = spIdx;
+          nextPg.spreadIdx = spIdx;
+          bookSpreads.push({ left: pg, right: nextPg, singleCentered: false });
+          idx += 2;
+        } else {
+          // Chapter finished on odd page count -> render single centered folio instead of blank empty facing half
+          pg.spreadIdx = bookSpreads.length;
+          bookSpreads.push({ left: pg, right: null, singleCentered: true });
+          idx += 1;
+        }
       }
     }
 
-    bookPages = pages;
-
-    // Resolve target page index from preserved anchor key
-    let targetPageIdx = 0;
+    // Resolve target spread index from preserved anchor key
+    let targetSpreadIdx = 0;
     if (targetAnchorKey) {
       for (let pi = 0; pi < bookPages.length; pi++) {
         if (bookPages[pi].anchors.includes(targetAnchorKey)) {
-          targetPageIdx = pi;
+          targetSpreadIdx = bookPages[pi].spreadIdx || 0;
           break;
         }
       }
     }
-    currentSpread = currentLayout === "double" ? Math.floor(targetPageIdx / 2) : targetPageIdx;
+    currentSpread = Math.min(Math.max(0, bookSpreads.length - 1), Math.max(0, targetSpreadIdx));
     renderCurrentSpread(false);
   }
 
@@ -10417,15 +10623,20 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
 
   function renderCurrentSpread(animateDir) {
     const totalPages = Math.max(1, bookPages.length);
-    const maxSpread = currentLayout === "double"
-      ? Math.max(0, Math.ceil(totalPages / 2) - 1)
-      : totalPages - 1;
+    const maxSpread = Math.max(0, bookSpreads.length - 1);
     currentSpread = Math.min(maxSpread, Math.max(0, currentSpread));
 
-    const leftIdx = currentLayout === "double" ? currentSpread * 2 : currentSpread;
-    const rightIdx = currentLayout === "double" ? currentSpread * 2 + 1 : -1;
-    const leftPage = bookPages[leftIdx] || null;
-    const rightPage = rightIdx >= 0 ? (bookPages[rightIdx] || null) : null;
+    const sp = bookSpreads[currentSpread] || { left: null, right: null, singleCentered: false };
+    const leftPage = sp.left || null;
+    const rightPage = (currentLayout === "double" && !sp.singleCentered) ? (sp.right || null) : null;
+    const leftNum = leftPage ? (leftPage.index + 1) : 1;
+    const rightNum = rightPage ? (rightPage.index + 1) : leftNum;
+
+    const shell = document.getElementById("bookReaderShell");
+    if (shell) {
+      if (currentLayout === "double" && sp.singleCentered) shell.setAttribute("data-spread-mode", "single-centered");
+      else shell.removeAttribute("data-spread-mode");
+    }
 
     const leftFlow = document.getElementById("bookLeftFlow");
     const rightFlow = document.getElementById("bookRightFlow");
@@ -10433,9 +10644,8 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
 
     // Capture lightweight clone for 3D page turn animation BEFORE swapping
     if (animateDir && flipSheet) {
-      const srcSlot = animateDir > 0
-        ? document.getElementById(currentLayout === "double" ? "bookRightSlot" : "bookLeftSlot")
-        : document.getElementById("bookLeftSlot");
+      const useRightSlot = (currentLayout === "double" && !sp.singleCentered && animateDir > 0);
+      const srcSlot = document.getElementById(useRightSlot ? "bookRightSlot" : "bookLeftSlot");
       if (srcSlot) {
         flipSheet.innerHTML = srcSlot.innerHTML.replace(/\sid="[^"]*"/g, "");
         flipSheet.classList.remove("turning-forward", "turning-backward");
@@ -10445,7 +10655,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
         flipSheet._tid = setTimeout(() => {
           flipSheet.classList.remove("turning-forward", "turning-backward");
           flipSheet.innerHTML = "";
-        }, 360);
+        }, 380);
       }
     }
 
@@ -10455,17 +10665,17 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       document.getElementById("bookLeftHeadLeft"),
       document.getElementById("bookLeftHeadRight"),
       document.getElementById("bookLeftPageNum"),
-      leftIdx + 1
+      leftNum
     );
 
-    if (currentLayout === "double") {
+    if (currentLayout === "double" && !sp.singleCentered) {
       renderPageSlot(
         rightFlow,
         rightPage,
         document.getElementById("bookRightHeadLeft"),
         document.getElementById("bookRightHeadRight"),
         document.getElementById("bookRightPageNum"),
-        rightIdx + 1
+        rightNum
       );
       const st = document.getElementById("bookSingleTotalFoot");
       if (st) st.style.display = "none";
@@ -10485,17 +10695,16 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
 
     const status = document.getElementById("bookStatusText");
     if (status) {
-      if (currentLayout === "double") {
-        const p2 = rightPage ? `–${String(rightIdx + 1).padStart(2, "0")}` : "";
-        status.textContent = `Pages ${String(leftIdx + 1).padStart(2, "0")}${p2} of ${totalPages} · Spread ${currentSpread + 1}/${maxSpread + 1}`;
+      if (currentLayout === "double" && rightPage) {
+        status.textContent = `Pages ${String(leftNum).padStart(2, "0")}–${String(rightNum).padStart(2, "0")} of ${totalPages} · Spread ${currentSpread + 1}/${maxSpread + 1}`;
       } else {
-        status.textContent = `Page ${leftIdx + 1} of ${totalPages}`;
+        status.textContent = `Page ${String(leftNum).padStart(2, "0")} of ${totalPages}`;
       }
     }
     const jumpInp = document.getElementById("bookPageJumpInput");
     if (jumpInp) {
       jumpInp.max = String(totalPages);
-      jumpInp.value = String(leftIdx + 1);
+      jumpInp.value = String(leftNum);
     }
     const pf = document.getElementById("progressFill");
     if (pf) {
@@ -10504,7 +10713,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     }
 
     // Sync active sidebar chapter + persist exact block anchor
-    const refPage = (leftPage && !leftPage.isVersoBreak) ? leftPage : (rightPage || leftPage);
+    const refPage = leftPage || rightPage;
     if (refPage) {
       const activeChap = Math.max(1, refPage.chap || 1);
       document.querySelectorAll(".chap-nav-btn").forEach(b => {
@@ -10523,10 +10732,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
 
   window.turnPage = function (delta) {
     if (rPrefs.readingMode !== "book" || bookIsTurning) return;
-    const totalPages = Math.max(1, bookPages.length);
-    const maxSpread = currentLayout === "double"
-      ? Math.max(0, Math.ceil(totalPages / 2) - 1)
-      : totalPages - 1;
+    const maxSpread = Math.max(0, bookSpreads.length - 1);
     const target = Math.min(maxSpread, Math.max(0, currentSpread + delta));
     if (target === currentSpread) return;
     bookIsTurning = true;
@@ -10538,7 +10744,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
   window.jumpToBookPage = function (pageNum) {
     if (rPrefs.readingMode !== "book") return;
     const n = Math.min(bookPages.length, Math.max(1, Math.round(Number(pageNum) || 1)));
-    const targetSpread = currentLayout === "double" ? Math.floor((n - 1) / 2) : (n - 1);
+    const targetSpread = bookPages[n - 1]?.spreadIdx ?? 0;
     const dir = targetSpread > currentSpread ? 1 : (targetSpread < currentSpread ? -1 : 0);
     currentSpread = targetSpread;
     renderCurrentSpread(dir);
@@ -10595,8 +10801,8 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     if (rPrefs.readingMode === "book") {
       const key = `q${qNum}_header`;
       for (let i = 0; i < bookPages.length; i++) {
-        if (!bookPages[i].isVersoBreak && (bookPages[i].chap === qNum || bookPages[i].anchors.includes(key))) {
-          const targetSpread = currentLayout === "double" ? Math.floor(i / 2) : i;
+        if (bookPages[i].chap === qNum || bookPages[i].anchors.includes(key)) {
+          const targetSpread = bookPages[i].spreadIdx ?? 0;
           const dir = targetSpread > currentSpread ? 1 : (targetSpread < currentSpread ? -1 : 0);
           currentSpread = targetSpread;
           renderCurrentSpread(dir);
@@ -10615,7 +10821,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     if (rPrefs.readingMode === "book") {
       for (let i = 0; i < bookPages.length; i++) {
         if (bookPages[i].anchors.includes(secId)) {
-          const targetSpread = currentLayout === "double" ? Math.floor(i / 2) : i;
+          const targetSpread = bookPages[i].spreadIdx ?? 0;
           const dir = targetSpread > currentSpread ? 1 : (targetSpread < currentSpread ? -1 : 0);
           currentSpread = targetSpread;
           renderCurrentSpread(dir);
@@ -10663,12 +10869,65 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     if (origToggleTheme) origToggleTheme();
     applyTypographyAndDensity();
   };
+  function revealFocusExitBriefly(ms) {
+    const pill = document.getElementById("focusExitHint");
+    if (!pill || document.body.getAttribute("data-focus") !== "true") return;
+    pill.classList.add("visible");
+    clearTimeout(focusHintTimer);
+    focusHintTimer = setTimeout(() => {
+      pill.classList.remove("visible");
+    }, ms || 2800);
+  }
+
+  let enteredFullscreenWithFocus = false;
   const origToggleFocus = window.toggleFocusMode;
   window.toggleFocusMode = function () {
+    const keepKey = rPrefs.readingMode === "book" ? getActiveBookAnchor() : null;
+    const keepScrollY = window.scrollY;
     if (origToggleFocus) origToggleFocus();
+    const isNowFocus = document.body.getAttribute("data-focus") === "true";
+    window.closeReadingPopover();
     applyTypographyAndDensity();
-    scheduleBookRepaginate();
+
+    if (isNowFocus) {
+      revealFocusExitBriefly(2600);
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        try {
+          document.documentElement.requestFullscreen().then(() => {
+            enteredFullscreenWithFocus = true;
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    } else {
+      clearTimeout(focusHintTimer);
+      document.getElementById("focusExitHint")?.classList.remove("visible");
+      if (document.fullscreenElement && document.exitFullscreen) {
+        enteredFullscreenWithFocus = false;
+        try { document.exitFullscreen().catch(() => {}); } catch (e) {}
+      }
+    }
+
+    if (rPrefs.readingMode === "book") {
+      requestAnimationFrame(() => buildBookPages(keepKey));
+    } else if (keepScrollY > 0) {
+      requestAnimationFrame(() => window.scrollTo({ top: keepScrollY, behavior: "instant" }));
+    }
   };
+
+  document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement && enteredFullscreenWithFocus && document.body.getAttribute("data-focus") === "true") {
+      enteredFullscreenWithFocus = false;
+      window.toggleFocusMode();
+    }
+  });
+
+  // Single quiet tap in Focus Mode briefly reveals the minimal exit pill (ignoring links/buttons/selection/edge-turns)
+  document.addEventListener("click", function (ev) {
+    if (document.body.getAttribute("data-focus") !== "true") return;
+    if (ev.target.closest("a, button, input, select, textarea, .book-edge-zone, .focus-exit-pill, .lab-overlay")) return;
+    if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+    revealFocusExitBriefly(2800);
+  });
   const origToggleSidebar = window.toggleSidebar;
   window.toggleSidebar = function () {
     if (rPrefs.readingMode === "book" && window.innerWidth > 1120) {
@@ -10691,10 +10950,19 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     window.jumpToSection(id);
   };
 
-  // Keyboard navigation in Book Mode (ArrowLeft / ArrowRight / PageUp / PageDown)
+  // Keyboard navigation in Book Mode & Escape exits Popover / Focus Mode
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      window.closeReadingPopover();
+      const overlay = document.getElementById("labOverlay");
+      if (overlay && overlay.classList.contains("open")) return;
+      const pop = document.getElementById("readingStudioPopover");
+      if (pop && !pop.hasAttribute("hidden")) {
+        window.closeReadingPopover();
+        return;
+      }
+      if (document.body.getAttribute("data-focus") === "true") {
+        window.toggleFocusMode();
+      }
       return;
     }
     if (rPrefs.readingMode !== "book") return;
