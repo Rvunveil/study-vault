@@ -1799,29 +1799,34 @@ table.acct-table tr.total-row td {
 
 /* Print / Save as PDF — Professional A4 Workbook */
 @media print {
-  @page { size: A4; margin: 14mm 12mm; }
-  html, body {
+  .topbar, .progress-strip, .sidebar, .back-to-top, .lab-overlay,
+  .chapter-footer-nav, .cover-tools-row {
+    display: none !important;
+  }
+  html:not(.printing-book-proof) .ai-hook-btn,
+  html:not(.printing-book-proof) .v-toggle-btn {
+    display: none !important;
+  }
+  html:not(.printing-book-proof), html:not(.printing-book-proof) body {
     background: #FFFFFF !important;
     color: #111111 !important;
     font-size: 11pt !important;
     line-height: 1.5 !important;
   }
-  .topbar, .progress-strip, .sidebar, .back-to-top, .lab-overlay,
-  .chapter-footer-nav, .cover-tools-row, .ai-hook-btn, .v-toggle-btn {
-    display: none !important;
-  }
-  .workspace { display: block !important; padding-top: 0 !important; }
-  .reader-shell { margin-left: 0 !important; padding: 0 !important; }
-  .reader-inner { max-width: 100% !important; }
-  .journal-cover {
+  html:not(.printing-book-proof) .workspace { display: block !important; padding-top: 0 !important; }
+  html:not(.printing-book-proof) .reader-shell { margin-left: 0 !important; padding: 0 !important; }
+  html:not(.printing-book-proof) .reader-inner { max-width: 100% !important; }
+  html:not(.printing-book-proof) .journal-cover {
     background: #FCFAF5 !important;
     color: #17191E !important;
     border: 2px solid #202C3C !important;
     box-shadow: none !important;
     break-after: page;
   }
-  .cover-title, .cover-card, .cover-card .cc-title { color: #17191E !important; }
-  .chapter-section {
+  html:not(.printing-book-proof) .cover-title,
+  html:not(.printing-book-proof) .cover-card,
+  html:not(.printing-book-proof) .cover-card .cc-title { color: #17191E !important; }
+  html:not(.printing-book-proof) .chapter-section {
     border: none !important;
     box-shadow: none !important;
     background: #FFFFFF !important;
@@ -1829,31 +1834,39 @@ table.acct-table tr.total-row td {
     margin: 0 !important;
     break-before: page;
   }
-  .chapter-header {
+  html:not(.printing-book-proof) .chapter-header {
     background: #F5F0E6 !important;
     color: #17191E !important;
     border: 1.5px solid #202C3C !important;
     border-left: 6px solid #C4A46A !important;
     margin: 0 0 18px !important;
   }
-  .chapter-header h1, .chapter-header .chap-sub { color: #17191E !important; }
+  html:not(.printing-book-proof) .chapter-header h1,
+  html:not(.printing-book-proof) .chapter-header .chap-sub { color: #17191E !important; }
   table.acct-table thead { display: table-header-group; }
   table.acct-table th { background: #202C3C !important; color: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .formula-panel, .formula-block-group, .pink-memory-trick, .kpi-callout, .editorial-diagram, .orig-figure, .ai-visual-card, .table-wrap {
+  html:not(.printing-book-proof) .formula-panel,
+  html:not(.printing-book-proof) .formula-block-group,
+  html:not(.printing-book-proof) .pink-memory-trick,
+  html:not(.printing-book-proof) .kpi-callout,
+  html:not(.printing-book-proof) .editorial-diagram,
+  html:not(.printing-book-proof) .orig-figure,
+  html:not(.printing-book-proof) .ai-visual-card,
+  html:not(.printing-book-proof) .table-wrap {
     break-inside: avoid;
   }
-  .pink-memory-trick {
+  html:not(.printing-book-proof) .pink-memory-trick {
     background: #FFF0F6 !important;
     border-color: #D63384 !important;
     color: #C2185B !important;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .ai-visual-card {
+  html:not(.printing-book-proof) .ai-visual-card {
     background: #F4EEFE !important;
     border-color: #7041A6 !important;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }
-  .ai-study-hook { display: none !important; }
+  html:not(.printing-book-proof) .ai-study-hook { display: none !important; }
 }
 </style>
 
@@ -2975,23 +2988,199 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
   100% { box-shadow: none; background: transparent; }
 }
 
+.book-nav-btn.book-proof-btn {
+  background: linear-gradient(135deg, rgba(196, 164, 106, 0.24), rgba(112, 65, 166, 0.22));
+  border-color: var(--gold);
+  color: #F7EFE2;
+  white-space: nowrap;
+}
+.book-nav-btn.book-proof-btn:hover {
+  background: linear-gradient(135deg, rgba(196, 164, 106, 0.38), rgba(112, 65, 166, 0.34));
+}
+
+.print-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.print-popover {
+  position: fixed;
+  top: calc(var(--topbar-h) + 8px);
+  right: 16px;
+  width: min(370px, calc(100vw - 24px));
+  background: var(--cream);
+  color: var(--graphite);
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  box-shadow: var(--shadow-lg);
+  padding: 14px 16px;
+  z-index: 460;
+  font-family: 'Inter', sans-serif;
+}
+.print-popover[hidden] { display: none !important; }
+.print-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--navy);
+}
+[data-theme="evening"] .print-pop-head { color: var(--gold-soft); }
+.print-option-btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--ivory);
+  color: var(--graphite);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.print-option-btn:last-child { margin-bottom: 0; }
+.print-option-btn:hover { border-color: var(--gold); background: rgba(196, 164, 106, 0.12); }
+.print-option-btn.po-book { border-color: rgba(112, 65, 166, 0.45); background: rgba(112, 65, 166, 0.06); }
+.print-option-btn.po-book:hover { border-color: var(--purple); background: rgba(112, 65, 166, 0.14); }
+.print-option-btn .po-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+[data-theme="evening"] .print-option-btn .po-title { color: var(--gold-soft); }
+.print-option-btn .po-desc {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.book-proof-print-root {
+  display: none;
+}
+
 @media print {
-  .studio-popover, .book-reader-shell, .book-bottom-bar, .mode-switch-pill,
-  .btn-hw-toggle, .font-readout, .book-edge-zone, .focus-exit-pill {
+  /* Standard Study PDF (when NOT exporting Book Mode Proof PDF) */
+  html:not(.printing-book-proof) .studio-popover,
+  html:not(.printing-book-proof) .print-popover,
+  html:not(.printing-book-proof) .book-reader-shell,
+  html:not(.printing-book-proof) .book-bottom-bar,
+  html:not(.printing-book-proof) .book-proof-print-root,
+  html:not(.printing-book-proof) .mode-switch-pill,
+  html:not(.printing-book-proof) .btn-hw-toggle,
+  html:not(.printing-book-proof) .font-readout,
+  html:not(.printing-book-proof) .book-edge-zone,
+  html:not(.printing-book-proof) .focus-exit-pill {
     display: none !important;
   }
-  body[data-focus="true"] .topbar { display: none !important; }
-  body.book-mode-active .reader-shell {
+  html:not(.printing-book-proof) body[data-focus="true"] .topbar { display: none !important; }
+  html:not(.printing-book-proof) body.book-mode-active .reader-shell {
     height: auto !important;
     overflow: visible !important;
     padding: 0 !important;
   }
-  body.book-mode-active .reader-inner {
+  html:not(.printing-book-proof) body.book-mode-active .reader-inner {
     display: block !important;
+  }
+
+  /* Book Mode Proof PDF (faithful facing-page spreads on landscape PDF sheets) */
+  html.printing-book-proof,
+  html.printing-book-proof body {
+    background: #EDE7DA !important;
+    color: var(--graphite) !important;
+    font-size: 16px !important;
+    line-height: var(--body-lh) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html.printing-book-proof body[data-theme="evening"] {
+    background: #0F1218 !important;
+  }
+  html.printing-book-proof .topbar,
+  html.printing-book-proof .progress-strip,
+  html.printing-book-proof .sidebar,
+  html.printing-book-proof .workspace,
+  html.printing-book-proof .book-bottom-bar,
+  html.printing-book-proof .studio-popover,
+  html.printing-book-proof .print-popover,
+  html.printing-book-proof .lab-overlay,
+  html.printing-book-proof .back-to-top,
+  html.printing-book-proof .focus-exit-pill,
+  html.printing-book-proof .book-edge-zone,
+  html.printing-book-proof .book-flip-sheet,
+  html.printing-book-proof .chapter-footer-nav,
+  html.printing-book-proof .cover-tools-row {
+    display: none !important;
+  }
+  html.printing-book-proof .book-proof-print-root {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  html.printing-book-proof .book-proof-print-root * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html.printing-book-proof .book-proof-sheet {
+    width: 100%;
+    height: 200mm;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden !important;
+    box-sizing: border-box;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: page !important;
+    page-break-after: always !important;
+  }
+  html.printing-book-proof .book-proof-sheet:last-child {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  html.printing-book-proof .book-proof-stage {
+    width: calc(var(--proof-w, 1244px) * var(--proof-zoom, 0.85));
+    height: calc(var(--proof-h, 648px) * var(--proof-zoom, 0.85));
+    position: relative;
+    flex-shrink: 0;
+  }
+  html.printing-book-proof .book-proof-frame {
+    width: var(--proof-w, 1244px);
+    height: var(--proof-h, 648px);
+    transform: scale(var(--proof-zoom, 0.85));
+    transform-origin: top left;
+    display: flex;
+    flex-direction: column;
+  }
+  html.printing-book-proof .book-proof-shell {
+    display: flex !important;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  html.printing-book-proof .book-proof-shell .book-binding {
+    height: 100% !important;
+    box-shadow: none !important;
+  }
+  html.printing-book-proof .book-proof-shell .book-page-flow {
+    overflow: hidden !important;
   }
 }
 
 </style>
+<style id="bookProofDynamicPageRule">@page { size: A4 portrait; margin: 14mm 12mm; }</style>
 </head>
 <body>
   <header class="topbar">
@@ -3022,9 +3211,26 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       <button type="button" class="btn-ui" onclick="adjustLineHeight(0.1)" aria-label="Adjust line spacing">↕+</button>
       <button type="button" class="btn-ui" id="btnFocus" onclick="toggleFocusMode()">Focus</button>
       <button type="button" class="btn-ui" id="btnTheme" onclick="toggleTheme()">Evening</button>
-      <button type="button" class="btn-ui btn-gold" onclick="window.print()">Print</button>
+      <div class="print-menu-wrap" id="printMenuWrap">
+        <button type="button" class="btn-ui btn-gold" id="btnPrint" onclick="togglePrintPopover()" aria-expanded="false" aria-controls="printChoicePopover">Print / PDF ▾</button>
+      </div>
     </div>
   </header>
+
+  <div class="print-popover" id="printChoicePopover" role="dialog" aria-label="PDF Export Options" hidden>
+    <div class="print-pop-head">
+      <strong>Print / Save as PDF</strong>
+      <button type="button" class="studio-step-btn" onclick="closePrintPopover()" aria-label="Close print options">✕</button>
+    </div>
+    <button type="button" class="print-option-btn" id="btnPrintStandard" onclick="printStandardStudyPdf()">
+      <span class="po-title">1. Standard Study PDF</span>
+      <span class="po-desc">Normal continuous A4 portrait academic workbook layout (preserves current Book spread afterwards).</span>
+    </button>
+    <button type="button" class="print-option-btn po-book" id="btnPrintBookProof" onclick="printBookModeProofPdf()">
+      <span class="po-title">2. Book Mode Proof PDF</span>
+      <span class="po-desc">Print Book Mode / Export Book Preview PDF — faithful two-page facing spreads on landscape pages, exactly as shown.</span>
+    </button>
+  </div>
 
   <!-- Handwriting, Compact Reading & Book Settings Popover -->
   <div class="studio-popover" id="readingStudioPopover" role="dialog" aria-label="Handwriting and Reading Preferences" hidden>
@@ -9130,6 +9336,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
           </div>
         </div>
         <div class="book-bar-group">
+          <button type="button" class="book-nav-btn book-proof-btn" id="btnBookProofPdf" onclick="printBookModeProofPdf()" title="Print Book Mode / Export Book Preview PDF (Book Mode Proof PDF)">Print Book Mode PDF</button>
           <button type="button" class="book-nav-btn" id="btnBookNext" onclick="turnPage(1)">Next ›</button>
         </div>
       </div>
@@ -9995,6 +10202,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
   });
 })();
 </script>
+<div class="book-proof-print-root" id="bookProofPrintRoot" aria-hidden="true"></div>
 
 <script id="readingExperienceEngine">
 (function () {
@@ -10256,6 +10464,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     if (!pop) return;
     const isHidden = pop.hasAttribute("hidden");
     if (isHidden) {
+      window.closePrintPopover?.();
       pop.removeAttribute("hidden");
       btn?.setAttribute("aria-expanded", "true");
     } else {
@@ -10269,13 +10478,42 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     document.getElementById("btnHandwriting")?.setAttribute("aria-expanded", "false");
   };
 
+  window.togglePrintPopover = function () {
+    const pop = document.getElementById("printChoicePopover");
+    const btn = document.getElementById("btnPrint");
+    if (!pop) return;
+    const isHidden = pop.hasAttribute("hidden");
+    if (isHidden) {
+      window.closeReadingPopover();
+      pop.removeAttribute("hidden");
+      btn?.setAttribute("aria-expanded", "true");
+    } else {
+      pop.setAttribute("hidden", "");
+      btn?.setAttribute("aria-expanded", "false");
+    }
+  };
+  window.closePrintPopover = function () {
+    const pop = document.getElementById("printChoicePopover");
+    if (pop) pop.setAttribute("hidden", "");
+    document.getElementById("btnPrint")?.setAttribute("aria-expanded", "false");
+  };
+
   document.addEventListener("click", function (ev) {
     const pop = document.getElementById("readingStudioPopover");
     const btn = document.getElementById("btnHandwriting");
     const ro = document.getElementById("fontSizeReadout");
-    if (!pop || pop.hasAttribute("hidden")) return;
-    if (pop.contains(ev.target) || btn?.contains(ev.target) || ro?.contains(ev.target)) return;
-    window.closeReadingPopover();
+    if (pop && !pop.hasAttribute("hidden")) {
+      if (!pop.contains(ev.target) && !btn?.contains(ev.target) && !ro?.contains(ev.target)) {
+        window.closeReadingPopover();
+      }
+    }
+    const pPop = document.getElementById("printChoicePopover");
+    const pBtn = document.getElementById("btnPrint");
+    if (pPop && !pPop.hasAttribute("hidden")) {
+      if (!pPop.contains(ev.target) && !pBtn?.contains(ev.target)) {
+        window.closePrintPopover();
+      }
+    }
   });
 
   // ==================== BOOK MODE CONTENT-AWARE PAGINATION ENGINE ====================
@@ -10739,7 +10977,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     renderCurrentSpread(false);
   }
 
-  function renderPageSlot(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum) {
+  function flushSlotToPool(flowEl) {
     const pool = document.getElementById("bookPool");
     if (!flowEl) return;
     while (flowEl.firstChild) {
@@ -10749,7 +10987,10 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       else ch.remove();
     }
     flowEl.scrollTop = 0;
+  }
 
+  function populatePageSlotEl(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum) {
+    if (!flowEl) return;
     if (!pageObj) {
       if (headLeftEl) headLeftEl.textContent = "THE EXECUTIVE COSTING JOURNAL";
       if (headRightEl) headRightEl.textContent = "END OF JOURNAL";
@@ -10782,6 +11023,12 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     }
 
     pageObj.nodes.forEach(el => flowEl.appendChild(el));
+  }
+
+  function renderPageSlot(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum) {
+    if (!flowEl) return;
+    flushSlotToPool(flowEl);
+    populatePageSlotEl(flowEl, pageObj, headLeftEl, headRightEl, footNumEl, displayNum);
   }
 
   function renderCurrentSpread(animateDir) {
@@ -10928,6 +11175,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       rPrefs.readingMode = "book";
       document.body.classList.add("book-mode-active");
       applyTypographyAndDensity();
+      syncDefaultPageRule();
       saveReadingPrefs();
       requestAnimationFrame(() => buildBookPages(preservedAnchorKey));
     } else {
@@ -10936,6 +11184,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
       document.body.classList.remove("book-mode-active");
       restoreOriginalScrollDom();
       applyTypographyAndDensity();
+      syncDefaultPageRule();
       saveReadingPrefs();
       requestAnimationFrame(() => {
         const el = backKey ? document.querySelector(`[data-book-key="${backKey}"]`) : null;
@@ -11113,11 +11362,16 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     window.jumpToSection(id);
   };
 
-  // Keyboard navigation in Book Mode & Escape exits Popover / Focus Mode
+  // Keyboard navigation in Book Mode & Escape exits Popovers / Focus Mode
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       const overlay = document.getElementById("labOverlay");
       if (overlay && overlay.classList.contains("open")) return;
+      const pPop = document.getElementById("printChoicePopover");
+      if (pPop && !pPop.hasAttribute("hidden")) {
+        window.closePrintPopover();
+        return;
+      }
       const pop = document.getElementById("readingStudioPopover");
       if (pop && !pop.hasAttribute("hidden")) {
         window.closeReadingPopover();
@@ -11168,25 +11422,246 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     }
   }, { passive: true });
 
-  // Clean A4 Print Bridge (restore continuous DOM before print, restore Book Mode after print)
-  let wasBookBeforePrint = false;
-  let prePrintKey = null;
-  window.addEventListener("beforeprint", function () {
-    if (rPrefs.readingMode === "book") {
-      wasBookBeforePrint = true;
+  // Dual Print System:
+  //   1) Standard Study PDF (continuous A4 portrait academic workbook)
+  //   2) Book Mode Proof PDF (faithful facing-page Book Mode spreads on A4 landscape pages)
+  let pendingPrintMode = null; // "standard" | "book" | null
+  let activePrintCleanup = null;
+
+  function syncDefaultPageRule(overrideMode) {
+    const ruleEl = document.getElementById("bookProofDynamicPageRule");
+    if (!ruleEl) return;
+    const useBook = overrideMode ? (overrideMode === "book") : (rPrefs.readingMode === "book");
+    ruleEl.textContent = useBook
+      ? "@page { size: A4 landscape; margin: 4mm; }"
+      : "@page { size: A4 portrait; margin: 14mm 12mm; }";
+  }
+
+  function createProofSlotEl(sideClass, pageObj, displayNum, totalPages, showSingleTotal) {
+    const slot = document.createElement("section");
+    slot.className = "book-page-slot " + sideClass;
+
+    const rHead = document.createElement("div");
+    rHead.className = "book-running-head";
+    const hL = document.createElement("span");
+    const hR = document.createElement("span");
+    rHead.appendChild(hL);
+    rHead.appendChild(hR);
+
+    const flow = document.createElement("div");
+    flow.className = "book-page-flow";
+
+    const rFoot = document.createElement("div");
+    rFoot.className = "book-running-foot";
+    const fNum = document.createElement("span");
+    rFoot.appendChild(fNum);
+    if (showSingleTotal) {
+      const fTot = document.createElement("span");
+      fTot.textContent = `of ${String(totalPages).padStart(2, "0")}`;
+      rFoot.appendChild(fTot);
+    }
+
+    slot.appendChild(rHead);
+    slot.appendChild(flow);
+    slot.appendChild(rFoot);
+
+    populatePageSlotEl(flow, pageObj, hL, hR, fNum, displayNum);
+    return slot;
+  }
+
+  function prepareStandardPrintDom() {
+    if (activePrintCleanup) activePrintCleanup();
+    syncDefaultPageRule("standard");
+    document.documentElement.classList.remove("printing-book-proof");
+    document.body.classList.remove("printing-book-proof");
+
+    const wasBook = (rPrefs.readingMode === "book");
+    let prePrintKey = null;
+    let savedSpreadIdx = currentSpread;
+    if (wasBook) {
       prePrintKey = getActiveBookAnchor();
       document.body.classList.remove("book-mode-active");
       restoreOriginalScrollDom();
+    }
+
+    activePrintCleanup = function () {
+      activePrintCleanup = null;
+      pendingPrintMode = null;
+      if (wasBook) {
+        document.body.classList.add("book-mode-active");
+        requestAnimationFrame(() => {
+          buildBookPages(prePrintKey);
+          if (savedSpreadIdx >= 0 && savedSpreadIdx < bookSpreads.length) {
+            currentSpread = savedSpreadIdx;
+            renderCurrentSpread(false);
+          }
+          syncDefaultPageRule();
+        });
+      } else {
+        syncDefaultPageRule();
+      }
+    };
+  }
+
+  function prepareBookProofDom() {
+    if (activePrintCleanup) activePrintCleanup();
+
+    const wasBook = (rPrefs.readingMode === "book");
+    const savedScrollY = window.scrollY;
+    const savedSpreadIdx = currentSpread;
+    const leftFlow = document.getElementById("bookLeftFlow");
+    const rightFlow = document.getElementById("bookRightFlow");
+    const savedLeftScroll = leftFlow ? leftFlow.scrollTop : 0;
+    const savedRightScroll = rightFlow ? rightFlow.scrollTop : 0;
+
+    if (!wasBook) {
+      snapshotOriginalDomOnce();
+      const scrollKey = getScrollAnchor();
+      document.body.classList.add("book-mode-active");
+      buildBookPages(scrollKey);
+    } else if (!bookSpreads.length) {
+      buildBookPages(getActiveBookAnchor());
+    }
+
+    const shellEl = document.getElementById("bookReaderShell");
+    const sRect = shellEl ? shellEl.getBoundingClientRect() : null;
+    const maxBindW = currentLayout === "single" ? 780 : 1380;
+    const proofW = Math.max(
+      680,
+      Math.min(maxBindW, Math.round((sRect && sRect.width > 200) ? sRect.width : Math.min(maxBindW, window.innerWidth - 36)))
+    );
+    const proofH = Math.max(
+      420,
+      Math.round((sRect && sRect.height > 200) ? sRect.height : Math.max(480, window.innerHeight - 130))
+    );
+    // Fit exact screen spread box proportionally inside A4 landscape printable box (297x210mm minus 4mm margins)
+    const proofZoom = Math.min(1, 1074 / proofW, 744 / proofH);
+
+    // Move live nodes out of active spread slots cleanly into #bookPool without triggering repagination
+    flushSlotToPool(leftFlow);
+    flushSlotToPool(rightFlow);
+
+    const root = document.getElementById("bookProofPrintRoot");
+    if (root) {
+      root.innerHTML = "";
+      root.style.setProperty("--proof-w", proofW + "px");
+      root.style.setProperty("--proof-h", proofH + "px");
+      root.style.setProperty("--proof-zoom", proofZoom.toFixed(4));
+
+      const totalPages = Math.max(1, bookPages.length);
+      const frag = document.createDocumentFragment();
+
+      bookSpreads.forEach(sp => {
+        const sheet = document.createElement("div");
+        sheet.className = "book-proof-sheet";
+
+        const stage = document.createElement("div");
+        stage.className = "book-proof-stage";
+
+        const frame = document.createElement("div");
+        frame.className = "book-proof-frame";
+
+        const proofShell = document.createElement("div");
+        proofShell.className = "book-reader-shell book-proof-shell";
+        proofShell.setAttribute("data-layout", currentLayout);
+        proofShell.setAttribute("data-book-density", rPrefs.bookDensity);
+        if (currentLayout === "double" && sp.singleCentered) {
+          proofShell.setAttribute("data-spread-mode", "single-centered");
+        }
+
+        const binding = document.createElement("div");
+        binding.className = "book-binding";
+
+        const spread = document.createElement("div");
+        spread.className = "book-spread";
+
+        const leftPage = sp.left || null;
+        const rightPage = (currentLayout === "double" && !sp.singleCentered) ? (sp.right || null) : null;
+        const leftNum = leftPage ? (leftPage.index + 1) : 1;
+        const rightNum = rightPage ? (rightPage.index + 1) : leftNum;
+        const singleModeFoot = !(currentLayout === "double" && !sp.singleCentered);
+
+        spread.appendChild(createProofSlotEl("book-page-left", leftPage, leftNum, totalPages, singleModeFoot));
+        if (currentLayout === "double" && !sp.singleCentered) {
+          spread.appendChild(createProofSlotEl("book-page-right", rightPage, rightNum, totalPages, false));
+        }
+
+        binding.appendChild(spread);
+        proofShell.appendChild(binding);
+        frame.appendChild(proofShell);
+        stage.appendChild(frame);
+        sheet.appendChild(stage);
+        frag.appendChild(sheet);
+      });
+
+      root.appendChild(frag);
+    }
+
+    syncDefaultPageRule("book");
+    document.documentElement.classList.add("printing-book-proof");
+    document.body.classList.add("printing-book-proof");
+
+    activePrintCleanup = function () {
+      activePrintCleanup = null;
+      pendingPrintMode = null;
+      document.documentElement.classList.remove("printing-book-proof");
+      document.body.classList.remove("printing-book-proof");
+
+      const pool = document.getElementById("bookPool");
+      const rootEl = document.getElementById("bookProofPrintRoot");
+      if (rootEl) {
+        rootEl.querySelectorAll(".book-page-flow").forEach(flow => {
+          while (flow.firstChild) {
+            const ch = flow.firstChild;
+            if (ch.classList && ch.classList.contains("book-verso-break")) ch.remove();
+            else if (pool) pool.appendChild(ch);
+            else ch.remove();
+          }
+        });
+        rootEl.innerHTML = "";
+      }
+
+      if (!wasBook) {
+        document.body.classList.remove("book-mode-active");
+        restoreOriginalScrollDom();
+        syncDefaultPageRule();
+        requestAnimationFrame(() => window.scrollTo({ top: savedScrollY, behavior: "instant" }));
+      } else {
+        syncDefaultPageRule();
+        currentSpread = Math.min(Math.max(0, bookSpreads.length - 1), Math.max(0, savedSpreadIdx));
+        renderCurrentSpread(false);
+        if (leftFlow) leftFlow.scrollTop = savedLeftScroll;
+        if (rightFlow) rightFlow.scrollTop = savedRightScroll;
+      }
+    };
+  }
+
+  window.printStandardStudyPdf = function () {
+    window.closePrintPopover?.();
+    pendingPrintMode = "standard";
+    prepareStandardPrintDom();
+    window.print();
+  };
+
+  window.printBookModeProofPdf = function () {
+    window.closePrintPopover?.();
+    pendingPrintMode = "book";
+    prepareBookProofDom();
+    window.print();
+  };
+
+  window.addEventListener("beforeprint", function () {
+    if (activePrintCleanup) return;
+    const mode = pendingPrintMode || (rPrefs.readingMode === "book" ? "book" : "standard");
+    if (mode === "book") {
+      prepareBookProofDom();
     } else {
-      wasBookBeforePrint = false;
+      prepareStandardPrintDom();
     }
   });
+
   window.addEventListener("afterprint", function () {
-    if (wasBookBeforePrint) {
-      wasBookBeforePrint = false;
-      document.body.classList.add("book-mode-active");
-      requestAnimationFrame(() => buildBookPages(prePrintKey));
-    }
+    if (activePrintCleanup) activePrintCleanup();
   });
 
   // Debounced resize / tablet rotation handler (updates both Scroll image tokens and Book pagination)
@@ -11205,6 +11680,7 @@ body.book-mode-active[data-focus="true"] .book-bottom-bar { left: 0; }
     setTimeout(function () {
       classifyImages();
       applyTypographyAndDensity();
+      syncDefaultPageRule();
       if (rPrefs.readingMode === "book") {
         const restoreKey = rPrefs.lastAnchor?.key || "cover";
         document.body.classList.add("book-mode-active");
