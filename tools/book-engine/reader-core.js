@@ -231,8 +231,9 @@
             <div class="book-reader-shell" id="bookReaderShell" data-layout="double" aria-label="Book reading mode">
               <div class="book-binding"><div class="book-spread" id="bookSpread">
                 <button type="button" class="book-edge-zone book-edge-prev" aria-label="Previous page"></button>
+                <div class="book-thumb-zone book-thumb-left" id="bookThumbZoneLeft" role="button" tabindex="0" aria-label="Left-hand thumb page turn zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
                 ${slot('Left', 'left')}${slot('Right', 'right')}
-                <div class="book-thumb-zone" id="bookThumbZone" role="button" tabindex="0" aria-label="Right-hand thumb page turn zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
+                <div class="book-thumb-zone book-thumb-right" id="bookThumbZone" role="button" tabindex="0" aria-label="Right-hand thumb page turn zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
                 <button type="button" class="book-edge-zone book-edge-next" aria-label="Next page"></button>
               </div></div>
             </div>
@@ -251,8 +252,8 @@
       doc.body.appendChild(root);
       if (!$('bookProofPrintRoot')) { const pr = doc.createElement('div'); pr.className = 'book-proof-print-root'; pr.id = 'bookProofPrintRoot'; pr.setAttribute('aria-hidden', 'true'); doc.body.appendChild(pr); }
       if (!$('bookProofDynamicPageRule')) { const st = doc.createElement('style'); st.id = 'bookProofDynamicPageRule'; doc.head.appendChild(st); }
-      root.querySelector('.book-edge-prev').addEventListener('click', () => turnPage(-1));
-      root.querySelector('.book-edge-next').addEventListener('click', () => turnPage(1));
+      root.querySelector('.book-edge-prev').addEventListener('click', () => { if (performance.now() < swallowUntil) return; turnPage(-1); });
+      root.querySelector('.book-edge-next').addEventListener('click', () => { if (performance.now() < swallowUntil) return; turnPage(1); });
       $('btnBookPrev').addEventListener('click', () => turnPage(-1));
       $('btnBookNext').addEventListener('click', () => turnPage(1));
       $('svZoomOutBtn').addEventListener('click', () => setPageZoom(pageZoom - 0.15, undefined, undefined, true));
@@ -1114,7 +1115,8 @@
 
     function bindInput() {
       const spread = $('bookSpread');
-      const thumbZone = $('bookThumbZone');
+      const thumbRight = $('bookThumbZone');
+      const thumbLeft = $('bookThumbZoneLeft');
       const zoomVp = $('svZoomViewport');
       spread.addEventListener('click', onActivate, true);
       spread.addEventListener('keydown', onActivate, true);
@@ -1122,15 +1124,18 @@
       spread.addEventListener('change', onField, true);
       spread.addEventListener('dragstart', e => e.preventDefault());
 
-      thumbZone?.addEventListener('keydown', e => {
+      thumbRight?.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turnPage(1); }
+      });
+      thumbLeft?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turnPage(-1); }
       });
 
       // Gesture priority:
       // 1. Open Image Viewer / Menu -> ignore page gestures
       // 2. S Pen over readable text -> highlighting & selection (never turned by finger swipe)
       // 3. Whole-page 2-finger pinch-to-zoom & 1-finger pan while zoomed
-      // 4. Right-hand thumb zone (L->R = Next, R->L = Prev, Tap = Next) & Book page edges
+      // 4. Bidirectional left & right thumb zones + Book page edges
       // 5. Ordinary reading, scrolling & text selection
       let g = null, pinch = null;
       const pts = new Map();
@@ -1139,6 +1144,11 @@
         return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
       };
       const sideOf = x => { const r = spread.getBoundingClientRect(); return (x - r.left) / Math.max(1, r.width); };
+      const inRect = (el, x, y) => {
+        const r = el?.getBoundingClientRect();
+        return !!(r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+      };
+      const clearThumbTouch = () => { thumbRight?.classList.remove('is-touching'); thumbLeft?.classList.remove('is-touching'); };
       // The blank outer margins, outside the column of text.
       const inMargin = x => {
         const l = $('bookLeftFlow').getBoundingClientRect(), r = (perSpread() === 2 ? $('bookRightFlow') : $('bookLeftFlow')).getBoundingClientRect();
@@ -1157,7 +1167,7 @@
 
         // 2-finger whole-page pinch-to-zoom takes priority cleanly (without cancelling Focus two-finger stationary hold)
         if (pts.size === 2 && e.pointerType !== 'pen') {
-          if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; thumbZone?.classList.remove('is-touching'); }
+          if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; clearThumbTouch(); }
           const m = pinchMetrics();
           pinch = { startD: m.d, startZ: pageZoom, startPanX: panX, startPanY: panY, mx: m.x, my: m.y, active: false };
           return;
@@ -1169,12 +1179,15 @@
         if (e.target.closest('button:not(.book-edge-zone), input, select, textarea, a, label, summary')) return;
         if (String(global.getSelection()).trim()) return;
 
-        const tr = thumbZone?.getBoundingClientRect();
-        const inThumb = !!(e.pointerType !== 'pen' && tr && e.clientX >= tr.left && e.clientX <= tr.right && e.clientY >= tr.top && e.clientY <= tr.bottom);
+        const thumbSide = e.pointerType === 'pen' || (e.pointerType === 'mouse' && !inMargin(e.clientX)) ? 0
+          : (inRect(thumbRight, e.clientX, e.clientY) ? 1 : (inRect(thumbLeft, e.clientX, e.clientY) ? -1 : 0));
+        const inThumb = thumbSide !== 0;
         // S Pen owns reading & highlighting unless explicitly in pure outer bezel outside text flow
         if (e.pointerType === 'pen') {
           if (global.StudyVaultHighlights?.isPenMode?.()) return;
-          if (!inMargin(e.clientX) && e.target.closest('.book-page-flow [data-key]') && !e.target.closest('img, figure, hr')) return;
+          const hitEls = doc.elementsFromPoint ? doc.elementsFromPoint(e.clientX, e.clientY) : [e.target];
+          const textHit = e.target.closest('.book-page-flow [data-key]') || hitEls.find(el => el.matches?.('.book-page-flow [data-key]'));
+          if (!inMargin(e.clientX) && textHit && !e.target.closest('img, figure, hr')) return;
         }
 
         // Whole-page panned single-finger drag takes priority over page swipes while zoomed in
@@ -1188,8 +1201,9 @@
         const edge = inThumb || (e.pointerType === 'touch' ? (e.clientX - r.left < edgePx || r.right - e.clientX < edgePx) : inMargin(e.clientX));
         if (e.pointerType === 'mouse' && !edge) return;
         if (turner.active) turner.cancel();
-        if (inThumb) thumbZone?.classList.add('is-touching');
-        g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, edge, thumb: inThumb, fx };
+        if (thumbSide > 0) thumbRight?.classList.add('is-touching');
+        else if (thumbSide < 0) thumbLeft?.classList.add('is-touching');
+        g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, edge, thumbSide, fx };
         if (edge && e.pointerType !== 'touch') e.preventDefault();
       });
 
@@ -1229,15 +1243,16 @@
 
         if (!g.drag) {
           const slop = g.edge ? 8 : 18;
-          if (!g.edge && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; thumbZone?.classList.remove('is-touching'); return; }
+          if (!g.edge && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; clearThumbTouch(); return; }
           if (Math.abs(dx) < slop || (!g.edge && Math.abs(dx) < Math.abs(dy) * 1.4)) return;
           if (!g.edge && (now - g.t > 550 || String(global.getSelection()).trim())) { g = null; return; }
-          // Right-hand thumb zone: L->R (dx>0) = NEXT (+1), R->L (dx<0) = PREV (-1).
-          // Standard page body / left edge: R->L (dx<0) = NEXT (+1), L->R (dx>0) = PREV (-1).
-          const dir = g.thumb ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
-          const travelDir = g.thumb ? dir : -dir;
-          if (!g.thumb && perSpread() === 2 && (dir > 0 ? g.fx < 0.5 : g.fx > 0.5)) { g = null; return; }
-          if (!turner.begin(dir, g.y)) { g = null; thumbZone?.classList.remove('is-touching'); return; }
+          // Right thumb zone (thumbSide=+1): L->R (dx>0) = NEXT (+1), R->L (dx<0) = PREV (-1); travelDir = dir
+          // Left  thumb zone (thumbSide=-1): R->L (dx<0) = NEXT (+1), L->R (dx>0) = PREV (-1); travelDir = -dir
+          // Page body / outer margins (thumbSide=0): R->L (dx<0) = NEXT (+1), L->R (dx>0) = PREV (-1); travelDir = -dir
+          const dir = g.thumbSide > 0 ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+          const travelDir = g.thumbSide > 0 ? dir : -dir;
+          if (!g.thumbSide && perSpread() === 2 && (dir > 0 ? g.fx < 0.5 : g.fx > 0.5)) { g = null; return; }
+          if (!turner.begin(dir, g.y)) { g = null; clearThumbTouch(); return; }
           g.drag = true; g.dir = dir; g.travelDir = travelDir;
           try { spread.setPointerCapture(e.pointerId); } catch (x) {}
           global.getSelection().removeAllRanges();
@@ -1250,7 +1265,7 @@
         }
         e.preventDefault();
         const r = spread.getBoundingClientRect();
-        const thumbSpan = g.thumb ? Math.min(220, (r.width / pageZoom) * 0.44) : undefined;
+        const thumbSpan = g.thumbSide ? Math.min(220, (r.width / pageZoom) * 0.44) : undefined;
         turner.drag(dx, g.travelDir, thumbSpan);
       });
 
@@ -1264,7 +1279,7 @@
           pinch = null;
         }
         if (!g || e.pointerId !== g.id) return;
-        thumbZone?.classList.remove('is-touching');
+        clearThumbTouch();
         if (g.pan) {
           if (g.drag) {
             swallowUntil = performance.now() + 260;
@@ -1276,15 +1291,15 @@
         if (g.drag) {
           const stale = performance.now() - g.lt > 95;
           const v = stale ? 0 : g.v * g.travelDir;
-          const minProg = g.thumb ? 0.16 : 0.2;
-          const minVel = g.thumb ? 0.28 : 0.35;
+          const minProg = g.thumbSide ? 0.16 : 0.2;
+          const minVel = g.thumbSide ? 0.28 : 0.35;
           const commit = !cancelled && (v > minVel || (turner.progress > minProg && v > -0.22));
           swallowUntil = performance.now() + 380;
           turner.settle(commit, v);
-        } else if (!cancelled && g.thumb && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12 && !String(global.getSelection()).trim()) {
-          // Dedicated right-hand thumb tap -> NEXT spread
+        } else if (!cancelled && g.thumbSide && inMargin(g.x) && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12 && !String(global.getSelection()).trim()) {
+          // Outer edge taps: Right edge tap -> NEXT (+1), Left edge tap -> PREV (-1); taps over text never turn
           swallowUntil = performance.now() + 380;
-          turnPage(1);
+          turnPage(g.thumbSide);
         }
         g = null;
       };
@@ -1297,7 +1312,7 @@
       spread.addEventListener('click', e => {
         if (performance.now() < swallowUntil) return;
         const slot = e.target.closest('.book-page-slot');
-        if (!slot || e.target.closest('button, a, input, label, img, figure, [role=button], #bookThumbZone') || String(global.getSelection()).trim()) return;
+        if (!slot || e.target.closest('button, a, input, label, img, figure, [role=button], .book-thumb-zone') || String(global.getSelection()).trim()) return;
         if (!inMargin(e.clientX)) return;
         const r = spread.getBoundingClientRect();
         turnPage(e.clientX < r.left + r.width / 2 ? -1 : 1);

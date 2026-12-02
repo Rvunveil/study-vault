@@ -66,12 +66,16 @@ body.book-mode-active [data-sv-topbar] .brand-sub, body.book-mode-active [data-s
 .sv-reader .book-edge-prev { left: 0; }
 .sv-reader .book-edge-next { right: 0; }
 
-/* Right-hand ergonomic thumb gesture zone: L->R swipe = Next spread, R->L swipe = Previous spread, Tap = Next */
+/* Left & Right-hand ergonomic thumb gesture zones:
+   Right zone: L->R = Next, R->L = Prev, Tap = Next
+   Left  zone: R->L = Next, L->R = Prev, Tap = Prev */
 .sv-reader .book-thumb-zone {
-  position: absolute; top: 6%; bottom: 6%; right: 0; width: clamp(46px, 5.2vw, 64px); z-index: 14;
-  display: flex; align-items: center; justify-content: flex-end; padding-right: 4px;
-  background: transparent; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  position: absolute; top: 6%; bottom: 6%; width: clamp(46px, 5.2vw, 64px); z-index: 14;
+  display: flex; align-items: center; pointer-events: none;
+  background: transparent; user-select: none; -webkit-user-select: none;
 }
+.sv-reader .book-thumb-right { right: 0; justify-content: flex-end; padding-right: 4px; }
+.sv-reader .book-thumb-left  { left: 0;  justify-content: flex-start; padding-left: 4px; }
 .sv-reader .book-thumb-grip {
   width: 4px; height: 52px; border-radius: 999px; background: rgba(150, 128, 88, 0.22);
   transition: background-color .18s ease, transform .18s ease; pointer-events: none;
