@@ -12,6 +12,12 @@
 
   function qs(id) { return document.getElementById(id); }
 
+  function entryHref(sub, hash) {
+    if (!sub) return '#library-shelves';
+    const file = sub.entry || 'index.html';
+    return `./${sub.path}${file}${hash || ''}`;
+  }
+
   async function init() {
     els.grid = qs('subjects-grid');
     els.heroStats = qs('hero-stats');
@@ -139,12 +145,17 @@
       return;
     }
     els.deepList.innerHTML = hits.map(h => `
-      <a class="deep-hit" href="./${escapeHtml(h.url)}">
+      <a class="deep-hit" data-subject-id="${escapeHtml(h.subjectId || '')}" href="./${escapeHtml(h.url)}">
         <div style="font-size:11.5px;font-weight:700;color:var(--purple);">${escapeHtml(h.subjectTitle)}</div>
         <div style="font-weight:700;font-size:14px;color:var(--navy);">${escapeHtml(h.section)}</div>
         ${h.snippet ? `<div style="font-size:12.5px;color:var(--muted);margin-top:2px;">${escapeHtml(h.snippet)}…</div>` : ''}
       </a>
     `).join('');
+    els.deepList.querySelectorAll('.deep-hit').forEach(a => {
+      a.addEventListener('click', () => {
+        if (a.dataset.subjectId) P.markOpened(a.dataset.subjectId);
+      });
+    });
   }
 
   async function renderAll() {
@@ -179,30 +190,33 @@
     if (els.continueHeroBtn) {
       if (lastSub) {
         const hash = lastProg?.currentSectionId ? '#' + lastProg.currentSectionId : '';
-        els.continueHeroBtn.href = `./${lastSub.path}index.html${hash}`;
+        els.continueHeroBtn.href = entryHref(lastSub, hash);
         els.continueHeroBtn.textContent = `Continue: ${lastSub.title} →`;
+        els.continueHeroBtn.onclick = () => P.markOpened(lastSub.id);
       } else if (available[0]) {
-        els.continueHeroBtn.href = `./${available[0].path}index.html`;
+        els.continueHeroBtn.href = entryHref(available[0]);
         els.continueHeroBtn.textContent = `Open ${available[0].title} →`;
+        els.continueHeroBtn.onclick = () => P.markOpened(available[0].id);
       }
     }
 
     if (els.continueBox) {
-      if (lastSub && lastProg) {
-        const hash = lastProg.currentSectionId ? '#' + lastProg.currentSectionId : '';
-        const dt = lastProg.lastOpenedAt ? new Date(lastProg.lastOpenedAt).toLocaleString() : 'Recently';
+      if (lastSub) {
+        const hash = lastProg?.currentSectionId ? '#' + lastProg.currentSectionId : '';
+        const dt = lastProg?.lastOpenedAt ? new Date(lastProg.lastOpenedAt).toLocaleString() : 'Recently opened on this browser';
         els.continueBox.hidden = false;
         els.continueBox.innerHTML = `
           <div>
             <div style="font-family:var(--font-ui);font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--burgundy);text-transform:uppercase;">Continue Studying</div>
             <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--navy);">${escapeHtml(lastSub.title)}</div>
             <div style="font-family:var(--font-ui);font-size:13px;color:var(--muted);">
-              ${lastProg.currentSectionTitle ? `Last section: <strong>${escapeHtml(lastProg.currentSectionTitle)}</strong> · ` : ''}
-              Last studied: ${escapeHtml(dt)} · Reading progress: <strong>${lastProg.readingPercent}%</strong>
+              ${lastProg?.currentSectionTitle ? `Last section: <strong>${escapeHtml(lastProg.currentSectionTitle)}</strong> · ` : ''}
+              ${lastProg ? `Last studied: ${escapeHtml(dt)} · Reading progress: <strong>${lastProg.readingPercent}%</strong>` : `Last opened journal · Click to return directly to ${escapeHtml(lastSub.entry || 'index.html')}`}
             </div>
           </div>
-          <a class="btn-gold" href="./${escapeHtml(lastSub.path)}index.html${escapeHtml(hash)}">Resume Journal →</a>
+          <a class="btn-gold" href="${escapeHtml(entryHref(lastSub, hash))}" id="btn-banner-resume">Resume Journal →</a>
         `;
+        qs('btn-banner-resume')?.addEventListener('click', () => P.markOpened(lastSub.id));
       } else {
         els.continueBox.hidden = true;
       }
@@ -237,7 +251,7 @@
     try {
       const cache = await caches.open(cacheName);
       const urls = meta.files.map(f => `./${sub.path}${f}`);
-      urls.push(`./${sub.path}index.html`, './assets/js/vault-bridge.js');
+      urls.push(entryHref(sub));
       // Add files in small batches for reliability
       for (const u of urls) {
         const res = await fetch(u);
@@ -312,7 +326,7 @@
           <p class="card-desc">${escapeHtml(s.description)}</p>
           ${progHtml}
           <div class="card-actions">
-            <a class="card-open-btn ${isAvail ? '' : 'soon'}" href="./${escapeHtml(s.path)}index.html">
+            <a class="card-open-btn ${isAvail ? '' : 'soon'}" href="${escapeHtml(entryHref(s))}">
               ${isAvail ? 'Open Journal →' : 'View Shelf Slot'}
             </a>
             ${isAvail && 'caches' in window && location.protocol.startsWith('http')

@@ -28,10 +28,11 @@ study-vault/
 │   ├── icons/vault-icon.svg
 │   └── vendor/                         # Locally bundled Google Fonts + KaTeX 0.16.11
 └── subjects/
-    ├── cost-management/                # Slot 01 (Available)
-    ├── operations-management/          # Slot 02 (Available)
-    ├── subject-03/ ... subject-09/     # Slots 03–09 (Coming Soon placeholders)
-    └── _template/                      # Reusable integration template
+    ├── operations-management/          # Slot 01 · Premium_Digital_Study_Journal.html (original, unmodified)
+    ├── macroeconomics/                 # Slot 02 · Macroeconomics_Premium_Study_Journal.html + assets/ (original, unmodified)
+    ├── cost-management/                # Slot 03 · Executive_Costing_Journal.html (original, unmodified)
+    ├── subject-04/ ... subject-09/     # Slots 04–09 (Coming Soon placeholders)
+    └── _template/                      # Reusable integration guide & sample entry
 ```
 
 ---
@@ -57,19 +58,17 @@ study-vault/
 
 ---
 
-## How to Add Future Subjects (Slots 03–09 and Beyond)
+## How to Add or Update Subjects (Slots 04–09 & Future Updates)
 
-Adding a new completed subject HTML journal requires **no changes** to `index.html` or `library.js`:
+Adding a new untouched HTML journal (or replacing an existing subject with a newer version) requires **no edits** to the HTML journal itself or to `library.js`:
 
-1. **Create or replace the subject folder**, e.g. `subjects/subject-03/` (or rename to `subjects/economics/`):
-   - Place the journal as `index.html` inside that folder and keep its extracted WebP images inside `subjects/<id>/assets/images/`.
-   - Use relative paths (`./assets/...` for subject files; `../../assets/vendor/...` if reusing shared KaTeX/fonts).
-   - Optionally add a `← Vault` link (`href="../../index.html"`) in the journal's top bar and include `<script src="../../assets/js/vault-bridge.js" defer></script>` plus `<body data-vault-subject="<id>">` so the library tracks reading progress.
+1. **Create or update the subject folder**, e.g. `subjects/subject-04/` or an existing `subjects/<slug>/`:
+   - Place the untouched HTML journal inside that folder keeping its exact filename, and copy any companion `assets/` directory with identical relative paths.
 2. **Update `subjects.json`**:
-   - Locate the matching slot (e.g. `"id": "subject-03"`), update `"title"`, `"category"`, `"description"`, `"path"`, `"cover"`, `"accent"`, `"tags"`, and change `"status"` from `"coming-soon"` to `"available"`.
-   - See `subjects/_template/sample-subject-entry.json` for a ready-to-copy JSON template.
-3. **(Optional) Update `assets/data/search-index.json` & `offline-manifests.json`** if you want global on-demand search and offline size badges for the new subject.
-4. **Commit and push to `main`** — GitHub Actions automatically updates the live site!
+   - Locate the matching slot (e.g. `"id": "subject-04"`), update `"title"`, `"category"`, `"description"`, `"path"`, `"entry"` (the exact `.html` filename), `"cover"`, `"accent"`, `"tags"`, and change `"status"` from `"coming-soon"` to `"available"`.
+   - For future updates to an existing subject, replace the HTML (and `assets/` if changed) at its existing `subjects/<slug>/` path—never duplicate the card and keep Git history intact.
+   - See `subjects/_template/sample-subject-entry.json` and `subjects/_template/README_SUBJECT_INTEGRATION.md`.
+3. **Commit and push to `main`** — GitHub Actions automatically validates `subjects.json` and deploys the updated Study Vault.
 
 ---
 
