@@ -1,7 +1,7 @@
 /* Optional lightweight Service Worker for The Study Vault.
    Caches ONLY the central library shell automatically.
    Subject journals (~5–8 MB each) are NEVER auto-cached; they are cached ONLY on user click. */
-const SHELL_CACHE = 'study-vault-shell-v1';
+const SHELL_CACHE = 'study-vault-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -9,9 +9,22 @@ const SHELL_ASSETS = [
   './manifest.webmanifest',
   './assets/css/library.css',
   './assets/css/responsive.css',
+  './assets/css/studyvault-hw-fonts.css',
+  './assets/css/studyvault-settings.css',
+  './assets/css/studyvault-forest.css',
+  './assets/css/studyvault-book.css',
   './assets/js/progress.js',
   './assets/js/subjects.js',
   './assets/js/library.js',
+  './assets/js/vault-bridge.js',
+  './assets/js/studyvault-settings.js',
+  './assets/js/studyvault-settings-ui.js',
+  './assets/js/studyvault-forest.js',
+  './assets/js/studyvault-book.js',
+  './assets/js/studyvault-adapter.js',
+  './assets/images/forest/sanctuary.jpg',
+  './assets/images/forest/canopy.jpg',
+  './assets/audio/white-noise-excerpt.m4a',
   './assets/icons/vault-icon.svg'
 ];
 

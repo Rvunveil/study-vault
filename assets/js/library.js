@@ -93,6 +93,15 @@
       if (els.deepBox) els.deepBox.hidden = true;
     });
 
+    qs('btn-vault-global-settings')?.addEventListener('click', () => {
+      if (window.StudyVaultSettingsUI) {
+        window.StudyVaultSettingsUI.setCompatibilityDescription(
+          'Library Homepage · Configures global reading defaults across Operations Management, Macroeconomics, Cost & Management, and future subjects'
+        );
+        window.StudyVaultSettingsUI.open();
+      }
+    });
+
     // Export / Import Vault Progress
     qs('btn-vault-export')?.addEventListener('click', () => {
       const data = P.exportAll(subjects.map(s => s.id));

@@ -72,8 +72,11 @@ Adding a new untouched HTML journal (or replacing an existing subject with a new
 
 ---
 
-## Preserving Study Progress & Offline Mode
+## Preserving Study Progress, Global Settings, Audio & Offline Mode
 
-- **Per-Subject Isolation**: Every journal keeps its own native `localStorage` keys (`exec_costing_journal_v1`, `om_executive_journal_v1`), while `vault-bridge.js` writes a separate summary under `studyvault:progress:v1:<subject-id>`.
-- **Browser/Device Scope**: Static GitHub Pages has no backend database; progress is saved locally per browser/device. Use **Export Vault Backup JSON** on the homepage (or inside a journal's Memory Lab) to back up or move progress between your Samsung Galaxy Tab S9 FE+ and desktop browser.
+- **Platform-Wide Global Settings (`studyvault:preferences:v1`)**: Handwriting style, font sizes, line/letter/paragraph spacing, Book vs Scroll mode, page density/margins, image/table display preferences, Evening/Day theme, and Forest Focus defaults sync live across Homepage, Operations Management, Macroeconomics, Cost & Management, Future Subject 04+, and multiple open tabs.
+- **Per-Subject Learning Data Isolation**: Every journal keeps its own native learning progress (`exec_costing_journal_v1`, `om_executive_journal_v1`, `macro_study_learning_v1`), `studyvault:progress:v1:<subject-id>`, and reading anchor (`studyvault:anchor:v1:<subject-id>`). Using **Reset Global Settings** inside Vault Settings never erases quizzes, flashcards, or formula progress.
+- **Forest Focus White-Noise Audio Hosting**: GitHub enforces a `100 MB` hard per-file limit, so the original `555.63 MB` 10-hour `ftypdash`/`mp4a` master (`[www.ruvs.in] - Studying White Noise...mp3`) is NOT committed to this repository. Instead:
+  1. The Study Vault bundles a **lossless 2-minute `1.85 MB` AAC excerpt** (`assets/audio/white-noise-excerpt.m4a`) extracted bit-for-bit from the original stream and played via a seamless WebAudio equal-power crossfade loop (no re-encoding loss, never autoplays).
+  2. Inside the Forest Focus panel, you can also select your **local `555.63 MB` master file** directly or provide an **HTTPS object-storage URL** (e.g., Cloudflare R2 / S3) supporting HTTP Byte-Range requests (`preload="none"`).
 - **Opt-In Offline Caching**: On the homepage, click **Make Offline (~MB)** on any available subject card to cache only that subject's files via the Service Worker Cache API, or click **Offline Ready ✓ (Remove)** to free space.

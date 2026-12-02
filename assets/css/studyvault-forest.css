@@ -1,0 +1,487 @@
+/* Forest Focus Sanctuary, Apple-Watch Circular Timer & Fullscreen Focus HUD */
+.sv-forest-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  background: rgba(6, 14, 10, 0.78);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+.sv-forest-backdrop[hidden] { display: none !important; }
+
+.sv-forest-modal {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(92vh, 720px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid rgba(154, 198, 144, 0.42);
+  box-shadow: 0 32px 76px rgba(3, 10, 6, 0.72);
+  background: #0B1912;
+  color: #EEF3EC;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.sv-forest-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.48;
+  filter: saturate(1.06) brightness(0.76);
+  pointer-events: none;
+  z-index: 0;
+}
+.sv-forest-canopy-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 65% 10%, rgba(196, 224, 152, 0.22), transparent 56%),
+    radial-gradient(circle at 20% 25%, rgba(76, 138, 92, 0.26), transparent 52%),
+    linear-gradient(180deg, rgba(8, 22, 14, 0.65) 0%, rgba(8, 20, 14, 0.88) 58%, rgba(7, 16, 11, 0.96) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Hanging Forest Branches & Leaves framing upper corners */
+.sv-forest-branches {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+}
+.sv-forest-branches svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sv-forest-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 20px;
+}
+
+.sv-forest-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.sv-forest-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #A6D69B;
+}
+.sv-forest-title {
+  margin: 3px 0 0;
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(22px, 3vw, 29px);
+  font-weight: 400;
+  color: #F4F7EF;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.sv-forest-close {
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 224, 152, 0.35);
+  background: rgba(12, 26, 18, 0.68);
+  color: #E7F0E4;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sv-forest-close:hover { background: rgba(74, 130, 88, 0.52); }
+
+.sv-forest-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.sv-f-mode-card {
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(166, 214, 155, 0.25);
+  background: rgba(14, 32, 22, 0.62);
+  backdrop-filter: blur(8px);
+  color: #DCE8D9;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.sv-f-mode-card:hover { border-color: rgba(186, 228, 174, 0.62); }
+.sv-f-mode-card.active {
+  border-color: #9EE093;
+  background: rgba(41, 88, 54, 0.56);
+  box-shadow: 0 6px 22px rgba(24, 70, 38, 0.38);
+}
+.sv-f-mode-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #F2F7EE;
+}
+.sv-f-mode-sub {
+  display: block;
+  font-size: 11.5px;
+  color: #B4C9B1;
+  margin-top: 2px;
+}
+
+.sv-forest-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 14px;
+  align-items: stretch;
+}
+@media (max-width: 680px) {
+  .sv-forest-grid { grid-template-columns: 1fr; }
+}
+
+.sv-f-glass {
+  background: rgba(12, 27, 19, 0.66);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(166, 214, 155, 0.24);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Apple-Watch-Inspired Circular Dial */
+.sv-watch-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 10px;
+}
+.sv-watch-col-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sv-watch-step {
+  min-width: 48px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(166, 214, 155, 0.34);
+  background: rgba(25, 56, 36, 0.66);
+  color: #ECF5EA;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sv-watch-step:hover:not(:disabled) {
+  background: rgba(56, 118, 76, 0.72);
+  border-color: #A6D69B;
+}
+.sv-watch-step:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.sv-watch-dial {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  flex-shrink: 0;
+}
+.sv-watch-dial svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.sv-watch-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.sv-watch-mins {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #F4F9F0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.sv-watch-unit {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #A9D39F;
+  margin-top: 4px;
+}
+
+.sv-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+.sv-preset-btn {
+  min-height: 32px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 214, 155, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: #DCE8D9;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sv-preset-btn.active {
+  background: #6EBA6F;
+  color: #0B1912;
+  border-color: #B4E9AD;
+}
+.sv-custom-min-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #B4C9B1;
+}
+.sv-custom-min-inp {
+  width: 64px;
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(166, 214, 155, 0.35);
+  background: rgba(8, 20, 14, 0.85);
+  color: #F2F7EE;
+  text-align: center;
+  font-weight: 700;
+}
+
+.sv-sound-toggle-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(166, 214, 155, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  color: #EEF5EC;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+.sv-sound-toggle-btn.on {
+  background: rgba(65, 134, 82, 0.56);
+  border-color: #9EE093;
+}
+.sv-audio-src-note {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #B6CCB4;
+  margin-top: 8px;
+}
+.sv-audio-file-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.sv-audio-mini-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(166, 214, 155, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #DCE9DA;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sv-forest-start-row {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sv-forest-begin {
+  flex: 1;
+  min-width: 200px;
+  min-height: 46px;
+  border-radius: 14px;
+  border: 1.5px solid #B6EBAA;
+  background: linear-gradient(135deg, #3D8A51, #61B369);
+  color: #08150E;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(42, 118, 62, 0.44);
+}
+.sv-forest-begin:hover { filter: brightness(1.06); }
+
+/* ==================== ACTIVE FULLSCREEN DISTRACTION-FREE FOCUS MODE ==================== */
+html[data-sv-focus="active"] .topbar,
+html[data-sv-focus="active"] .progress-strip,
+html[data-sv-focus="active"] .sidebar,
+html[data-sv-focus="active"] .toc-sidebar,
+html[data-sv-focus="active"] .nav-rail,
+html[data-sv-focus="active"] .back-to-top,
+html[data-sv-focus="active"] .book-bottom-bar,
+html[data-sv-focus="active"] .studio-popover,
+html[data-sv-focus="active"] .print-popover,
+html[data-sv-focus="active"] .margin-cue,
+html[data-sv-focus="active"] #focusExitHint {
+  display: none !important;
+}
+html[data-sv-focus="active"] .workspace,
+html[data-sv-focus="active"] .app-shell,
+html[data-sv-focus="active"] .journal-layout {
+  padding-top: 0 !important;
+  grid-template-columns: 1fr !important;
+}
+html[data-sv-focus="active"] body:not(.book-mode-active) .reader-shell,
+html[data-sv-focus="active"] body:not(.book-mode-active) .reading-main,
+html[data-sv-focus="active"] body:not(.book-mode-active) .main-stage {
+  margin-left: 0 !important;
+  max-width: 100% !important;
+}
+html[data-sv-focus="active"] body.book-mode-active .reader-shell,
+html[data-sv-focus="active"] body.book-mode-active .reading-main,
+html[data-sv-focus="active"] body.book-mode-active .main-stage {
+  margin-left: 0 !important;
+  padding: 44px 8px 32px !important;
+  height: 100vh !important;
+}
+
+.sv-focus-hud {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 940;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(11, 25, 18, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(166, 214, 155, 0.35);
+  color: #EDF5EB;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s;
+}
+.sv-focus-hud[hidden] { display: none !important; }
+.sv-hud-btn {
+  min-height: 30px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(166, 214, 155, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #EDF5EB;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sv-hud-btn.sound-on {
+  background: rgba(74, 150, 92, 0.65);
+  border-color: #9EE093;
+}
+.sv-hud-timer {
+  font-variant-numeric: tabular-nums;
+  padding: 0 6px;
+  color: #B4E9AD;
+  letter-spacing: 0.4px;
+}
+
+.sv-focus-page-pill {
+  position: fixed;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 930;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(11, 25, 18, 0.52);
+  color: #E7F0E4;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.sv-focus-page-pill[hidden] { display: none !important; }
+
+/* Completion Sanctuary Overlay */
+.sv-complete-card {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: rgba(6, 15, 10, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.sv-complete-card[hidden] { display: none !important; }
+.sv-complete-inner {
+  width: min(440px, 100%);
+  background: linear-gradient(160deg, #10261A, #0A1710);
+  border: 1.5px solid #9EE093;
+  border-radius: 20px;
+  padding: 24px;
+  text-align: center;
+  color: #EFF6EC;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.56);
+  font-family: 'Inter', sans-serif;
+}
+.sv-complete-ring {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 3px solid #9EE093;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  animation: svSanctuaryPulse 2.4s ease-in-out infinite;
+}
+@keyframes svSanctuaryPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(158, 224, 147, 0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(158, 224, 147, 0); }
+}
+
+@media print {
+  .sv-forest-backdrop, .sv-focus-hud, .sv-focus-page-pill, .sv-complete-card {
+    display: none !important;
+  }
+}
