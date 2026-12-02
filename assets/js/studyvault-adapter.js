@@ -23,8 +23,7 @@
     global.StudyVaultSettingsUI.setCompatibilityDescription(COMPAT_NOTES[subjectId] || COMPAT_NOTES.generic);
   }
 
-  let bookEngine = null;
-  let lastBookMode = null;
+  let reader = null;
 
   function syncSubjectLocalMirror(prefs) {
     // Keep subject's native localStorage pref UI mirrors aligned WITHOUT touching flashcards/quizzes/progress
@@ -66,77 +65,70 @@
 
   function applyAdapterPrefs(prefs) {
     syncSubjectLocalMirror(prefs);
-
-    // Update topbar quick-controls state
     const bScroll = document.getElementById('svModeScrollBtn');
     const bBook = document.getElementById('svModeBookBtn');
     if (bScroll) bScroll.style.background = prefs.readingMode === 'scroll' ? 'rgba(196,164,106,0.32)' : 'transparent';
     if (bBook) bBook.style.background = prefs.readingMode === 'book' ? 'rgba(196,164,106,0.38)' : 'transparent';
+  }
 
-    if (subjectId === 'cost-management') {
-      // Costing engine handles its own book pagination directly via subscription
-      return;
+  // One entry per subject: only selectors. The shared Study Vault Reader does everything else.
+  const READERS = {
+    'operations-management': {
+      label: 'OPERATIONS MANAGEMENT',
+      canvasSelector: '#journal-content .reading-canvas',
+      chapterSelector: '#journal-content section.chapter-block',
+      headerSelector: '.chapter-opener',
+      bodySelector: '.chapter-body',
+      footerSelector: '.chapter-nav-footer',
+      flowClass: 'chapter-body',
+      sidebarSelector: '.toc-sidebar',
+      sidebarToggle: '#btn-toc-toggle'
+    },
+    'macroeconomics': {
+      label: 'MACROECONOMICS',
+      canvasSelector: '#mainContent .reading-column',
+      chapterSelector: '#mainContent article.chapter-article',
+      headerSelector: '.chapter-opener',
+      bodySelector: null,
+      footerSelector: '.chapter-footer-nav',
+      flowClass: 'chapter-article',
+      sidebarSelector: '#navRail',
+      sidebarToggle: '#btnNav'
     }
+  };
 
-    if (bookEngine) {
-      if (prefs.readingMode === 'book') {
-        if (lastBookMode !== 'book') bookEngine.activateBookMode();
-        else bookEngine.scheduleRepaginate();
-      } else if (lastBookMode === 'book') {
-        bookEngine.activateScrollMode();
-      }
-      lastBookMode = prefs.readingMode;
-    }
+  // Subjects 04 onwards: follow the template markup, or set window.STUDYVAULT_READER_CONFIG to override.
+  function genericConfig() {
+    const main = document.querySelector('main') || document.body;
+    const canvas = main.querySelector('.reader-inner, .reading-canvas, .reading-column, .journal-content') || main;
+    const chapter = ['article.chapter-article', 'section.chapter-block', 'section.chapter-section', 'article', 'section[id^="chapter"]'].find(s => canvas.querySelector(s)) || 'section';
+    canvas.setAttribute('data-sv-reading', '');
+    return {
+      label: (document.title || 'STUDY VAULT').split('—')[0].trim().slice(0, 30).toUpperCase(),
+      canvasSelector: '[data-sv-reading]',
+      chapterSelector: '[data-sv-reading] ' + chapter,
+      headerSelector: '.chapter-opener, .chapter-header',
+      bodySelector: canvas.querySelector('.chapter-body') ? '.chapter-body' : null,
+      footerSelector: '.chapter-footer-nav, .chapter-nav-footer',
+      flowClass: canvas.querySelector('.chapter-body') ? 'chapter-body' : ''
+    };
   }
 
   function mountSubjectControls() {
-    if (subjectId === 'cost-management') return; // Costing has dedicated upgraded topbar & engine
+    if (subjectId === 'cost-management' || !global.StudyVaultReader) return; // Costing carries the same reader inline
 
-    // Configure reusable Book Engine selector per subject
-    if (global.StudyVaultBookEngine) {
-      let cfg = null;
-      if (subjectId === 'operations-management') {
-        cfg = {
-          subjectId,
-          shortTitle: 'OPERATIONS MANAGEMENT',
-          mainSelector: '#journal-content',
-          canvasSelector: '#journal-content .reading-canvas',
-          coverSelector: '#journal-content section.journal-cover',
-          chapterSelector: '#journal-content section.chapter-block',
-          headerSelector: '.chapter-opener',
-          bodySelector: '.chapter-body'
-        };
-      } else if (subjectId === 'macroeconomics') {
-        cfg = {
-          subjectId,
-          shortTitle: 'MACROECONOMICS',
-          mainSelector: '#mainContent',
-          canvasSelector: '#mainContent .reading-column',
-          coverSelector: '#mainContent section.journal-cover',
-          chapterSelector: '#mainContent article.chapter-article',
-          headerSelector: '.chapter-opener',
-          bodySelector: null,
-          ignoreSelector: '.chapter-footer-nav'
-        };
-      } else {
-        // Generic auto-discovery for Subject 04–09+
-        const main = document.querySelector('main') || document.body;
-        const canvas = main.querySelector('.reader-inner, .reading-canvas, .reading-column, .journal-content') || main;
-        const cover = canvas.querySelector('.journal-cover, #cover');
-        const chSel = canvas.querySelector('article.chapter-article') ? 'article.chapter-article' : (canvas.querySelector('section.chapter-block') ? 'section.chapter-block' : 'section.chapter-section');
-        cfg = {
-          subjectId,
-          shortTitle: (document.title || 'STUDY VAULT').split('—')[0].trim().slice(0, 26).toUpperCase(),
-          mainSelector: 'main',
-          canvasSelector: canvas.className ? '.' + canvas.className.split(/\s+/)[0] : 'main',
-          coverSelector: cover ? (cover.id ? '#' + cover.id : '.journal-cover') : null,
-          chapterSelector: chSel,
-          headerSelector: '.chapter-opener, .chapter-header',
-          bodySelector: '.chapter-body'
-        };
-      }
-      bookEngine = global.StudyVaultBookEngine.createEngine(cfg);
-    }
+    const cfg = Object.assign({ subjectId, topbarSelector: 'header.topbar, .topbar' },
+      READERS[subjectId] || genericConfig(), global.STUDYVAULT_READER_CONFIG || {});
+    cfg.onMode = mode => { if (S.get().readingMode !== mode) S.update({ readingMode: mode }); };
+    reader = global.StudyVaultReader.create(cfg);
+
+    // A subject's own Focus button opens the shared Forest Focus.
+    document.addEventListener('click', e => {
+      if (!e.target.closest?.('#btn-focus-toggle, #btnFocus, [data-sv-focus-button]')) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      global.StudyVaultForest?.open();
+    }, true);
 
     // Inject compact Study Vault bar buttons cleanly into subject topbar (never crowding or hiding native controls)
     const barHost = document.querySelector('.topbar .topbar-right, .topbar .topbar-actions, .topbar');
@@ -196,6 +188,8 @@
     }
 
     S.subscribe(applyAdapterPrefs);
+    applyAdapterPrefs(S.get());
+    reader.boot();
   }
 
   if (document.readyState === 'loading') {
@@ -206,6 +200,6 @@
 
   global.StudyVaultAdapter = {
     subjectId,
-    getBookEngine: () => bookEngine
+    getReader: () => reader
   };
 })(window);

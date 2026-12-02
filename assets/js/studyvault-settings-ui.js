@@ -121,7 +121,8 @@
               ${segRow('readingMode', 'Reading Layout Mode', [['scroll', 'Scroll Mode'], ['book', 'Book Mode']], 'When switching subjects, your chosen reading layout stays active while each journal computes its own pages.', true)}
               ${segRow('bookLayoutPref', 'Orientation Spread Rule', [['auto', 'Auto (S9 FE+)'], ['double', '2-Page Spread'], ['single', '1-Page Folio']], 'Auto switches cleanly between facing 2-page spreads in landscape and 1-page reading in portrait.')}
               ${segRow('bookDensity', 'Page Density Preset', [['compact', 'Compact'], ['balanced', 'Balanced'], ['relaxed', 'Relaxed']], 'Balanced targets 70–85% textbook fill; A− / A+ works independently.')}
-              ${segRow('pageAnim', 'Page Turn Animation', [['3d', '3D Book Turn'], ['slide', 'Quick Slide']], '')}
+              ${segRow('pageAnim', 'Page Turn Animation', [['3d', 'Page Curl'], ['slide', 'Quick Slide']], '')}
+              ${segRow('paperTone', 'Book Paper Colour', [['ivory', 'Ivory'], ['white', 'White'], ['sepia', 'Sepia'], ['sage', 'Sage']], '', true)}
               ${sliderRow('contentWidthCh', 'Scroll Reading Width', 54, 84, 2, 'ch')}
             </div>
           </div>

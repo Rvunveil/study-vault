@@ -52,6 +52,7 @@
     elapsedAccumMs: 0,
     rafId: null,
     soundOn: false, // STRICT DEFAULT OFF
+    completed: false,
     volume: 0.55,
     sourceKind: 'excerpt', // 'excerpt' | 'local' | 'url'
     customUrl: '',
@@ -245,9 +246,6 @@
 
   // ==================== MODAL + HUD DOM ====================
   let modalEl = null;
-  let hudEl = null;
-  let pagePillEl = null;
-  let completeEl = null;
 
   function ensureForestDom() {
     if (modalEl) return;
@@ -350,8 +348,9 @@
             </div>
           </div>
 
+          <div class="sv-session-status" id="svSessionStatus" hidden><span id="svSessionText"></span><button type="button" class="sv-audio-mini-btn" id="svSessionReset">Reset timer</button></div>
           <div class="sv-forest-start-row">
-            <span style="font-size:11.5px;color:#B8CDB6;">Hides toolbars &amp; distractions · Preserves exact page position · Never autoplays sound</span>
+            <span style="font-size:11.5px;color:#B8CDB6;">Only your pages stay on screen. Leave with Esc, the back gesture, or a one-second two-finger hold.</span>
             <button type="button" class="sv-forest-begin" id="svBtnBeginFocus">Begin Forest Focus →</button>
           </div>
         </div>
@@ -361,43 +360,6 @@
 
     const bg = modalEl.querySelector('#svForestBgImg');
     if (bg) bg.style.backgroundImage = `url("${resolveForestAsset('sanctuary')}")`;
-
-    // 2. Active Focus HUD + Page Counter + Completion Sanctuary
-    hudEl = document.createElement('div');
-    hudEl.className = 'sv-focus-hud';
-    hudEl.id = 'svFocusHud';
-    hudEl.hidden = true;
-    hudEl.innerHTML = `
-      <span class="sv-hud-timer" id="svHudTimer">25:00</span>
-      <button type="button" class="sv-hud-btn" id="svHudPauseBtn">⏸ Pause</button>
-      <button type="button" class="sv-hud-btn" id="svHudResetBtn">↺ Reset</button>
-      <button type="button" class="sv-hud-btn" id="svHudSoundBtn">🔇 Sound OFF</button>
-      <button type="button" class="sv-hud-btn" id="svHudExitBtn">✕ Exit</button>
-    `;
-    document.body.appendChild(hudEl);
-
-    pagePillEl = document.createElement('div');
-    pagePillEl.className = 'sv-focus-page-pill';
-    pagePillEl.id = 'svFocusPagePill';
-    pagePillEl.hidden = true;
-    document.body.appendChild(pagePillEl);
-
-    completeEl = document.createElement('div');
-    completeEl.className = 'sv-complete-card';
-    completeEl.id = 'svForestCompleteModal';
-    completeEl.hidden = true;
-    completeEl.innerHTML = `
-      <div class="sv-complete-inner">
-        <div class="sv-complete-ring">🌿</div>
-        <h3 style="margin:0 0 6px;font-family:'DM Serif Display',serif;font-size:24px;font-weight:400;">Focus Session Complete</h3>
-        <p id="svCompleteMsg" style="margin:0 0 18px;font-size:13.5px;color:#B9CFB8;">Quietly completed your timed focus block.</p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-          <button type="button" class="sv-forest-begin" style="min-width:150px;flex:0;" id="svBtnReturnNotes">Return to Notes</button>
-          <button type="button" class="sv-hud-btn" style="min-height:44px;padding:0 16px;" id="svBtnAnotherSession">Start Another Session</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(completeEl);
 
     // Event bindings
     modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeModal(); });
@@ -469,29 +431,10 @@
     });
 
     modalEl.querySelector('#svBtnBeginFocus').addEventListener('click', startSession);
+    modalEl.querySelector('#svSessionReset').addEventListener('click', resetTimer);
 
-    hudEl.querySelector('#svHudPauseBtn').addEventListener('click', togglePause);
-    hudEl.querySelector('#svHudResetBtn').addEventListener('click', resetTimer);
-    hudEl.querySelector('#svHudSoundBtn').addEventListener('click', toggleSound);
-    hudEl.querySelector('#svHudExitBtn').addEventListener('click', exitFocus);
-
-    completeEl.querySelector('#svBtnReturnNotes').addEventListener('click', () => {
-      completeEl.hidden = true;
-      exitFocus();
-    });
-    completeEl.querySelector('#svBtnAnotherSession').addEventListener('click', () => {
-      completeEl.hidden = true;
-      open();
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (focusState.active && !document.hidden) tickTimerFrame();
-    });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (modalEl && !modalEl.hidden) { closeModal(); e.stopPropagation(); }
-        else if (completeEl && !completeEl.hidden) { completeEl.hidden = true; exitFocus(); e.stopPropagation(); }
-      }
+      if (e.key === 'Escape' && modalEl && !modalEl.hidden) { closeModal(); e.stopImmediatePropagation(); }
     });
   }
 
@@ -523,7 +466,20 @@
       b.disabled = !isTimed;
       b.classList.toggle('active', isTimed && Number(b.dataset.svMin) === focusState.selectedMinutes);
     });
+    updateSessionStatus();
     updateAudioUi();
+  }
+
+  function updateSessionStatus() {
+    const box = modalEl?.querySelector('#svSessionStatus');
+    if (!box) return;
+    const timed = focusState.mode === 'timed';
+    const partial = timed ? (!focusState.completed && focusState.remainingMs < focusState.selectedMinutes * 60 * 1000 - 500) : focusState.elapsedAccumMs > 500;
+    box.hidden = !(partial || (timed && focusState.completed));
+    modalEl.querySelector('#svSessionText').textContent = timed && focusState.completed
+      ? 'Your last timed session finished.'
+      : (timed ? `Session paused with ${fmtMs(focusState.remainingMs)} left.` : `Open session paused at ${fmtMs(focusState.elapsedAccumMs)}.`);
+    modalEl.querySelector('#svBtnBeginFocus').textContent = partial ? 'Resume Forest Focus →' : 'Begin Forest Focus →';
   }
 
   function updateAudioUi() {
@@ -540,12 +496,6 @@
     if (note) note.textContent = audioStatusMsg;
     if (volR) volR.value = String(focusState.volume);
     if (volT) volT.textContent = Math.round(focusState.volume * 100) + '%';
-
-    const hSound = hudEl?.querySelector('#svHudSoundBtn');
-    if (hSound) {
-      hSound.classList.toggle('sound-on', focusState.soundOn);
-      hSound.textContent = focusState.soundOn ? '🔊 Sound ON' : '🔇 Sound OFF';
-    }
   }
 
   function fmtMs(ms) {
@@ -557,154 +507,203 @@
     return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
   }
 
-  function updateFocusPageIndicator() {
-    if (!pagePillEl || !focusState.active) return;
-    if (document.body.classList.contains('book-mode-active')) {
-      const bs = document.getElementById('bookStatusText')?.textContent || document.getElementById('svBookStatusText')?.textContent || '';
-      pagePillEl.textContent = bs || 'Book Focus';
-      pagePillEl.hidden = !bs;
-    } else {
-      const h = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.round(Math.min(100, Math.max(0, (window.scrollY / h) * 100)));
-      pagePillEl.textContent = `Reading · ${pct}%`;
-      pagePillEl.hidden = false;
-    }
+  // ---------------- the session runs unseen: nothing is drawn over the pages until it finishes ----------------
+  let edgeEl = null, leaveEl = null, deadlineTimer = null, hadFullscreen = false;
+
+  function emit(phase) { global.dispatchEvent(new CustomEvent('studyvault:focus', { detail: { phase } })); }
+
+  function ensureFocusDom() {
+    if (edgeEl) return;
+    edgeEl = document.createElement('div');
+    edgeEl.id = 'svFocusEdge';
+    edgeEl.setAttribute('role', 'status');
+    edgeEl.hidden = true;
+    leaveEl = document.createElement('button');
+    leaveEl.type = 'button';
+    leaveEl.id = 'svFocusLeave';
+    leaveEl.className = 'sv-sr';
+    leaveEl.textContent = 'Leave Focus Mode';
+    leaveEl.hidden = true;
+    leaveEl.addEventListener('click', exitFocus);
+    document.body.append(edgeEl, leaveEl);
   }
 
+  // Hide everything that is not on the path to the reading content, whatever the subject's layout.
+  function isolate() {
+    const target = document.body.classList.contains('book-mode-active')
+      ? document.getElementById('svReaderRoot')
+      : document.querySelector('#journalReader .reader-inner, #journal-content .reading-canvas, #mainContent .reading-column, .reading-canvas, .reading-column, .reader-inner, main');
+    if (!target) return;
+    for (let node = target; node && node !== document.body; node = node.parentElement) {
+      node.setAttribute('data-svf-path', '');
+      Array.from(node.parentElement.children).forEach(sib => {
+        if (sib !== node && !sib.matches('script, style, link, template, #svFocusEdge, #svFocusLeave, #svImageViewer')) sib.setAttribute('data-svf-hide', '');
+      });
+    }
+    if (target.id === 'svReaderRoot') target.removeAttribute('data-svf-path');
+  }
+  function deisolate() {
+    document.querySelectorAll('[data-svf-hide]').forEach(n => n.removeAttribute('data-svf-hide'));
+    document.querySelectorAll('[data-svf-path]').forEach(n => n.removeAttribute('data-svf-path'));
+  }
+
+  // Wall-clock based: throttled or sleeping tabs cannot make the session drift.
+  function remainingNow() { return focusState.running && !focusState.paused ? Math.max(0, focusState.endTimeMs - Date.now()) : focusState.remainingMs; }
   function tickTimerFrame() {
-    if (!focusState.active) return;
-    const tEl = hudEl?.querySelector('#svHudTimer');
-    const pBtn = hudEl?.querySelector('#svHudPauseBtn');
-    updateFocusPageIndicator();
-
-    if (focusState.mode === 'timed') {
-      if (focusState.running && !focusState.paused) {
-        const rem = Math.max(0, focusState.endTimeMs - Date.now());
-        focusState.remainingMs = rem;
-        if (tEl) tEl.textContent = fmtMs(rem);
-        if (rem <= 0) {
-          focusState.running = false;
-          focusState.paused = false;
-          onSessionCompleted();
-          return;
-        }
-      } else {
-        if (tEl) tEl.textContent = fmtMs(focusState.remainingMs);
-      }
-      if (pBtn) {
-        pBtn.style.display = 'inline-flex';
-        pBtn.textContent = focusState.paused ? '▶ Resume' : '⏸ Pause';
-      }
-    } else {
-      const elapsed = focusState.paused
-        ? focusState.elapsedAccumMs
-        : focusState.elapsedAccumMs + (Date.now() - focusState.elapsedStartMs);
-      if (tEl) tEl.textContent = '⏱ ' + fmtMs(elapsed);
-      if (pBtn) {
-        pBtn.style.display = 'inline-flex';
-        pBtn.textContent = focusState.paused ? '▶ Resume' : '⏸ Pause';
-      }
-    }
+    if (!focusState.active || focusState.mode !== 'timed' || !focusState.running || focusState.paused) return;
+    focusState.remainingMs = Math.max(0, focusState.endTimeMs - Date.now());
+    if (focusState.remainingMs <= 0) onSessionCompleted();
+  }
+  function stopTicker() {
+    clearInterval(focusState.rafId); clearTimeout(deadlineTimer);
+    focusState.rafId = null; deadlineTimer = null;
+  }
+  function startTicker() {
+    stopTicker();
+    if (focusState.mode !== 'timed') return;
+    focusState.rafId = setInterval(tickTimerFrame, 1000);
+    deadlineTimer = setTimeout(tickTimerFrame, Math.max(0, focusState.endTimeMs - Date.now()) + 30);
+    tickTimerFrame();
   }
 
-  function startTicker() {
-    if (focusState.rafId) clearInterval(focusState.rafId);
-    tickTimerFrame();
-    focusState.rafId = setInterval(tickTimerFrame, 450);
+  function enterFullscreen() {
+    try {
+      if (document.fullscreenEnabled && !document.fullscreenElement) document.documentElement.requestFullscreen?.().then(() => { hadFullscreen = true; }).catch(() => {});
+      else if (document.fullscreenElement) hadFullscreen = true;
+    } catch (e) {}
   }
 
   function startSession() {
     closeModal();
+    ensureFocusDom();
+    const full = focusState.selectedMinutes * 60 * 1000;
+    if (focusState.completed) { focusState.completed = false; focusState.remainingMs = full; }
     focusState.active = true;
     focusState.paused = false;
     focusState.running = true;
     if (focusState.mode === 'timed') {
-      if (focusState.remainingMs <= 1000) {
-        focusState.remainingMs = focusState.selectedMinutes * 60 * 1000;
-      }
+      if (focusState.remainingMs <= 1000) focusState.remainingMs = full;
       focusState.endTimeMs = Date.now() + focusState.remainingMs;
     } else {
       focusState.elapsedStartMs = Date.now();
     }
-
+    emit('before-enter');
     document.documentElement.setAttribute('data-sv-focus', 'active');
     document.body.setAttribute('data-focus', 'true');
-    if (hudEl) hudEl.hidden = false;
-    updateAudioUi();
+    isolate();
+    leaveEl.hidden = false;
+    edgeEl.hidden = true;
     startTicker();
-
-    if (typeof global.scheduleBookRepaginate === 'function') global.scheduleBookRepaginate();
-    try {
-      if (document.fullscreenEnabled && !document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {});
-      }
-    } catch (e) {}
+    enterFullscreen();
+    emit('after-enter');
+    try { document.activeElement?.blur?.(); } catch (e) {}
   }
 
   function togglePause() {
-    if (!focusState.active) return;
+    if (!focusState.active || focusState.completed) return;
     if (focusState.paused) {
-      focusState.paused = false;
-      focusState.running = true;
-      if (focusState.mode === 'timed') {
-        focusState.endTimeMs = Date.now() + focusState.remainingMs;
-      } else {
-        focusState.elapsedStartMs = Date.now();
-      }
+      focusState.paused = false; focusState.running = true;
+      if (focusState.mode === 'timed') focusState.endTimeMs = Date.now() + focusState.remainingMs;
+      else focusState.elapsedStartMs = Date.now();
+      startTicker();
     } else {
-      focusState.paused = true;
-      focusState.running = false;
-      if (focusState.mode === 'timed') {
-        focusState.remainingMs = Math.max(0, focusState.endTimeMs - Date.now());
-      } else {
-        focusState.elapsedAccumMs += (Date.now() - focusState.elapsedStartMs);
-      }
+      if (focusState.mode === 'timed') focusState.remainingMs = remainingNow();
+      else focusState.elapsedAccumMs += Date.now() - focusState.elapsedStartMs;
+      focusState.paused = true; focusState.running = false;
+      stopTicker();
     }
-    tickTimerFrame();
   }
 
   function resetTimer() {
+    focusState.completed = false;
     focusState.paused = false;
-    focusState.running = true;
-    if (focusState.mode === 'timed') {
-      focusState.remainingMs = focusState.selectedMinutes * 60 * 1000;
+    focusState.remainingMs = focusState.selectedMinutes * 60 * 1000;
+    focusState.elapsedAccumMs = 0;
+    if (focusState.active) {
+      focusState.running = true;
       focusState.endTimeMs = Date.now() + focusState.remainingMs;
-    } else {
-      focusState.elapsedAccumMs = 0;
       focusState.elapsedStartMs = Date.now();
+      if (edgeEl) edgeEl.hidden = true;
+      startTicker();
     }
-    tickTimerFrame();
+    renderModalUi();
   }
 
+  // No dialog and no sound: only the green edge, which stays until Focus Mode is left.
   function onSessionCompleted() {
-    if (focusState.rafId) {
-      clearInterval(focusState.rafId);
-      focusState.rafId = null;
-    }
-    if (completeEl) {
-      const m = completeEl.querySelector('#svCompleteMsg');
-      if (m) m.textContent = `Completed ${focusState.selectedMinutes} minutes in quiet forest focus.`;
-      completeEl.hidden = false;
-    }
+    stopTicker();
+    focusState.running = false;
+    focusState.completed = true;
+    focusState.remainingMs = 0;
+    edgeEl.hidden = false;
+    edgeEl.textContent = '';
+    const note = document.createElement('span');
+    note.className = 'sv-sr';
+    note.textContent = 'Focus session complete.';
+    edgeEl.appendChild(note);
   }
 
   function exitFocus() {
-    if (focusState.paused === false && focusState.running) {
-      if (focusState.mode === 'timed') focusState.remainingMs = Math.max(0, focusState.endTimeMs - Date.now());
-      else focusState.elapsedAccumMs += (Date.now() - focusState.elapsedStartMs);
+    if (!focusState.active) return;
+    tickTimerFrame();
+    if (!focusState.paused && focusState.running) {
+      if (focusState.mode === 'timed') focusState.remainingMs = remainingNow();
+      else focusState.elapsedAccumMs += Date.now() - focusState.elapsedStartMs;
     }
+    emit('before-exit');
     focusState.active = false;
     focusState.running = false;
-    if (focusState.rafId) { clearInterval(focusState.rafId); focusState.rafId = null; }
+    focusState.paused = false;
+    hadFullscreen = false;
+    stopTicker();
+    deisolate();
     document.documentElement.removeAttribute('data-sv-focus');
     document.body.removeAttribute('data-focus');
-    if (hudEl) hudEl.hidden = true;
-    if (pagePillEl) pagePillEl.hidden = true;
-    try {
-      if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-    } catch (e) {}
-    if (typeof global.scheduleBookRepaginate === 'function') global.scheduleBookRepaginate();
+    if (edgeEl) edgeEl.hidden = true;
+    if (leaveEl) leaveEl.hidden = true;
+    try { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch (e) {}
+    emit('after-exit');
   }
+
+  ['visibilitychange', 'pageshow', 'focus'].forEach(type => {
+    (type === 'visibilitychange' ? document : global).addEventListener(type, () => { if (!document.hidden) tickTimerFrame(); });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && focusState.active && !global.StudyVaultViewer?.isOpen() && (!modalEl || modalEl.hidden)) exitFocus();
+  });
+  // Leaving fullscreen (the Android back gesture does this) leaves Focus Mode. A screen lock or app switch does not.
+  document.addEventListener('fullscreenchange', () => {
+    if (document.fullscreenElement || !focusState.active || !hadFullscreen) return;
+    setTimeout(() => {
+      if (!focusState.active || document.fullscreenElement) return;
+      if (document.hidden) hadFullscreen = false; else exitFocus();
+    }, 350);
+  });
+  document.addEventListener('pointerup', () => { if (focusState.active && !document.fullscreenElement && !hadFullscreen && focusState.reenter) { focusState.reenter = false; enterFullscreen(); } }, true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden && focusState.active) focusState.reenter = true; });
+
+  // The finger that asked to leave is still down: its release must not press whatever reappears under it.
+  function swallowRelease() {
+    const eat = e => { e.preventDefault(); e.stopImmediatePropagation(); };
+    document.addEventListener('click', eat, true);
+    const lift = () => { document.removeEventListener('pointerup', lift, true); setTimeout(() => document.removeEventListener('click', eat, true), 420); };
+    document.addEventListener('pointerup', lift, true);
+    setTimeout(lift, 5000);
+  }
+
+  // Hidden way out for touch: rest two fingers on the page, or hold the top-right corner, for a second.
+  const held = new Map();
+  let holdTimer = null;
+  const dropHold = () => { clearTimeout(holdTimer); holdTimer = null; };
+  document.addEventListener('pointerdown', e => {
+    if (!focusState.active || global.StudyVaultViewer?.isOpen()) return;
+    held.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    dropHold();
+    const corner = held.size === 1 && e.clientX > global.innerWidth - 56 && e.clientY < 56;
+    if (corner || (held.size === 2 && e.pointerType === 'touch')) holdTimer = setTimeout(() => { held.clear(); swallowRelease(); exitFocus(); }, corner ? 1200 : 900);
+  }, true);
+  document.addEventListener('pointermove', e => { const p = held.get(e.pointerId); if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 22) dropHold(); }, true);
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { held.delete(e.pointerId); dropHold(); }, true));
 
   function open() {
     ensureForestDom();
@@ -731,6 +730,6 @@
     turnSoundOn,
     turnSoundOff,
     setVolume,
-    getState: () => ({ ...focusState, audioStatusMsg })
+    getState: () => ({ ...focusState, remainingMs: focusState.mode === 'timed' && focusState.active ? remainingNow() : focusState.remainingMs, audioStatusMsg })
   };
 })(window);
