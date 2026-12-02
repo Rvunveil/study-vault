@@ -4151,8 +4151,21 @@ body.book-mode-active .reader-shell { padding: 0 !important; height: auto !impor
 body.book-mode-active .back-to-top, body.book-mode-active .back-top-btn { display: none !important; }
 body.book-mode-active [data-sv-sidebar] { display: none !important; }
 body.book-mode-active.sv-peek [data-sv-sidebar] { display: block !important; position: fixed !important; top: 40px !important; bottom: 0 !important; left: 0 !important; height: auto !important; width: min(320px, 86vw) !important; transform: none !important; visibility: visible !important; opacity: 1 !important; overflow-y: auto; z-index: 600 !important; box-shadow: 14px 0 40px rgba(0,0,0,.35); }
-.sv-reader .sv-stage { flex: 1; min-height: 0; display: flex; padding: 2px 3px; }
-.sv-reader .book-reader-shell { display: flex; flex: 1; min-width: 0; min-height: 0; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.sv-reader .sv-stage { flex: 1; min-height: 0; display: flex; padding: 2px 3px; position: relative; overflow: hidden; }
+.sv-zoom-viewport { position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sv-zoom-viewport > .book-reader-shell { transform-origin: center center; will-change: transform; }
+.sv-zoom-reset-pill {
+  position: absolute; top: 10px; right: 14px; z-index: 65; display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 999px; background: rgba(23,25,30,.86); color: #F5F0E6; border: 1px solid rgba(196,164,106,.55);
+  font: 700 12px Inter, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.28); backdrop-filter: blur(8px);
+}
+.sv-zoom-reset-pill[hidden] { display: none !important; }
+.sv-zoom-reset-pill button { border: 0; background: #C4A46A; color: #17191E; font: 700 11px Inter, sans-serif; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+.sv-zoom-ctrl { display: inline-flex; align-items: center; gap: 2px; background: rgba(255,255,255,.08); border-radius: 7px; padding: 1px 2px; }
+.sv-zoom-ctrl button { min-width: 24px; height: 24px; min-height: 24px; padding: 0 6px; border: 0; border-radius: 5px; background: transparent; color: #E2DAC8; font: 700 11px Inter, sans-serif; cursor: pointer; }
+.sv-zoom-ctrl button:hover { background: rgba(255,255,255,.12); }
+.sv-zoom-ctrl .sv-zoom-val { min-width: 38px; text-align: center; font: 700 11px Inter, sans-serif; color: #F7EFE2; cursor: pointer; }
+.sv-reader .book-reader-shell { display: flex; flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; position: relative; }
 .sv-reader .book-binding { width: 100%; height: 100%; max-width: var(--bk-max-w, 100%); padding: 3px; border-width: 1px; border-radius: 10px; box-shadow: 0 6px 22px rgba(15,17,22,.22); }
 
 body.book-mode-active [data-sv-topbar] { transition: none !important; height: 40px !important; min-height: 0 !important; padding-top: 2px !important; padding-bottom: 2px !important; flex-wrap: nowrap !important; box-sizing: border-box; }
@@ -4180,7 +4193,21 @@ body.book-mode-active [data-sv-topbar] .brand-sub, body.book-mode-active [data-s
 .sv-reader .book-edge-zone:focus-visible { opacity: 1; outline: 2px solid #C4A46A; outline-offset: -3px; }
 .sv-reader .book-edge-prev { left: 0; }
 .sv-reader .book-edge-next { right: 0; }
-.book-reader-shell, .book-spread { touch-action: pan-y pinch-zoom; }
+
+/* Right-hand ergonomic thumb gesture zone: L->R swipe = Next spread, R->L swipe = Previous spread, Tap = Next */
+.sv-reader .book-thumb-zone {
+  position: absolute; top: 6%; bottom: 6%; right: 0; width: clamp(46px, 5.2vw, 64px); z-index: 14;
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 4px;
+  background: transparent; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.sv-reader .book-thumb-grip {
+  width: 4px; height: 52px; border-radius: 999px; background: rgba(150, 128, 88, 0.22);
+  transition: background-color .18s ease, transform .18s ease; pointer-events: none;
+}
+.sv-reader .book-thumb-zone.is-touching .book-thumb-grip,
+.sv-reader .book-thumb-zone:hover .book-thumb-grip { background: rgba(196, 164, 106, 0.72); transform: scaleX(1.35); }
+.book-reader-shell, .book-spread { touch-action: pan-y; }
+.book-reader-shell.is-page-zoomed .book-spread { touch-action: none; }
 
 body.bk-immersive .sv-reader { top: 0 !important; z-index: 500; }
 body.bk-immersive .sv-reader .book-bottom-bar, body.bk-immersive [data-sv-topbar] { display: none !important; }
@@ -4305,8 +4332,57 @@ html[data-theme="evening"] .svt-sheet-edge { background: linear-gradient(90deg, 
 .svv-zoomed .svv-stage { cursor: grab; }
 .svv .svv-media { position: absolute; left: 50%; top: 50%; max-width: none !important; max-height: none !important; margin: 0; transform-origin: center center; background: #FFFDF8; border-radius: 3px; -webkit-user-drag: none; will-change: transform; }
 .svv .svv-media svg { width: 100%; height: 100%; display: block; }
-.svv-tools { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 8px; }
-.svv-btn { min-width: 44px; height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.55); color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.svv-tools { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 12px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.svv-btn { min-width: 40px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(0,0,0,.6); color: #fff; font: 600 13.5px Inter, sans-serif; cursor: pointer; }
+.svv-zoom-pct { color: #F5F0E6; font: 700 12.5px Inter, sans-serif; min-width: 44px; text-align: center; }
+
+/* Long-press image contextual menu */
+.svv-ctx {
+  position: fixed; z-index: 2147482500; width: min(292px, calc(100vw - 20px)); padding: 10px;
+  border-radius: 12px; background: rgba(23,25,30,.96); color: #F5F0E6; border: 1px solid rgba(196,164,106,.5);
+  box-shadow: 0 14px 36px rgba(0,0,0,.38); font-family: Inter, sans-serif; display: flex; flex-direction: column; gap: 6px;
+}
+.svv-ctx-head { font-size: 12px; font-weight: 700; color: #E2CE9F; padding-bottom: 3px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.svv-ctx-btn {
+  text-align: left; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06); color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer;
+}
+.svv-ctx-btn.svv-ctx-primary { background: rgba(196,164,106,.24); border-color: rgba(196,164,106,.65); color: #FCECC6; }
+.svv-ctx-btn.svv-ctx-cancel { opacity: .82; }
+.svv-ctx-presets, .svv-ctx-align, .svv-ctx-foot { display: flex; gap: 5px; flex-wrap: wrap; }
+.svv-ctx-chip {
+  flex: 1 1 auto; padding: 6px 8px; border-radius: 7px; border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06); color: #EAE4D7; font: 600 11.5px Inter, sans-serif; cursor: pointer;
+}
+.svv-ctx-chip.active { background: #C4A46A; color: #17191E; border-color: #C4A46A; }
+.svv-ctx-slider { width: 100%; accent-color: #C4A46A; cursor: pointer; }
+.svv-ctx-note { font-size: 10.5px; color: #A8AFBC; line-height: 1.35; }
+.svv-ctx-backup textarea, .svh-pop-backup textarea { width: 100%; font: 11px monospace; background: #0E1015; color: #EEE; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 5px; box-sizing: border-box; }
+
+/* S Pen Instant Highlighter */
+::highlight(sv-spen) { background-color: rgba(255, 212, 74, 0.42); color: inherit; }
+html[data-theme="evening"] ::highlight(sv-spen) { background-color: rgba(245, 198, 68, 0.30); color: inherit; }
+.svh-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: visible; }
+.svh-rect { position: absolute; border-radius: 3px; background: rgba(255, 212, 74, 0.36); mix-blend-mode: multiply; }
+html[data-theme="evening"] .svh-rect { background: rgba(245, 198, 68, 0.28); mix-blend-mode: screen; }
+
+.svh-pill {
+  position: fixed; z-index: 2147482400; display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 6px; border-radius: 999px; background: rgba(23,25,30,.94); color: #F5F0E6;
+  border: 1px solid rgba(255,212,74,.55); box-shadow: 0 8px 24px rgba(0,0,0,.32); font-family: Inter, sans-serif;
+}
+.svh-pill[hidden], .svv-ctx[hidden] { display: none !important; }
+.svh-pill.is-active { border-color: #FFD44A; box-shadow: 0 8px 26px rgba(255,212,74,.24); }
+.svh-btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: inherit; font: 700 12.5px Inter, sans-serif; padding: 4px 8px; cursor: pointer; }
+.svh-dot { width: 10px; height: 10px; border-radius: 50%; background: #FFD44A; display: inline-block; }
+.svh-off { border: 0; background: rgba(255,255,255,.12); color: #E2DAC8; width: 22px; height: 22px; border-radius: 50%; font: 700 11px Inter, sans-serif; cursor: pointer; }
+.svh-pop {
+  position: fixed; z-index: 2147482450; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: min(320px, calc(100vw - 20px));
+  padding: 6px 9px; border-radius: 10px; background: rgba(23,25,30,.95); color: #F5F0E6;
+  border: 1px solid rgba(255,212,74,.45); box-shadow: 0 10px 28px rgba(0,0,0,.35); font-family: Inter, sans-serif;
+}
+.svh-pop-title { font-size: 11px; font-weight: 700; color: #FFD44A; margin-right: 2px; }
+.svh-pop-btn { padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #fff; font: 600 11.5px Inter, sans-serif; cursor: pointer; }
 .svv-cap { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(10px, env(safe-area-inset-bottom)); width: max-content; max-width: min(720px, 92vw); max-height: 2.9em; overflow: hidden; padding: 5px 12px; border-radius: 8px; background: rgba(0,0,0,.6); color: #EEE9DD; font: 12.5px/1.4 Inter, sans-serif; text-align: center; pointer-events: none; }
 .svv-zoomed .svv-cap { display: none; }
 .sv-info { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; min-height: 0 !important; border-radius: 50%; border: 1px solid rgba(112,65,166,.45); background: rgba(255,255,255,.9); color: #5B2F93; font: italic 700 14px Georgia, serif; cursor: pointer; z-index: 3; padding: 0; }
@@ -11254,6 +11330,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     showBookHeaders: true,
     showBookFooters: true,
     pageAnim: '3d',
+    pageZoom: 1.0,
     // 3. Images, Formulas, Tables & Learning Components
     imgSizePreset: 'medium', // compact | medium | large | custom
     imgMaxHeightPct: 100,
@@ -11333,6 +11410,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       showBookHeaders: p.showBookHeaders !== false,
       showBookFooters: p.showBookFooters !== false,
       pageAnim: p.pageAnim === 'slide' ? 'slide' : '3d',
+      pageZoom: Number(clamp(p.pageZoom, 0.75, 2.5, d.pageZoom).toFixed(2)),
       paperTone: ['white', 'sepia', 'sage'].includes(p.paperTone) ? p.paperTone : 'ivory',
       imgSizePreset,
       imgMaxHeightPct: Math.round(clamp(p.imgMaxHeightPct, 65, 135, d.imgMaxHeightPct)),
@@ -12618,18 +12696,265 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
 </script>
 
 <script id="svReaderBundle">
-/* Study Vault image viewer: tap a figure to open it, pinch / double-tap / wheel to zoom, drag to pan.
-   It is an overlay, so the book spread or scroll position underneath never moves. */
+/* Study Vault Image Viewer + Persistent Per-Image Sizing + Shared Origin Storage (IndexedDB + localStorage)
+   - Short tap on an image/diagram opens the full-screen viewer (pinch, double-tap, +/-/100%/Fit, pan).
+   - Long-press (~460ms) opens a compact contextual menu: View / Zoom, Adjust Image Size (50-150% + align),
+     Reset Size, Cancel. Individual sizes persist across refreshes and GitHub Pages deploys via stable image IDs
+     and versioned origin storage (never auto-synced across separate browsers/devices unless exported/imported). */
 (function (global) {
   'use strict';
+
+  // ==================== SHARED ORIGIN PERSISTENCE (IndexedDB + localStorage mirror) ====================
+  if (!global.StudyVaultStore) {
+    global.StudyVaultStore = (function () {
+      const DB_NAME = 'studyvault_storage_v1';
+      const STORES = ['imagePrefs', 'highlights'];
+      let dbPromise = null;
+
+      function openDb() {
+        if (dbPromise) return dbPromise;
+        if (!global.indexedDB) return (dbPromise = Promise.resolve(null));
+        dbPromise = new Promise(resolve => {
+          try {
+            const req = global.indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              STORES.forEach(s => { if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: 'id' }); });
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+        return dbPromise;
+      }
+
+      async function idbGet(storeName, id) {
+        const db = await openDb();
+        if (!db) return null;
+        return new Promise(resolve => {
+          try {
+            const tx = db.transaction(storeName, 'readonly');
+            const req = tx.objectStore(storeName).get(id);
+            req.onsuccess = () => resolve(req.result ? req.result.data : null);
+            req.onerror = () => resolve(null);
+          } catch (e) { resolve(null); }
+        });
+      }
+
+      async function idbSet(storeName, id, data) {
+        const db = await openDb();
+        if (!db) return;
+        try {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put({ id, data, updatedAt: Date.now() });
+        } catch (e) {}
+      }
+
+      function lsGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      }
+
+      function lsSet(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      return { idbGet, idbSet, lsGet, lsSet };
+    })();
+  }
+
   if (global.StudyVaultViewer) return;
 
+  const Store = global.StudyVaultStore;
   const MAX_ZOOM = 6;
-  let root = null, stage = null, media = null, caption = null, lastFocus = null;
+  const MIN_VIEW_ZOOM = 0.5;
+  let root = null, stage = null, media = null, caption = null, zoomLabel = null, lastFocus = null;
+  let ctxEl = null, lpState = null, swallowUntil = 0;
   let base = { w: 0, h: 0 }, view = { k: 1, x: 0, y: 0 };
   const pointers = new Map();
   let gesture = null, lastTap = { t: 0, x: 0, y: 0 };
 
+  function subjectId() {
+    return document.documentElement.getAttribute('data-sv-subject')
+      || document.body?.getAttribute('data-vault-subject')
+      || global.StudyVaultAdapter?.subjectId
+      || 'generic';
+  }
+  const lsImgKey = () => 'studyvault:imgprefs:v1:' + subjectId();
+  let memImgPrefs = null;
+  let hydratedSubject = '';
+
+  function hashStr(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  function stableImageId(el) {
+    if (!el || !el.closest) return '';
+    if (el.dataset.svImgId) return el.dataset.svImgId;
+    const ownOid = el.dataset.oid || el.id;
+    if (ownOid && !/^bk_/.test(ownOid)) return (el.dataset.svImgId = 'el_' + ownOid);
+    const fig = el.closest('figure, .editorial-diagram, .ai-visual-card, .diagram-card');
+    const figId = fig && (fig.dataset.oid || fig.id);
+    if (figId && !/^bk_/.test(figId)) {
+      const sameSrcTag = fig.querySelectorAll(el.tagName.toLowerCase());
+      const idx = sameSrcTag.length > 1 ? ':' + Array.from(sameSrcTag).indexOf(el) : '';
+      return (el.dataset.svImgId = 'fig_' + figId + idx);
+    }
+    if (el.tagName.toLowerCase() === 'img') {
+      const src = el.getAttribute('src') || el.src || '';
+      const sig = src.length <= 260 ? src : (src.slice(0, 120) + '|' + src.length + '|' + src.slice(-120));
+      return (el.dataset.svImgId = 'img_' + hashStr(sig));
+    }
+    const vb = el.getAttribute('viewBox') || '';
+    const txt = (el.textContent || '').trim().slice(0, 140);
+    const html = (el.outerHTML || '').slice(0, 260);
+    return (el.dataset.svImgId = 'svg_' + hashStr(vb + '|' + txt + '|' + html));
+  }
+
+  function loadImgPrefs() {
+    const sid = subjectId();
+    if (!memImgPrefs || hydratedSubject !== sid) {
+      hydratedSubject = sid;
+      memImgPrefs = Store.lsGet(lsImgKey(), {}) || {};
+      Store.idbGet('imagePrefs', sid).then(idbData => {
+        if (idbData && typeof idbData === 'object') {
+          let changed = false;
+          for (const [k, v] of Object.entries(idbData)) {
+            if (!memImgPrefs[k] || (v.updatedAt || 0) > (memImgPrefs[k].updatedAt || 0)) {
+              memImgPrefs[k] = v;
+              changed = true;
+            }
+          }
+          if (changed) {
+            Store.lsSet(lsImgKey(), memImgPrefs);
+            applyScrollImagePrefs();
+            global.StudyVaultBook?.schedule?.(40);
+          }
+        }
+      });
+    }
+    return memImgPrefs;
+  }
+
+  function saveImgPrefs() {
+    const sid = subjectId();
+    Store.lsSet(lsImgKey(), memImgPrefs || {});
+    Store.idbSet('imagePrefs', sid, memImgPrefs || {});
+  }
+
+  function getImagePref(el) {
+    const id = typeof el === 'string' ? el : stableImageId(el);
+    if (!id) return null;
+    const all = loadImgPrefs();
+    return all[id] ? { ...all[id] } : null;
+  }
+
+  function setImagePref(el, patch) {
+    const id = typeof el === 'string' ? el : stableImageId(el);
+    if (!id) return null;
+    const all = loadImgPrefs();
+    const cur = all[id] || { scalePct: 100, align: 'center' };
+    const next = {
+      scalePct: Math.min(150, Math.max(50, Math.round(Number(patch.scalePct ?? cur.scalePct) || 100))),
+      align: ['left', 'right', 'center'].includes(patch.align) ? patch.align : (cur.align || 'center'),
+      updatedAt: Date.now()
+    };
+    if (next.scalePct === 100 && next.align === 'center') {
+      delete all[id];
+    } else {
+      all[id] = next;
+    }
+    saveImgPrefs();
+    applyScrollImagePrefs();
+    global.StudyVaultBook?.schedule?.(35);
+    return all[id] || { scalePct: 100, align: 'center' };
+  }
+
+  function resetImagePref(el) {
+    return setImagePref(el, { scalePct: 100, align: 'center' });
+  }
+
+  function exportImagePrefs() {
+    return JSON.stringify({ version: 1, subjectId: subjectId(), imagePrefs: loadImgPrefs() }, null, 2);
+  }
+
+  function importImagePrefs(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    const src = parsed && typeof parsed === 'object' ? (parsed.imagePrefs || parsed) : null;
+    if (!src || typeof src !== 'object') throw new Error('Invalid image preferences JSON');
+    const all = loadImgPrefs();
+    for (const [k, v] of Object.entries(src)) {
+      if (v && typeof v === 'object' && typeof v.scalePct === 'number') {
+        all[k] = {
+          scalePct: Math.min(150, Math.max(50, Math.round(v.scalePct))),
+          align: ['left', 'right', 'center'].includes(v.align) ? v.align : 'center',
+          updatedAt: Date.now()
+        };
+      }
+    }
+    saveImgPrefs();
+    applyScrollImagePrefs();
+    global.StudyVaultBook?.schedule?.(35);
+    return Object.keys(all).length;
+  }
+
+  function applyPrefStyleToScrollEl(el, pref) {
+    if (!el || el.closest('#svReaderRoot, .svv')) return;
+    if (!pref || (pref.scalePct === 100 && pref.align === 'center')) {
+      if (el.dataset.svCustomSized) {
+        el.style.removeProperty('width');
+        el.style.removeProperty('max-width');
+        el.style.removeProperty('height');
+        el.style.removeProperty('margin-left');
+        el.style.removeProperty('margin-right');
+        el.style.removeProperty('display');
+        delete el.dataset.svCustomSized;
+      }
+      return;
+    }
+    if (!el.dataset.svBaseW) {
+      const r = el.getBoundingClientRect();
+      const nw = el.tagName.toLowerCase() === 'img' ? (el.naturalWidth || r.width) : r.width;
+      if (r.width > 20) el.dataset.svBaseW = String(Math.round(r.width));
+      else if (nw > 20) el.dataset.svBaseW = String(Math.round(nw));
+    }
+    const baseW = Number(el.dataset.svBaseW) || 480;
+    const pct = pref.scalePct || 100;
+    const targetPx = Math.round((baseW * pct) / 100);
+    el.dataset.svCustomSized = '1';
+    el.style.setProperty('display', 'block', 'important');
+    el.style.setProperty('width', `min(100%, ${targetPx}px)`, 'important');
+    el.style.setProperty('max-width', pct < 100 ? `${pct}%` : '100%', 'important');
+    el.style.setProperty('height', 'auto', 'important');
+    if (pref.align === 'left') {
+      el.style.setProperty('margin-left', '0', 'important');
+      el.style.setProperty('margin-right', 'auto', 'important');
+    } else if (pref.align === 'right') {
+      el.style.setProperty('margin-left', 'auto', 'important');
+      el.style.setProperty('margin-right', '0', 'important');
+    } else {
+      el.style.setProperty('margin-left', 'auto', 'important');
+      el.style.setProperty('margin-right', 'auto', 'important');
+    }
+  }
+
+  function applyScrollImagePrefs() {
+    const all = loadImgPrefs();
+    document.querySelectorAll('main img, main svg').forEach(el => {
+      if (!zoomable(el)) return;
+      const id = stableImageId(el);
+      applyPrefStyleToScrollEl(el, all[id] || null);
+    });
+  }
+
+  // ==================== FULL-SCREEN IMAGE VIEWER ====================
   function ensure() {
     if (root) return;
     root = document.createElement('div');
@@ -12640,13 +12965,27 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Image viewer');
     root.innerHTML = '<div class="svv-stage"></div>' +
-      '<div class="svv-tools"><button type="button" class="svv-btn" data-svv="fit">Fit</button>' +
+      '<div class="svv-tools">' +
+      '<button type="button" class="svv-btn" data-svv="out" aria-label="Zoom out">−</button>' +
+      '<span class="svv-zoom-pct" id="svvZoomPct">Fit</span>' +
+      '<button type="button" class="svv-btn" data-svv="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" class="svv-btn" data-svv="fit">Fit</button>' +
+      '<button type="button" class="svv-btn" data-svv="actual">100%</button>' +
       '<button type="button" class="svv-btn" data-svv="close" aria-label="Close image">✕</button></div>' +
       '<div class="svv-cap"></div>';
     document.body.appendChild(root);
     stage = root.querySelector('.svv-stage');
     caption = root.querySelector('.svv-cap');
+    zoomLabel = root.querySelector('#svvZoomPct');
     root.querySelector('[data-svv=fit]').addEventListener('click', () => set(1, 0, 0, true));
+    root.querySelector('[data-svv=actual]').addEventListener('click', () => {
+      if (!media || !base.w) return;
+      const nw = Number(media.dataset.nw) || base.w;
+      const actualK = Math.min(MAX_ZOOM, Math.max(MIN_VIEW_ZOOM, nw / base.w));
+      set(actualK, 0, 0, true);
+    });
+    root.querySelector('[data-svv=in]').addEventListener('click', () => zoomAt(view.k * 1.35, undefined, undefined, true));
+    root.querySelector('[data-svv=out]').addEventListener('click', () => zoomAt(view.k / 1.35, undefined, undefined, true));
     root.querySelector('[data-svv=close]').addEventListener('click', close);
     stage.addEventListener('pointerdown', down);
     stage.addEventListener('pointermove', move);
@@ -12659,8 +12998,8 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     document.addEventListener('keydown', e => {
       if (root.hidden) return;
       if (e.key === 'Escape') close();
-      else if (e.key === '+' || e.key === '=') zoomAt(view.k * 1.4);
-      else if (e.key === '-') zoomAt(view.k / 1.4);
+      else if (e.key === '+' || e.key === '=') zoomAt(view.k * 1.35, undefined, undefined, true);
+      else if (e.key === '-') zoomAt(view.k / 1.35, undefined, undefined, true);
       else if (e.key === '0') set(1, 0, 0, true);
       else if (e.key.startsWith('Arrow')) set(view.k, view.x + (e.key === 'ArrowLeft' ? 80 : e.key === 'ArrowRight' ? -80 : 0), view.y + (e.key === 'ArrowUp' ? 80 : e.key === 'ArrowDown' ? -80 : 0), true);
       else if (e.key !== 'Tab' && e.key !== 'Enter' && e.key !== ' ') return;
@@ -12682,19 +13021,22 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
   }
 
   function set(k, x, y, smooth) {
-    k = Math.min(MAX_ZOOM, Math.max(1, k));
+    k = Math.min(MAX_ZOOM, Math.max(MIN_VIEW_ZOOM, k));
     const mx = Math.max(0, (base.w * k - stage.clientWidth) / 2), my = Math.max(0, (base.h * k - stage.clientHeight) / 2);
     view = { k, x: Math.min(mx, Math.max(-mx, x)), y: Math.min(my, Math.max(-my, y)) };
     media.style.transition = smooth ? 'transform .22s cubic-bezier(.2,.7,.2,1)' : 'none';
     media.style.transform = `translate(-50%,-50%) translate(${view.x}px,${view.y}px) scale(${view.k})`;
     root.classList.toggle('svv-zoomed', view.k > 1.01);
+    if (zoomLabel) {
+      zoomLabel.textContent = Math.abs(view.k - 1) < 0.02 ? 'Fit' : `${Math.round(view.k * 100)}%`;
+    }
   }
 
   function zoomAt(k, cx, cy, smooth) {
     const r = stage.getBoundingClientRect();
     const px = (cx === undefined ? r.left + r.width / 2 : cx) - r.left - r.width / 2;
     const py = (cy === undefined ? r.top + r.height / 2 : cy) - r.top - r.height / 2;
-    k = Math.min(MAX_ZOOM, Math.max(1, k));
+    k = Math.min(MAX_ZOOM, Math.max(MIN_VIEW_ZOOM, k));
     const f = k / view.k;
     set(k, px - (px - view.x) * f, py - (py - view.y) * f, smooth);
   }
@@ -12740,6 +13082,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
   }
 
   function open(source, text) {
+    closeMenu();
     ensure();
     lastFocus = document.activeElement;
     stage.textContent = '';
@@ -12786,36 +13129,788 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     if (history.state && history.state.svViewer) history.back();
   }
 
-  // Which element, if any, a tap should open.
+  // ==================== LONG-PRESS CONTEXTUAL MENU & RESIZER ====================
+  function closeMenu() {
+    if (ctxEl) { ctxEl.remove(); ctxEl = null; }
+  }
+
+  function captionFor(el) {
+    const fig = el.closest('figure, .editorial-diagram, .ai-visual-card');
+    const cap = fig?.querySelector('figcaption:not([hidden]):not(.ai-v-drawer), .ai-visual-title, .editorial-diagram-title, .diagram-title');
+    return cap?.textContent.trim().slice(0, 220) || '';
+  }
+
+  function openMenu(el, anchorX, anchorY, initialMode) {
+    closeMenu();
+    const imgId = stableImageId(el);
+    const cur = getImagePref(imgId) || { scalePct: 100, align: 'center' };
+    const pop = document.createElement('div');
+    pop.className = 'svv-ctx';
+    pop.id = 'svImageMenu';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Image options');
+
+    function renderActions() {
+      const sizeBadge = cur.scalePct !== 100 ? ` · ${cur.scalePct}%` : '';
+      pop.innerHTML = `
+        <div class="svv-ctx-head">Image Options${sizeBadge}</div>
+        <button type="button" class="svv-ctx-btn svv-ctx-primary" data-act="view">View / Zoom Image</button>
+        <button type="button" class="svv-ctx-btn" data-act="resize">Adjust Image Size</button>
+        <button type="button" class="svv-ctx-btn" data-act="reset">Reset Image Size</button>
+        <button type="button" class="svv-ctx-btn svv-ctx-cancel" data-act="cancel">Cancel</button>
+      `;
+      pop.querySelector('[data-act=view]').addEventListener('click', () => { closeMenu(); open(el, captionFor(el)); });
+      pop.querySelector('[data-act=resize]').addEventListener('click', () => renderResizer());
+      pop.querySelector('[data-act=reset]').addEventListener('click', () => { resetImagePref(imgId); closeMenu(); });
+      pop.querySelector('[data-act=cancel]').addEventListener('click', closeMenu);
+    }
+
+    function renderResizer() {
+      let state = getImagePref(imgId) || { scalePct: 100, align: 'center' };
+      pop.innerHTML = `
+        <div class="svv-ctx-head">Adjust Image Size (<span id="svvSizePct">${state.scalePct}%</span>)</div>
+        <div class="svv-ctx-presets">
+          ${[50, 75, 100, 125, 150].map(p => `<button type="button" class="svv-ctx-chip ${state.scalePct === p ? 'active' : ''}" data-pct="${p}">${p}%</button>`).join('')}
+        </div>
+        <input type="range" class="svv-ctx-slider" min="50" max="150" step="5" value="${state.scalePct}" aria-label="Custom image size percentage">
+        <div class="svv-ctx-align">
+          <button type="button" class="svv-ctx-chip ${state.align === 'left' ? 'active' : ''}" data-align="left">Left</button>
+          <button type="button" class="svv-ctx-chip ${state.align === 'center' ? 'active' : ''}" data-align="center">Center</button>
+          <button type="button" class="svv-ctx-chip ${state.align === 'right' ? 'active' : ''}" data-align="right">Right</button>
+        </div>
+        <div class="svv-ctx-foot">
+          <button type="button" class="svv-ctx-chip" data-act="backup">Export/Import</button>
+          <button type="button" class="svv-ctx-chip" data-act="reset">Reset</button>
+          <button type="button" class="svv-ctx-chip active" data-act="done">Done</button>
+        </div>
+        <div class="svv-ctx-note">Saved in this browser for this subject (origin-local; survives page updates).</div>
+      `;
+      const lbl = pop.querySelector('#svvSizePct');
+      const slider = pop.querySelector('.svv-ctx-slider');
+      const apply = (patch) => {
+        state = setImagePref(imgId, patch);
+        lbl.textContent = state.scalePct + '%';
+        slider.value = state.scalePct;
+        pop.querySelectorAll('[data-pct]').forEach(b => b.classList.toggle('active', Number(b.dataset.pct) === state.scalePct));
+        pop.querySelectorAll('[data-align]').forEach(b => b.classList.toggle('active', b.dataset.align === state.align));
+      };
+      pop.querySelectorAll('[data-pct]').forEach(b => b.addEventListener('click', () => apply({ scalePct: Number(b.dataset.pct) })));
+      slider.addEventListener('input', () => apply({ scalePct: Number(slider.value) }));
+      pop.querySelectorAll('[data-align]').forEach(b => b.addEventListener('click', () => apply({ align: b.dataset.align })));
+      pop.querySelector('[data-act=reset]').addEventListener('click', () => apply({ scalePct: 100, align: 'center' }));
+      pop.querySelector('[data-act=done]').addEventListener('click', closeMenu);
+      pop.querySelector('[data-act=backup]').addEventListener('click', () => {
+        const box = pop.querySelector('.svv-ctx-backup') || document.createElement('div');
+        box.className = 'svv-ctx-backup';
+        box.innerHTML = `<textarea rows="3" spellcheck="false" aria-label="Image preferences JSON">${exportImagePrefs()}</textarea>
+          <div style="display:flex;gap:6px;margin-top:4px;"><button type="button" class="svv-ctx-chip" data-imp>Import JSON</button><button type="button" class="svv-ctx-chip" data-cpy>Copy</button></div>`;
+        if (!box.parentElement) pop.appendChild(box);
+        box.querySelector('[data-cpy]').addEventListener('click', () => {
+          const ta = box.querySelector('textarea'); ta.select();
+          try { navigator.clipboard?.writeText(ta.value); } catch (e) {}
+        });
+        box.querySelector('[data-imp]').addEventListener('click', () => {
+          try { importImagePrefs(box.querySelector('textarea').value); state = getImagePref(imgId) || { scalePct: 100, align: 'center' }; renderResizer(); }
+          catch (e) { box.querySelector('textarea').style.borderColor = '#e25555'; }
+        });
+      });
+    }
+
+    if (initialMode === 'resize') renderResizer(); else renderActions();
+    document.body.appendChild(pop);
+    ctxEl = pop;
+    const r = pop.getBoundingClientRect();
+    const x = Math.min(global.innerWidth - r.width - 10, Math.max(10, anchorX - r.width / 2));
+    const y = anchorY + 14 + r.height > global.innerHeight - 10
+      ? Math.max(10, anchorY - r.height - 14)
+      : Math.max(10, anchorY + 12);
+    pop.style.left = Math.round(x) + 'px';
+    pop.style.top = Math.round(y) + 'px';
+  }
+
+  // Which element, if any, a tap or long-press should target.
   function zoomable(target) {
     if (!target || !target.closest) return null;
+    if (target.closest('.sv-info, .v-btn, .ai-v-btn, button, a, input, select, textarea')) return null;
     const img = target.closest('img');
     if (img) {
-      if (img.closest('.svv, .sv-forest-backdrop, .journal-cover, a[href]:not([href^="#"])')) return null;
-      return (img.naturalWidth || img.width) >= 90 ? img : null;
+      if (img.closest('.svv, .svv-ctx, .sv-forest-backdrop, .journal-cover, a[href]:not([href^="#"])')) return null;
+      return (img.naturalWidth || img.width || img.getBoundingClientRect().width) >= 72 ? img : null;
     }
     const svg = target.closest('svg');
-    if (svg && !svg.closest('.katex, button, .svv, .sv-forest-backdrop')) {
+    if (svg && !svg.closest('.katex, button, .svv, .svv-ctx, .sv-forest-backdrop')) {
       let top = svg;
       while (top.parentElement?.closest('svg')) top = top.parentElement.closest('svg');
-      if (top.closest('.editorial-diagram, .diagram-card, figure, .svg-scroll')) return top;
+      if (top.closest('.editorial-diagram, .diagram-card, figure, .ai-visual-card, .svg-scroll')) return top;
     }
     return null;
   }
 
+  function clearLp() {
+    if (lpState) { clearTimeout(lpState.tid); lpState = null; }
+  }
+
+  const activePointers = new Set();
+  document.addEventListener('pointerdown', e => {
+    if (ctxEl && !e.target.closest?.('.svv-ctx')) closeMenu();
+    activePointers.add(e.pointerId);
+    if (activePointers.size > 1 || isOpen()) { clearLp(); return; }
+    if (e.button > 0) return;
+    const el = zoomable(e.target);
+    if (!el) return;
+    const x = e.clientX, y = e.clientY, pid = e.pointerId;
+    clearLp();
+    lpState = {
+      id: pid, x, y, el,
+      tid: setTimeout(() => {
+        if (!lpState || lpState.id !== pid) return;
+        lpState = null;
+        swallowUntil = performance.now() + 500;
+        openMenu(el, x, y);
+      }, 450)
+    };
+  }, true);
+
+  document.addEventListener('pointermove', e => {
+    if (!lpState || e.pointerId !== lpState.id) return;
+    if (Math.hypot(e.clientX - lpState.x, e.clientY - lpState.y) > 10) clearLp();
+  }, true);
+
+  const endLp = e => { activePointers.delete(e.pointerId); if (lpState && e.pointerId === lpState.id) clearLp(); };
+  document.addEventListener('pointerup', endLp, true);
+  document.addEventListener('pointercancel', endLp, true);
+  document.addEventListener('contextmenu', e => {
+    if (isOpen() || ctxEl || lpState || zoomable(e.target)) e.preventDefault();
+  }, true);
+
   document.addEventListener('click', e => {
+    if (performance.now() < swallowUntil) {
+      if (zoomable(e.target)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      return;
+    }
     if (e.defaultPrevented || e.button > 0) return;
+    if (e.target.closest?.('.svv-ctx')) return;
     const el = zoomable(e.target);
     if (!el) return;
     if (global.getSelection && String(global.getSelection()).trim()) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    const fig = el.closest('figure, .editorial-diagram, .ai-visual-card');
-    const cap = fig?.querySelector('figcaption:not([hidden]):not(.ai-v-drawer), .ai-visual-title, .editorial-diagram-title, .diagram-title');
-    open(el, cap?.textContent.trim().slice(0, 220));
+    open(el, captionFor(el));
   }, true);
 
-  global.StudyVaultViewer = { open, close, isOpen: () => !!root && !root.hidden, zoomable, state: () => ({ ...view }) };
+  const isOpen = () => !!root && !root.hidden;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(applyScrollImagePrefs, 60), { once: true });
+  } else {
+    setTimeout(applyScrollImagePrefs, 60);
+  }
+
+  global.StudyVaultViewer = {
+    open, close, isOpen, zoomable, state: () => ({ ...view }),
+    stableImageId, getImagePref, setImagePref, resetImagePref,
+    exportImagePrefs, importImagePrefs, applyScrollImagePrefs,
+    openMenu, closeMenu, isMenuOpen: () => !!ctxEl
+  };
+})(window);
+
+/* Study Vault S Pen Instant Highlighter
+   - Detects S Pen (pointerType === 'pen') touches in reading areas and surfaces one minimal Highlight pill.
+   - Works with both native S Pen text selection AND one-tap Pen Drag-to-Highlight mode (Chrome + Firefox compatible).
+   - Stores highlights per subjectId with semantic block anchors in StudyVaultStore (IDB + localStorage).
+   - Non-destructive rendering via CSS Custom Highlight API (::highlight(sv-spen)) + DOM client-rect fallback. */
+(function (global) {
+  'use strict';
+  if (global.StudyVaultHighlights) return;
+
+  const Store = global.StudyVaultStore;
+  const doc = document;
+  const HAS_CSS_HIGHLIGHT = !!(global.CSS && global.CSS.highlights && typeof global.Highlight === 'function');
+
+  let cfg = { subjectId: 'generic', canvasSelector: 'main', isBook: () => false, element: null };
+  let items = [];
+  let hydratedSid = '';
+  let pill = null, pop = null, fallbackLayer = null;
+  let penMode = false;
+  let drag = null;
+  let activeRanges = []; // [{ id, range }]
+  let lastPenClient = null;
+  let previewHighlight = null;
+
+  const lsKey = () => 'studyvault:highlights:v1:' + cfg.subjectId;
+
+  function load() {
+    const sid = cfg.subjectId;
+    if (hydratedSid === sid) return items;
+    hydratedSid = sid;
+    items = Store ? (Store.lsGet(lsKey(), []) || []) : [];
+    if (Store) {
+      Store.idbGet('highlights', sid).then(idbItems => {
+        if (Array.isArray(idbItems) && idbItems.length) {
+          const map = new Map();
+          items.forEach(x => map.set(x.id, x));
+          let changed = false;
+          idbItems.forEach(x => { if (!map.has(x.id)) { map.set(x.id, x); changed = true; } });
+          if (changed) {
+            items = Array.from(map.values());
+            Store.lsSet(lsKey(), items);
+            render();
+          }
+        }
+      });
+    }
+    return items;
+  }
+
+  function save() {
+    if (!Store) return;
+    Store.lsSet(lsKey(), items);
+    Store.idbSet('highlights', cfg.subjectId, items);
+  }
+
+  // -------------------- Semantic block anchor & offset helpers --------------------
+  function readingRoot() {
+    if (cfg.isBook()) return doc.getElementById('bookSpread');
+    return doc.querySelector(cfg.canvasSelector) || doc.querySelector('main') || doc.body;
+  }
+
+  function inReadableArea(target) {
+    if (!target || !target.closest) return false;
+    if (target.closest('button, input, select, textarea, a, label, .svv, .svv-ctx, .svh-pill, .svh-pop, .book-chrome, .book-bottom-bar, .book-thumb-zone, .book-edge-zone, .topbar, header.topbar, [data-sv-topbar], [data-sv-sidebar], .sv-s-overlay, .sv-forest-backdrop, .lab-overlay, .memory-lab-overlay')) return false;
+    if (cfg.isBook()) return !!target.closest('#bookSpread .book-page-flow');
+    const root = readingRoot();
+    return !!root && root.contains(target);
+  }
+
+  function blockForNode(node) {
+    const el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el) return null;
+    if (cfg.isBook()) return el.closest('.book-page-flow [data-key]') || el.closest('.book-page-flow > *');
+    return el.closest('[data-book-key]') || el.closest('p, li, td, th, blockquote, h1, h2, h3, h4, h5, figcaption, .formula-panel, .kpi-callout, [id]');
+  }
+
+  function originalBlockFor(el) {
+    if (!el) return null;
+    const key = el.dataset.key || el.dataset.bookKey;
+    if (key && cfg.element) {
+      const orig = cfg.element(key);
+      if (orig) return orig;
+    }
+    const oid = el.dataset.oid || el.id;
+    if (oid) {
+      const orig = doc.getElementById(oid);
+      if (orig) return orig;
+    }
+    return el;
+  }
+
+  function textOffsetOf(root, targetNode, targetOff) {
+    const w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n, acc = 0;
+    while ((n = w.nextNode())) {
+      if (n === targetNode) return acc + Math.min(targetOff, n.length);
+      acc += n.length;
+    }
+    // Element-level boundary (e.g., pointer on element between child nodes)
+    try {
+      const r = doc.createRange();
+      r.selectNodeContents(root);
+      r.setEnd(targetNode, targetOff);
+      return r.toString().length;
+    } catch (e) { return acc; }
+  }
+
+  function textPoint(root, off) {
+    const w = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let n, acc = 0, last = null;
+    while ((n = w.nextNode())) {
+      if (acc + n.length >= off) return [n, Math.max(0, off - acc)];
+      acc += n.length; last = n;
+    }
+    return last ? [last, last.length] : null;
+  }
+
+  function fragmentOffsetInOriginal(fragEl, origEl) {
+    if (!fragEl || !origEl || fragEl === origEl) return 0;
+    if (!fragEl.classList.contains('bk-cont')) return 0;
+    const sample = fragEl.textContent.slice(0, 64);
+    if (!sample) return 0;
+    const idx = origEl.textContent.indexOf(sample);
+    return idx >= 0 ? idx : 0;
+  }
+
+  function caretFromPoint(x, y) {
+    if (doc.caretPositionFromPoint) {
+      const p = doc.caretPositionFromPoint(x, y);
+      return p && p.offsetNode ? { node: p.offsetNode, offset: p.offset } : null;
+    }
+    if (doc.caretRangeFromPoint) {
+      const r = doc.caretRangeFromPoint(x, y);
+      return r ? { node: r.startContainer, offset: r.startOffset } : null;
+    }
+    return null;
+  }
+
+  function saveRangeAsHighlight(range) {
+    if (!range || range.collapsed) return null;
+    const text = range.toString();
+    if (text.trim().length < 2) return null;
+
+    const blk = blockForNode(range.startContainer);
+    if (!blk) return null;
+    const orig = originalBlockFor(blk);
+    const blkText = blk.textContent;
+    const origText = orig.textContent;
+
+    const rawStart = textOffsetOf(blk, range.startContainer, range.startOffset);
+    const rawEnd = textOffsetOf(blk, range.endContainer, range.endOffset);
+    const s0 = Math.min(rawStart, rawEnd), e0 = Math.max(rawStart, rawEnd);
+    if (e0 <= s0) return null;
+
+    const prefix = blkText.slice(Math.max(0, s0 - 24), s0);
+    const suffix = blkText.slice(e0, e0 + 24);
+    const fragBase = fragmentOffsetInOriginal(blk, orig);
+
+    let startOffset = fragBase + s0;
+    let endOffset = fragBase + e0;
+    if (orig !== blk) {
+      const exact = origText.indexOf(prefix + text + suffix);
+      if (exact >= 0) {
+        startOffset = exact + prefix.length;
+        endOffset = startOffset + text.length;
+      } else {
+        const sub = origText.indexOf(text, Math.max(0, fragBase - 10));
+        if (sub >= 0) { startOffset = sub; endOffset = sub + text.length; }
+      }
+    }
+
+    const ch = orig.closest('[data-q], section.chapter-block, article.chapter-article, .chapter-section');
+    const sec = orig.closest('h2, h3, [data-title]') || blk.previousElementSibling;
+    const key = blk.dataset.key || blk.dataset.bookKey || orig.dataset.bookKey || '';
+    const origId = orig.id || orig.dataset.oid || blk.dataset.oid || blk.id || '';
+
+    // Prevent duplicate identical highlight on exact same span
+    load();
+    const dup = items.find(h =>
+      (key ? h.blockKey === key : h.origId === origId) &&
+      Math.abs(h.startOffset - startOffset) <= 2 && Math.abs(h.endOffset - endOffset) <= 2
+    );
+    if (dup) return dup;
+
+    const rec = {
+      id: 'svh_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
+      subjectId: cfg.subjectId,
+      chapter: ch ? (ch.getAttribute('data-q') || ch.id || '') : '',
+      sectionId: sec?.id || '',
+      blockKey: key,
+      origId,
+      startOffset,
+      endOffset,
+      text,
+      prefix,
+      suffix,
+      createdAt: Date.now()
+    };
+    items.push(rec);
+    save();
+    render();
+    return rec;
+  }
+
+  function resolveRangeInElement(h, el, origEl) {
+    const txt = el.textContent;
+    if (!txt) return null;
+    const base = fragmentOffsetInOriginal(el, origEl);
+    const lo = h.startOffset - base;
+    const hi = h.endOffset - base;
+
+    let s = -1, e = -1;
+    if (lo >= 0 && hi <= txt.length && txt.slice(lo, hi) === h.text) {
+      s = lo; e = hi;
+    } else if (hi > 0 && lo < txt.length) {
+      // Partial fragment match across Book Mode page break
+      const cLo = Math.max(0, lo), cHi = Math.min(txt.length, hi);
+      const expected = h.text.slice(cLo - lo, h.text.length - (hi - cHi));
+      if (expected.length >= 2 && txt.slice(cLo, cHi) === expected) { s = cLo; e = cHi; }
+    }
+    if (s < 0) {
+      const fullSearch = txt.indexOf(h.prefix + h.text + h.suffix);
+      if (fullSearch >= 0) { s = fullSearch + h.prefix.length; e = s + h.text.length; }
+      else {
+        const idx = txt.indexOf(h.text);
+        if (idx >= 0) { s = idx; e = idx + h.text.length; }
+      }
+    }
+    if (s < 0 || e <= s) return null;
+    const p1 = textPoint(el, s), p2 = textPoint(el, e);
+    if (!p1 || !p2) return null;
+    try {
+      const r = doc.createRange();
+      r.setStart(p1[0], p1[1]);
+      r.setEnd(p2[0], p2[1]);
+      return r;
+    } catch (err) { return null; }
+  }
+
+  function findMatchingDomElements(h, root) {
+    const found = [];
+    if (h.blockKey) {
+      root.querySelectorAll(`[data-key="${CSS.escape(h.blockKey)}"], [data-book-key="${CSS.escape(h.blockKey)}"]`).forEach(e => found.push(e));
+    }
+    if (!found.length && h.origId) {
+      const e = doc.getElementById(h.origId);
+      if (e && root.contains(e)) found.push(e);
+      root.querySelectorAll(`[data-oid="${CSS.escape(h.origId)}"]`).forEach(x => { if (!found.includes(x)) found.push(x); });
+    }
+    return found;
+  }
+
+  function clearFallbackLayer() {
+    if (fallbackLayer) fallbackLayer.textContent = '';
+  }
+
+  function renderFallbackRects(pairs, root) {
+    if (!fallbackLayer) {
+      fallbackLayer = doc.createElement('div');
+      fallbackLayer.className = 'svh-layer';
+      fallbackLayer.setAttribute('aria-hidden', 'true');
+    }
+    if (fallbackLayer.parentElement !== root) {
+      if (getComputedStyle(root).position === 'static') root.style.position = 'relative';
+      root.appendChild(fallbackLayer);
+    }
+    fallbackLayer.textContent = '';
+    const hostRect = root.getBoundingClientRect();
+    const frag = doc.createDocumentFragment();
+    pairs.forEach(({ range }) => {
+      Array.from(range.getClientRects()).forEach(rc => {
+        if (rc.width < 2 || rc.height < 2) return;
+        const d = doc.createElement('div');
+        d.className = 'svh-rect';
+        d.style.left = (rc.left - hostRect.left + root.scrollLeft) + 'px';
+        d.style.top = (rc.top - hostRect.top + root.scrollTop) + 'px';
+        d.style.width = rc.width + 'px';
+        d.style.height = rc.height + 'px';
+        frag.appendChild(d);
+      });
+    });
+    fallbackLayer.appendChild(frag);
+  }
+
+  function render() {
+    load();
+    const root = readingRoot();
+    if (!root) return;
+    activeRanges = [];
+    items.forEach(h => {
+      const els = findMatchingDomElements(h, root);
+      els.forEach(el => {
+        const orig = originalBlockFor(el);
+        const r = resolveRangeInElement(h, el, orig);
+        if (r) activeRanges.push({ id: h.id, range: r });
+      });
+    });
+
+    if (HAS_CSS_HIGHLIGHT) {
+      clearFallbackLayer();
+      const setList = activeRanges.map(x => x.range);
+      if (previewHighlight) setList.push(previewHighlight);
+      if (setList.length) global.CSS.highlights.set('sv-spen', new global.Highlight(...setList));
+      else global.CSS.highlights.delete('sv-spen');
+    } else {
+      const pairs = previewHighlight ? activeRanges.concat([{ id: '__preview', range: previewHighlight }]) : activeRanges;
+      if (pairs.length) renderFallbackRects(pairs, root);
+      else clearFallbackLayer();
+    }
+  }
+
+  // -------------------- Minimal Floating Highlight Pill & Management Popover --------------------
+  function ensurePill() {
+    if (pill) return pill;
+    pill = doc.createElement('div');
+    pill.className = 'svh-pill';
+    pill.id = 'svHighlightPill';
+    pill.hidden = true;
+    pill.innerHTML = `<button type="button" class="svh-btn" id="svHighlightAction"><span class="svh-dot"></span><span id="svHighlightLabel">Highlight</span></button>` +
+      `<button type="button" class="svh-off" id="svHighlightDisable" aria-label="Turn off S Pen highlight tool" hidden>✕</button>`;
+    doc.body.appendChild(pill);
+
+    pill.querySelector('#svHighlightAction').addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const sel = global.getSelection && global.getSelection();
+      if (sel && sel.rangeCount && !sel.isCollapsed && sel.toString().trim().length >= 2) {
+        const r = sel.getRangeAt(0);
+        if (inReadableArea(r.commonAncestorContainer)) {
+          saveRangeAsHighlight(r);
+          try { sel.removeAllRanges(); } catch (x) {}
+          penMode = false;
+          updatePillUi(lastPenClient?.x, lastPenClient?.y);
+          setTimeout(() => { if (!penMode) hidePill(); }, 700);
+          return;
+        }
+      }
+      penMode = !penMode;
+      updatePillUi(lastPenClient?.x, lastPenClient?.y);
+    });
+
+    pill.querySelector('#svHighlightDisable').addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      penMode = false;
+      hidePill();
+    });
+    return pill;
+  }
+
+  function updatePillUi(x, y) {
+    ensurePill();
+    const sel = global.getSelection && global.getSelection();
+    const hasSel = !!(sel && sel.rangeCount && !sel.isCollapsed && sel.toString().trim().length >= 2 && inReadableArea(sel.getRangeAt(0).commonAncestorContainer));
+    const lbl = pill.querySelector('#svHighlightLabel');
+    const dis = pill.querySelector('#svHighlightDisable');
+    pill.classList.toggle('is-active', penMode || hasSel);
+    dis.hidden = !penMode;
+    lbl.textContent = hasSel ? 'Highlight' : (penMode ? 'Highlight ON · Drag pen' : 'Highlight');
+
+    if (hasSel) {
+      const r = sel.getRangeAt(0).getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top - 10;
+    }
+    if (x === undefined || y === undefined) return;
+    pill.hidden = false;
+    const pr = pill.getBoundingClientRect();
+    const px = Math.min(global.innerWidth - pr.width - 10, Math.max(10, x - pr.width / 2));
+    const py = y - pr.height - 14 < 10 ? Math.min(global.innerHeight - pr.height - 10, y + 26) : Math.max(10, y - pr.height - 14);
+    pill.style.left = Math.round(px) + 'px';
+    pill.style.top = Math.round(py) + 'px';
+  }
+
+  function hidePill() {
+    if (pill && !penMode) pill.hidden = true;
+  }
+
+  function closePop() {
+    if (pop) { pop.remove(); pop = null; }
+  }
+
+  function hitHighlightAt(x, y) {
+    for (let i = activeRanges.length - 1; i >= 0; i--) {
+      const rects = activeRanges[i].range.getClientRects();
+      for (let j = 0; j < rects.length; j++) {
+        const rc = rects[j];
+        if (x >= rc.left - 3 && x <= rc.right + 3 && y >= rc.top - 3 && y <= rc.bottom + 3) {
+          return activeRanges[i].id;
+        }
+      }
+    }
+    return null;
+  }
+
+  function openHighlightPop(id, x, y) {
+    closePop();
+    const h = items.find(k => k.id === id);
+    if (!h) return;
+    pop = doc.createElement('div');
+    pop.className = 'svh-pop';
+    pop.innerHTML = `
+      <span class="svh-pop-title">Highlight</span>
+      <button type="button" class="svh-pop-btn" data-act="remove">Remove</button>
+      <button type="button" class="svh-pop-btn" data-act="clear">Clear all (${items.length})</button>
+      <button type="button" class="svh-pop-btn" data-act="backup">Backup</button>
+    `;
+    doc.body.appendChild(pop);
+    const pr = pop.getBoundingClientRect();
+    pop.style.left = Math.round(Math.min(global.innerWidth - pr.width - 10, Math.max(10, x - pr.width / 2))) + 'px';
+    pop.style.top = Math.round(y + 14 + pr.height > global.innerHeight - 10 ? Math.max(10, y - pr.height - 12) : Math.max(10, y + 14)) + 'px';
+
+    pop.querySelector('[data-act=remove]').addEventListener('click', () => {
+      removeById(id);
+      closePop();
+    });
+    pop.querySelector('[data-act=clear]').addEventListener('click', () => {
+      if (global.confirm ? global.confirm(`Clear all ${items.length} highlights in this subject?`) : true) {
+        clearAll();
+        closePop();
+      }
+    });
+    pop.querySelector('[data-act=backup]').addEventListener('click', () => {
+      const box = pop.querySelector('.svh-pop-backup') || doc.createElement('div');
+      box.className = 'svh-pop-backup';
+      box.innerHTML = `<textarea rows="3" spellcheck="false" aria-label="Highlights JSON">${exportJson()}</textarea>
+        <div style="display:flex;gap:6px;margin-top:4px;"><button type="button" class="svh-pop-btn" data-imp>Import JSON</button><button type="button" class="svh-pop-btn" data-cpy>Copy</button></div>`;
+      if (!box.parentElement) pop.appendChild(box);
+      box.querySelector('[data-cpy]').addEventListener('click', () => { const ta = box.querySelector('textarea'); ta.select(); try { navigator.clipboard?.writeText(ta.value); } catch (e) {} });
+      box.querySelector('[data-imp]').addEventListener('click', () => {
+        try { importJson(box.querySelector('textarea').value); closePop(); } catch (e) { box.querySelector('textarea').style.borderColor = '#e25555'; }
+      });
+    });
+  }
+
+  function removeById(id) {
+    items = items.filter(h => h.id !== id);
+    save();
+    render();
+  }
+
+  function clearAll() {
+    items = [];
+    save();
+    render();
+  }
+
+  function exportJson() {
+    load();
+    return JSON.stringify({ version: 1, subjectId: cfg.subjectId, highlights: items }, null, 2);
+  }
+
+  function importJson(text) {
+    const parsed = JSON.parse(text);
+    const arr = Array.isArray(parsed) ? parsed : parsed?.highlights;
+    if (!Array.isArray(arr)) throw new Error('Invalid highlights JSON');
+    load();
+    const map = new Map(items.map(x => [x.id, x]));
+    arr.forEach(h => { if (h && h.id && h.text) map.set(h.id, h); });
+    items = Array.from(map.values());
+    save();
+    render();
+    return items.length;
+  }
+
+  // -------------------- Pointer & Selection Arbitration --------------------
+  let penHideTimer = null;
+
+  function onPointerDown(e) {
+    if (pop && !e.target.closest?.('.svh-pop')) closePop();
+    if (pill && e.target.closest?.('.svh-pill')) return;
+    if (global.StudyVaultViewer?.isOpen() || global.StudyVaultViewer?.isMenuOpen?.()) return;
+
+    if (e.pointerType === 'pen') {
+      if (!inReadableArea(e.target)) return;
+      clearTimeout(penHideTimer);
+      lastPenClient = { x: e.clientX, y: e.clientY };
+      updatePillUi(e.clientX, e.clientY);
+
+      if (penMode) {
+        const pt = caretFromPoint(e.clientX, e.clientY);
+        if (pt) {
+          drag = { id: e.pointerId, start: pt, sx: e.clientX, sy: e.clientY, moved: false };
+          e.preventDefault();
+        }
+      }
+      return;
+    }
+
+    // Finger/mouse touch clears transient pen pill (unless penMode is intentionally pinned)
+    if (!penMode && pill && !pill.hidden) {
+      const sel = global.getSelection && global.getSelection();
+      if (!sel || sel.isCollapsed) hidePill();
+    }
+  }
+
+  function onPointerMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
+    const end = caretFromPoint(e.clientX, e.clientY);
+    if (!end) return;
+    try {
+      const r = doc.createRange();
+      const cmp = drag.start.node.compareDocumentPosition(end.node);
+      const forward = drag.start.node === end.node ? drag.start.offset <= end.offset : !!(cmp & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (forward) { r.setStart(drag.start.node, drag.start.offset); r.setEnd(end.node, end.offset); }
+      else { r.setStart(end.node, end.offset); r.setEnd(drag.start.node, drag.start.offset); }
+      previewHighlight = r;
+      render();
+    } catch (err) {}
+  }
+
+  function onPointerUp(e) {
+    if (drag && e.pointerId === drag.id) {
+      const r = previewHighlight;
+      previewHighlight = null;
+      const wasMoved = drag.moved;
+      drag = null;
+      if (wasMoved && r && !r.collapsed) {
+        saveRangeAsHighlight(r);
+      } else {
+        render();
+        const hit = hitHighlightAt(e.clientX, e.clientY);
+        if (hit) openHighlightPop(hit, e.clientX, e.clientY);
+      }
+      return;
+    }
+
+    if (e.pointerType === 'pen' && inReadableArea(e.target)) {
+      lastPenClient = { x: e.clientX, y: e.clientY };
+      setTimeout(() => {
+        updatePillUi(lastPenClient.x, lastPenClient.y);
+        if (!penMode) {
+          penHideTimer = setTimeout(() => {
+            const sel = global.getSelection && global.getSelection();
+            if (!sel || sel.isCollapsed) hidePill();
+          }, 3600);
+        }
+      }, 20);
+    }
+  }
+
+  function onClick(e) {
+    if (e.target.closest?.('.svh-pop, .svh-pill')) return;
+    if (global.StudyVaultViewer?.isOpen() || global.StudyVaultViewer?.isMenuOpen?.()) return;
+    if (global.getSelection && String(global.getSelection()).trim()) return;
+    if (!inReadableArea(e.target)) return;
+    const hit = hitHighlightAt(e.clientX, e.clientY);
+    if (hit) openHighlightPop(hit, e.clientX, e.clientY);
+  }
+
+  function onSelectionChange() {
+    if (!lastPenClient && !penMode) return;
+    const sel = global.getSelection && global.getSelection();
+    if (sel && sel.rangeCount && !sel.isCollapsed && sel.toString().trim().length >= 2) {
+      if (inReadableArea(sel.getRangeAt(0).commonAncestorContainer)) {
+        clearTimeout(penHideTimer);
+        updatePillUi(lastPenClient?.x, lastPenClient?.y);
+      }
+    }
+  }
+
+  let bound = false;
+  function init(options) {
+    cfg = Object.assign(cfg, options || {});
+    hydratedSid = '';
+    load();
+    if (!bound) {
+      bound = true;
+      doc.addEventListener('pointerdown', onPointerDown, true);
+      doc.addEventListener('pointermove', onPointerMove, true);
+      doc.addEventListener('pointerup', onPointerUp, true);
+      doc.addEventListener('pointercancel', onPointerUp, true);
+      doc.addEventListener('click', onClick);
+      doc.addEventListener('selectionchange', onSelectionChange);
+      global.addEventListener('resize', () => { if (!HAS_CSS_HIGHLIGHT) render(); });
+    }
+    setTimeout(render, 60);
+  }
+
+  global.StudyVaultHighlights = {
+    init,
+    refresh: render,
+    highlightSelection: () => {
+      const sel = global.getSelection && global.getSelection();
+      if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+      const rec = saveRangeAsHighlight(sel.getRangeAt(0));
+      try { sel.removeAllRanges(); } catch (x) {}
+      return rec;
+    },
+    setPenMode: on => { penMode = !!on; updatePillUi(lastPenClient?.x, lastPenClient?.y); },
+    isPenMode: () => penMode,
+    list: () => [...load()],
+    remove: removeById,
+    clearAll,
+    exportJson,
+    importJson
+  };
 })(window);
 
 /* Study Vault page turn: Apple Books-inspired spine-hinged 3D leaf (two-page spreads) and crisp layered
@@ -12982,11 +14077,12 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       st.edge.style.opacity = Math.sin(Math.PI * clamped).toFixed(3);
     }
 
-    function drag(dx) {
+    function drag(dx, travelDir, customSpan) {
       if (!st) return;
-      const travel = Math.max(0, -dx * st.dir);
-      const span = st.mode === 'leaf' ? st.W * 1.4 : st.W * 0.92;
-      const u = Math.min(0.992, travel / Math.max(120, span));
+      const sign = travelDir !== undefined ? travelDir : -st.dir;
+      const travel = Math.max(0, dx * sign);
+      const span = customSpan || (st.mode === 'leaf' ? st.W * 1.4 : st.W * 0.92);
+      const u = Math.min(0.992, travel / Math.max(96, span));
       if (st.mode === 'leaf') {
         const physical = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * u))) / Math.PI;
         draw(0.55 * physical + 0.45 * u, u);
@@ -13087,8 +14183,10 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
     const OFFSET_KEY = 'studyvault:anchor-offset:v1:' + subjectId;
     const CACHE_KEY = 'studyvault:bookcache:v3:' + subjectId;
 
-    const prefs = () => Object.assign({ fontSize: 18, lineHeight: 1.66, bookDensity: 'balanced', bookLayoutPref: 'auto', pageAnim: '3d', readingMode: 'scroll', hwEnabled: false, hwStyle: 'notebook' },
+    const prefs = () => Object.assign({ fontSize: 18, lineHeight: 1.66, bookDensity: 'balanced', bookLayoutPref: 'auto', pageAnim: '3d', readingMode: 'scroll', hwEnabled: false, hwStyle: 'notebook', pageZoom: 1.0 },
       S ? S.get() : {}, A.prefs ? A.prefs() : {});
+
+    let pageZoom = 1.0, panX = 0, panY = 0;
 
     let chapters = null;
     const blockByKey = new Map();
@@ -13293,19 +14391,24 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
         <div class="book-running-foot"><span id="book${side}PageNum"></span>${side === 'Left' ? '<span id="bookSingleTotalFoot" style="display:none"></span>' : ''}</div></section>`;
       root.innerHTML = `
         <div class="sv-stage">
-          <div class="book-reader-shell" id="bookReaderShell" data-layout="double" aria-label="Book reading mode">
-            <div class="book-binding"><div class="book-spread" id="bookSpread">
-              <button type="button" class="book-edge-zone book-edge-prev" aria-label="Previous page"></button>
-              ${slot('Left', 'left')}${slot('Right', 'right')}
-              <button type="button" class="book-edge-zone book-edge-next" aria-label="Next page"></button>
-            </div></div>
+          <div class="sv-zoom-viewport" id="svZoomViewport">
+            <div class="book-reader-shell" id="bookReaderShell" data-layout="double" aria-label="Book reading mode">
+              <div class="book-binding"><div class="book-spread" id="bookSpread">
+                <button type="button" class="book-edge-zone book-edge-prev" aria-label="Previous page"></button>
+                ${slot('Left', 'left')}${slot('Right', 'right')}
+                <div class="book-thumb-zone" id="bookThumbZone" role="button" tabindex="0" aria-label="Right-hand thumb page turn zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
+                <button type="button" class="book-edge-zone book-edge-next" aria-label="Next page"></button>
+              </div></div>
+            </div>
+            <div class="sv-zoom-reset-pill" id="svZoomResetPill" hidden><span id="svZoomFloatingVal">100%</span><button type="button" id="svBtnZoomResetFloating">Reset 100%</button></div>
           </div>
         </div>
         <div class="book-bottom-bar book-chrome" id="bookBottomBar">
           <div class="book-bar-group"><button type="button" class="book-nav-btn" id="btnBookPrev">‹ Prev</button><button type="button" class="book-nav-btn" id="btnBookScroll">Scroll</button></div>
           <div class="book-bar-group"><span class="book-page-status" id="bookStatusText" aria-live="polite"></span>
             <input type="number" class="book-page-jump" id="bookPageJumpInput" min="1" value="1" aria-label="Jump to page number">
-            <span class="sv-density" role="group" aria-label="Page density">${['relaxed', 'balanced', 'compact'].map(d => `<button type="button" class="seg-opt" data-bar-density="${d}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('')}</span></div>
+            <span class="sv-density" role="group" aria-label="Page density">${['relaxed', 'balanced', 'compact'].map(d => `<button type="button" class="seg-opt" data-bar-density="${d}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('')}</span>
+            <span class="sv-zoom-ctrl" role="group" aria-label="Page zoom"><button type="button" id="svZoomOutBtn" aria-label="Zoom out page">−</button><span class="sv-zoom-val" id="svZoomVal" role="button" tabindex="0" title="Tap to reset zoom to 100%">100%</span><button type="button" id="svZoomInBtn" aria-label="Zoom in page">+</button></span></div>
           <div class="book-bar-group"><button type="button" class="book-nav-btn" id="btnBookImmersive" aria-label="Read full screen">⛶ Full page</button><button type="button" class="book-nav-btn book-proof-btn" id="btnBookProofPdf">Print Book PDF</button><button type="button" class="book-nav-btn" id="btnBookNext">Next ›</button></div>
         </div>
         <button type="button" class="bk-exit" id="btnBookImmersiveExit" aria-label="Exit full screen reading">⛶</button>`;
@@ -13316,12 +14419,16 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       root.querySelector('.book-edge-next').addEventListener('click', () => turnPage(1));
       $('btnBookPrev').addEventListener('click', () => turnPage(-1));
       $('btnBookNext').addEventListener('click', () => turnPage(1));
+      $('svZoomOutBtn').addEventListener('click', () => setPageZoom(pageZoom - 0.15, undefined, undefined, true));
+      $('svZoomInBtn').addEventListener('click', () => setPageZoom(pageZoom + 0.15, undefined, undefined, true));
+      $('svZoomVal').addEventListener('click', () => resetPageZoom());
+      $('svBtnZoomResetFloating').addEventListener('click', () => resetPageZoom());
       $('btnBookScroll').addEventListener('click', () => api.setMode('scroll'));
       $('btnBookImmersive').addEventListener('click', () => setImmersive(true));
       $('btnBookImmersiveExit').addEventListener('click', () => setImmersive(false));
       $('btnBookProofPdf').addEventListener('click', () => printProof());
       $('bookPageJumpInput').addEventListener('change', e => jumpToPage(e.target.value));
-      if (global.ResizeObserver) new ResizeObserver(() => { if (isBook && !doc.documentElement.classList.contains('printing-book-proof')) schedule(160); }).observe(root.querySelector('#bookReaderShell'));
+      if (global.ResizeObserver) new ResizeObserver(() => { if (isBook && !doc.documentElement.classList.contains('printing-book-proof')) schedule(160); }).observe(root.querySelector('#svZoomViewport'));
       root.querySelectorAll('[data-bar-density]').forEach(b => b.addEventListener('click', () => (A.setDensity ? A.setDensity(b.dataset.barDensity) : S?.update({ bookDensity: b.dataset.barDensity }))));
       bindInput();
     }
@@ -13358,13 +14465,68 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       shell.style.setProperty('--bk-edge-w', Math.max(20, Math.min(46, (p.marginOuter || 24) - 1)) + 'px');
     }
 
+    function clampPan(z, x, y) {
+      const vp = $('svZoomViewport'), sh = shellEl();
+      if (!vp || !sh || z <= 1.01) return { x: 0, y: 0 };
+      const vw = vp.clientWidth || 1, vh = vp.clientHeight || 1;
+      const maxX = Math.max(0, (vw * z - vw) / 2 + 24);
+      const maxY = Math.max(0, (vh * z - vh) / 2 + 24);
+      return { x: Math.min(maxX, Math.max(-maxX, x)), y: Math.min(maxY, Math.max(-maxY, y)) };
+    }
+
+    function applyPageZoomDom(z, x, y, persist) {
+      const clamped = Math.min(2.5, Math.max(0.75, Number(z) || 1));
+      const cleanZ = Math.abs(clamped - 1) <= 0.015 ? 1 : Number(clamped.toFixed(3));
+      const pt = clampPan(cleanZ, x ?? panX, y ?? panY);
+      pageZoom = cleanZ; panX = pt.x; panY = pt.y;
+      const sh = shellEl();
+      if (sh) {
+        sh.style.transform = cleanZ === 1 && panX === 0 && panY === 0 ? '' : `translate3d(${panX.toFixed(1)}px,${panY.toFixed(1)}px,0) scale(${cleanZ})`;
+        sh.classList.toggle('is-page-zoomed', cleanZ > 1.03);
+      }
+      const pct = Math.round(cleanZ * 100) + '%';
+      const zv = $('svZoomVal'), fv = $('svZoomFloatingVal'), rp = $('svZoomResetPill');
+      if (zv) zv.textContent = pct;
+      if (fv) fv.textContent = pct;
+      if (rp) rp.hidden = cleanZ === 1;
+      if (persist && S && Math.abs((S.get().pageZoom || 1) - cleanZ) > 0.01) S.update({ pageZoom: Number(cleanZ.toFixed(2)) }, { silent: true });
+    }
+
+    function setPageZoom(z, cx, cy, persist) {
+      const vp = $('svZoomViewport');
+      const prevZ = pageZoom;
+      const nextZ = Math.min(2.5, Math.max(0.75, Number(z) || 1));
+      if (vp && cx !== undefined && cy !== undefined) {
+        const r = vp.getBoundingClientRect();
+        const dx = cx - (r.left + r.width / 2);
+        const dy = cy - (r.top + r.height / 2);
+        const f = nextZ / prevZ;
+        applyPageZoomDom(nextZ, dx - (dx - panX) * f, dy - (dy - panY) * f, persist);
+      } else {
+        applyPageZoomDom(nextZ, panX, panY, persist);
+      }
+    }
+
+    function resetPageZoom() { applyPageZoomDom(1, 0, 0, true); }
+
     function measureBox() {
       const lf = $('bookLeftFlow'), rf = $('bookRightFlow');
+      const pz = Math.abs(pageZoom - 1) > 0.01 ? pageZoom : 1;
       let { width: w, height: h } = lf.getBoundingClientRect();
       const r = rf.getBoundingClientRect();
       if (curLayout === 'double' && r.width > 0) { w = Math.min(w, r.width); h = Math.min(h, r.height); }
+      w /= pz; h /= pz;
       // one pixel narrower than the narrowest page, so a fractional width can never add a line
       return { W: Math.floor(w) - 1, H: Math.floor(h) };
+    }
+
+    function imgPrefsSig() {
+      const V = global.StudyVaultViewer;
+      if (!V || !V.exportImagePrefs) return '';
+      try {
+        const p = JSON.parse(V.exportImagePrefs()).imagePrefs || {};
+        return Object.keys(p).sort().map(k => k + ':' + p[k].scalePct + p[k].align[0]).join(',');
+      } catch (e) { return ''; }
     }
 
     function signature(box) {
@@ -13372,7 +14534,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       return [ENGINE_VERSION, curLayout, box.W, box.H, g.hwEnabled, g.hwStyle, g.fontSize, g.lineHeight, g.bookDensity, g.hwFontScale, g.headingScale, g.formulaScale,
         g.memoryHookScale, g.tableFontScale, g.captionScale, g.paragraphSpacing, g.letterSpacing, g.sectionSpacing, g.marginInner, g.marginOuter, g.marginTop, g.marginBottom, g.gutterWidth, g.pageMaxHeightPct,
         g.imgSizePreset, g.imgMaxHeightPct, g.imgWidthPct, g.imgSpacing, g.showCaptions, g.imgFrameStyle, g.formulaPadScale, g.formulaGapScale, g.tableDensity, g.tableColGapScale, g.pinkHookStyle, g.aiPanelStyle,
-        g.showBookHeaders, g.showBookFooters].join('|');
+        g.showBookHeaders, g.showBookFooters, imgPrefsSig()].join('|');
     }
 
     function imageCap(box, nw, nh) {
@@ -13439,22 +14601,32 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
         const d = imgDims.get(im.getAttribute('src'));
         im.setAttribute('loading', 'eager');
         im.setAttribute('draggable', 'false');
+        const custom = global.StudyVaultViewer?.getImagePref?.(im);
+        const scaleF = custom ? (custom.scalePct / 100) : 1;
         if (!d || d[0] < 64) return;
         const [nw, nh] = d;
         const cap = imageCap(box, nw, nh);
-        const maxH = f.ih ? Math.min(cap.maxH, f.ih) : cap.maxH;
-        const maxW = Math.max(80, (box.W - 26) * Math.min(1, cap.widthPct));
-        const k = Math.min(maxH / nh, maxW / nw, 1.35);
-        im.style.cssText += `;width:${Math.floor(nw * k)}px !important;height:${Math.floor(nh * k)}px !important;max-width:100% !important;max-height:none !important;min-height:0 !important;object-fit:contain;`;
+        const baseMaxH = f.ih ? Math.min(cap.maxH, f.ih) : cap.maxH;
+        const baseMaxW = Math.max(60, (box.W - 26) * Math.min(1, cap.widthPct));
+        const baseK = Math.min(baseMaxH / nh, baseMaxW / nw, 1.35);
+        const k = scaleF === 1 ? baseK : Math.min(baseK * scaleF, (box.W - 26) / nw, (box.H * 0.82) / nh);
+        const alignCss = custom && custom.align === 'left' ? 'margin-left:0 !important;margin-right:auto !important;'
+          : (custom && custom.align === 'right' ? 'margin-left:auto !important;margin-right:0 !important;' : '');
+        const maxWClip = scaleF < 1 ? `${Math.round(scaleF * 100)}%` : '100%';
+        const hCss = scaleF < 1 ? `height:auto !important;aspect-ratio:${nw}/${nh};` : `height:${Math.floor(nh * k)}px !important;`;
+        im.style.cssText += `;width:${Math.floor(nw * k)}px !important;${hCss}max-width:${maxWClip} !important;max-height:none !important;min-height:0 !important;object-fit:contain;${alignCss}`;
       });
       if (b.type === 'diagram') {
-        const maxH = f.ih || Math.round(box.H * 0.5);
+        const maxHBase = f.ih || Math.round(box.H * 0.5);
         el.querySelectorAll('svg').forEach(sv => {
           if (sv.closest('.katex, button') || sv.parentElement.closest('svg')) return;
           const vb = (sv.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
           const vw = vb[2] || Number(sv.getAttribute('width')) || 800, vh = vb[3] || Number(sv.getAttribute('height')) || 300;
           if (vw < 64) return;
-          const k = Math.min((box.W - 34) / vw, maxH / vh);
+          const custom = global.StudyVaultViewer?.getImagePref?.(sv);
+          const scaleF = custom ? (custom.scalePct / 100) : 1;
+          const baseK = Math.min((box.W - 34) / vw, maxHBase / vh);
+          const k = scaleF === 1 ? baseK : Math.min(baseK * scaleF, (box.W - 34) / vw, (box.H * 0.82) / vh);
           sv.style.cssText += `;width:${Math.floor(vw * k)}px !important;height:${Math.floor(vh * k)}px !important;min-width:0 !important;max-width:100% !important;max-height:none !important;`;
         });
       }
@@ -13801,6 +14973,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       if (n === 2) paintSide(1, pages, curSpread * n + 1);
       updateChrome(pages);
       stats.turnMs = Math.round((performance.now() - t0) * 10) / 10;
+      global.StudyVaultHighlights?.refresh?.();
     }
 
     function updateChrome(pages) {
@@ -13909,7 +15082,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
         c.querySelectorAll('[id]').forEach(n => { if (!n.closest('svg')) n.removeAttribute('id'); });
         return c;
       },
-      committed: anchorFromSpread
+      committed: () => { anchorFromSpread(); global.StudyVaultHighlights?.refresh?.(); }
     });
 
     const ready = () => doc.documentElement.getAttribute('data-book-ready') === 'true';
@@ -14022,6 +15195,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
         doc.querySelector(A.canvasSelector)?.setAttribute('data-sv-canvas', '');
         global.scrollTo(0, 0);
         A.onMode?.('book');
+        applyPageZoomDom(prefs().pageZoom || 1, 0, 0, false);
         openBook();
       } else {
         if (!isBook) return;
@@ -14036,6 +15210,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
         requestAnimationFrame(() => {
           if (scrollEntry && scrollEntry.a.k === a.k && scrollEntry.a.o === a.o) global.scrollTo({ top: scrollEntry.y, behavior: 'instant' });
           else scrollToAnchor(a);
+          global.StudyVaultHighlights?.refresh?.();
         });
       }
     }
@@ -14103,48 +15278,131 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
 
     function bindInput() {
       const spread = $('bookSpread');
+      const thumbZone = $('bookThumbZone');
+      const zoomVp = $('svZoomViewport');
       spread.addEventListener('click', onActivate, true);
       spread.addEventListener('keydown', onActivate, true);
       spread.addEventListener('input', onField, true);
       spread.addEventListener('change', onField, true);
       spread.addEventListener('dragstart', e => e.preventDefault());
 
-      // Gesture priority: image viewer first, then a deliberate page drag, then ordinary text interaction.
-      let g = null;
-      const sideOf = x => { const r = spread.getBoundingClientRect(); return (x - r.left) / r.width; };
+      thumbZone?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turnPage(1); }
+      });
+
+      // Gesture priority:
+      // 1. Open Image Viewer / Menu -> ignore page gestures
+      // 2. S Pen over readable text -> highlighting & selection (never turned by finger swipe)
+      // 3. Whole-page 2-finger pinch-to-zoom & 1-finger pan while zoomed
+      // 4. Right-hand thumb zone (L->R = Next, R->L = Prev, Tap = Next) & Book page edges
+      // 5. Ordinary reading, scrolling & text selection
+      let g = null, pinch = null;
+      const pts = new Map();
+      const pinchMetrics = () => {
+        const [a, b] = [...pts.values()];
+        return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+      };
+      const sideOf = x => { const r = spread.getBoundingClientRect(); return (x - r.left) / Math.max(1, r.width); };
       // The blank outer margins, outside the column of text.
       const inMargin = x => {
         const l = $('bookLeftFlow').getBoundingClientRect(), r = (perSpread() === 2 ? $('bookRightFlow') : $('bookLeftFlow')).getBoundingClientRect();
         return x < l.left - 1 || x > r.right + 1;
       };
+
+      zoomVp.addEventListener('wheel', e => {
+        if (!isBook || !e.ctrlKey || global.StudyVaultViewer?.isOpen()) return;
+        e.preventDefault();
+        setPageZoom(pageZoom * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY, true);
+      }, { passive: false });
+
       spread.addEventListener('pointerdown', e => {
-        if (!e.isPrimary) { if (g) { if (g.drag) turner.settle(false); g = null; } return; }   // second finger: not a turn
-        if (!ready() || global.StudyVaultViewer?.isOpen() || e.button > 0) return;
+        if (!ready() || global.StudyVaultViewer?.isOpen() || global.StudyVaultViewer?.isMenuOpen?.()) return;
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        // 2-finger whole-page pinch-to-zoom takes priority cleanly (without cancelling Focus two-finger stationary hold)
+        if (pts.size === 2 && e.pointerType !== 'pen') {
+          if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; thumbZone?.classList.remove('is-touching'); }
+          const m = pinchMetrics();
+          pinch = { startD: m.d, startZ: pageZoom, startPanX: panX, startPanY: panY, mx: m.x, my: m.y, active: false };
+          return;
+        }
+        if (pts.size > 2 || !e.isPrimary || e.button > 0) {
+          if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; }
+          return;
+        }
         if (e.target.closest('button:not(.book-edge-zone), input, select, textarea, a, label, summary')) return;
         if (String(global.getSelection()).trim()) return;
+
+        const tr = thumbZone?.getBoundingClientRect();
+        const inThumb = !!(e.pointerType !== 'pen' && tr && e.clientX >= tr.left && e.clientX <= tr.right && e.clientY >= tr.top && e.clientY <= tr.bottom);
+        // S Pen owns reading & highlighting unless explicitly in pure outer bezel outside text flow
+        if (e.pointerType === 'pen') {
+          if (global.StudyVaultHighlights?.isPenMode?.()) return;
+          if (!inMargin(e.clientX) && e.target.closest('.book-page-flow [data-key]') && !e.target.closest('img, figure, hr')) return;
+        }
+
+        // Whole-page panned single-finger drag takes priority over page swipes while zoomed in
+        if (pageZoom > 1.03 && !inThumb && !e.target.closest('.book-edge-zone')) {
+          g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, pan: true, ox: panX, oy: panY };
+          return;
+        }
+
         const fx = sideOf(e.clientX), r = spread.getBoundingClientRect();
         const edgePx = Math.max(44, r.width * 0.055);
-        // a finger may start a little way in; the mouse and the S Pen own the text, so they drag from the margins
-        const edge = e.pointerType === 'touch' ? (e.clientX - r.left < edgePx || r.right - e.clientX < edgePx) : inMargin(e.clientX);
+        const edge = inThumb || (e.pointerType === 'touch' ? (e.clientX - r.left < edgePx || r.right - e.clientX < edgePx) : inMargin(e.clientX));
         if (e.pointerType === 'mouse' && !edge) return;
-        if (e.pointerType === 'pen' && !edge && e.target.closest('.book-page-flow [data-key]') && !e.target.closest('img, figure, hr')) return;
         if (turner.active) turner.cancel();
-        g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, edge, fx };
+        if (inThumb) thumbZone?.classList.add('is-touching');
+        g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, edge, thumb: inThumb, fx };
         if (edge && e.pointerType !== 'touch') e.preventDefault();
       });
+
       spread.addEventListener('pointermove', e => {
+        if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pinch && pts.size >= 2) {
+          const m = pinchMetrics();
+          if (!pinch.active && Math.abs(m.d - pinch.startD) >= 12) pinch.active = true;
+          if (pinch.active) {
+            e.preventDefault();
+            const vp = $('svZoomViewport');
+            const vr = vp.getBoundingClientRect();
+            const nextZ = Math.min(2.5, Math.max(0.75, pinch.startZ * (m.d / Math.max(20, pinch.startD))));
+            const ratio = nextZ / pinch.startZ;
+            const dx = m.x - (vr.left + vr.width / 2);
+            const dy = m.y - (vr.top + vr.height / 2);
+            applyPageZoomDom(nextZ, dx - (pinch.mx - (vr.left + vr.width / 2) - pinch.startPanX) * ratio, dy - (pinch.my - (vr.top + vr.height / 2) - pinch.startPanY) * ratio, false);
+          }
+          return;
+        }
+
         if (!g || e.pointerId !== g.id) return;
         const dx = e.clientX - g.x, dy = e.clientY - g.y, now = performance.now();
+
+        if (g.pan) {
+          if (!g.drag && Math.hypot(dx, dy) >= 8) {
+            g.drag = true;
+            try { spread.setPointerCapture(e.pointerId); } catch (x) {}
+          }
+          if (g.drag) {
+            e.preventDefault();
+            applyPageZoomDom(pageZoom, g.ox + dx, g.oy + dy, false);
+          }
+          return;
+        }
+
         if (!g.drag) {
           const slop = g.edge ? 8 : 18;
-          if (!g.edge && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; return; }
+          if (!g.edge && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; thumbZone?.classList.remove('is-touching'); return; }
           if (Math.abs(dx) < slop || (!g.edge && Math.abs(dx) < Math.abs(dy) * 1.4)) return;
-          if (!g.edge && (now - g.t > 550 || String(global.getSelection()).trim())) { g = null; return; }   // long press = selecting
-          const dir = dx < 0 ? 1 : -1;
-          // forward turns are pulled from the right-hand page, backward turns from the left-hand page
-          if (perSpread() === 2 && (dir > 0 ? g.fx < 0.5 : g.fx > 0.5)) { g = null; return; }
-          if (!turner.begin(dir, g.y)) { g = null; return; }
-          g.drag = true; g.dir = dir;
+          if (!g.edge && (now - g.t > 550 || String(global.getSelection()).trim())) { g = null; return; }
+          // Right-hand thumb zone: L->R (dx>0) = NEXT (+1), R->L (dx<0) = PREV (-1).
+          // Standard page body / left edge: R->L (dx<0) = NEXT (+1), L->R (dx>0) = PREV (-1).
+          const dir = g.thumb ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+          const travelDir = g.thumb ? dir : -dir;
+          if (!g.thumb && perSpread() === 2 && (dir > 0 ? g.fx < 0.5 : g.fx > 0.5)) { g = null; return; }
+          if (!turner.begin(dir, g.y)) { g = null; thumbZone?.classList.remove('is-touching'); return; }
+          g.drag = true; g.dir = dir; g.travelDir = travelDir;
           try { spread.setPointerCapture(e.pointerId); } catch (x) {}
           global.getSelection().removeAllRanges();
         }
@@ -14155,31 +15413,55 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
           g.lx = e.clientX; g.lt = now;
         }
         e.preventDefault();
-        turner.drag(dx, dy);
+        const r = spread.getBoundingClientRect();
+        const thumbSpan = g.thumb ? Math.min(220, (r.width / pageZoom) * 0.44) : undefined;
+        turner.drag(dx, g.travelDir, thumbSpan);
       });
+
       const end = (e, cancelled) => {
+        pts.delete(e.pointerId);
+        if (pinch && pts.size < 2) {
+          if (pinch.active) {
+            swallowUntil = performance.now() + 360;
+            applyPageZoomDom(pageZoom, panX, panY, true);
+          }
+          pinch = null;
+        }
         if (!g || e.pointerId !== g.id) return;
+        thumbZone?.classList.remove('is-touching');
+        if (g.pan) {
+          if (g.drag) {
+            swallowUntil = performance.now() + 260;
+            applyPageZoomDom(pageZoom, panX, panY, true);
+          }
+          g = null;
+          return;
+        }
         if (g.drag) {
           const stale = performance.now() - g.lt > 95;
-          const v = stale ? 0 : -g.v * g.dir;
-          const commit = !cancelled && (v > 0.35 || (turner.progress > 0.2 && v > -0.25));
+          const v = stale ? 0 : g.v * g.travelDir;
+          const minProg = g.thumb ? 0.16 : 0.2;
+          const minVel = g.thumb ? 0.28 : 0.35;
+          const commit = !cancelled && (v > minVel || (turner.progress > minProg && v > -0.22));
           swallowUntil = performance.now() + 380;
           turner.settle(commit, v);
+        } else if (!cancelled && g.thumb && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12 && !String(global.getSelection()).trim()) {
+          // Dedicated right-hand thumb tap -> NEXT spread
+          swallowUntil = performance.now() + 380;
+          turnPage(1);
         }
         g = null;
       };
       spread.addEventListener('pointerup', e => end(e, false));
       spread.addEventListener('pointercancel', e => end(e, true));
-      // (a child losing its implicit touch capture to the spread bubbles here too, and must not end the drag)
       spread.addEventListener('lostpointercapture', e => { if (e.target === spread && g && g.drag && e.pointerId === g.id) end(e, false); });
-      // once a page is being dragged the browser must not also scroll or select
-      spread.addEventListener('touchmove', e => { if (g && g.drag && e.cancelable) e.preventDefault(); }, { passive: false });
+      spread.addEventListener('touchmove', e => { if ((pinch?.active || (g && g.drag)) && e.cancelable) e.preventDefault(); }, { passive: false });
 
       // Tapping the outer margin of a page turns it; everywhere else stays ordinary page.
       spread.addEventListener('click', e => {
         if (performance.now() < swallowUntil) return;
         const slot = e.target.closest('.book-page-slot');
-        if (!slot || e.target.closest('button, a, input, label, img, figure, [role=button]') || String(global.getSelection()).trim()) return;
+        if (!slot || e.target.closest('button, a, input, label, img, figure, [role=button], #bookThumbZone') || String(global.getSelection()).trim()) return;
         if (!inMargin(e.clientX)) return;
         const r = spread.getBoundingClientRect();
         turnPage(e.clientX < r.left + r.width / 2 ? -1 : 1);
@@ -14341,11 +15623,19 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       addInfoButtons();
       bindSidebar();
       doc.documentElement.setAttribute('data-sv-subject', subjectId);
+      global.StudyVaultHighlights?.init?.({
+        subjectId,
+        canvasSelector: A.canvasSelector || 'main',
+        isBook: () => isBook,
+        element: k => blockByKey.get(k)?.el
+      });
       if (S) {
         doc.documentElement.setAttribute('data-sv-paper', S.get().paperTone || 'ivory');
+        applyPageZoomDom(S.get().pageZoom || 1, 0, 0, false);
         S.subscribe(g => {
           A.onSettings?.(g);
           doc.documentElement.setAttribute('data-sv-paper', g.paperTone || 'ivory');
+          if (Math.abs((g.pageZoom || 1) - pageZoom) > 0.015) applyPageZoomDom(g.pageZoom || 1, panX, panY, false);
           const want = prefs().readingMode;
           if ((want === 'book') !== isBook) setMode(want); else schedule();
         });
@@ -14355,6 +15645,9 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
 
     const api = {
       adapter: A, stats, setMode, schedule, boot, turnPage, jumpToPage, printProof, standardPrint, setImmersive,
+      setPageZoom: (z, persist = true) => setPageZoom(z, undefined, undefined, persist),
+      resetPageZoom,
+      getPageZoom: () => pageZoom,
       isBook: () => isBook,
       goToId: id => { buildContentModel(); goToBlock(idToBlock.get(id), id); },
       goToKey: key => { buildContentModel(); goToBlock(blockByKey.get(key)); },

@@ -162,11 +162,12 @@
       st.edge.style.opacity = Math.sin(Math.PI * clamped).toFixed(3);
     }
 
-    function drag(dx) {
+    function drag(dx, travelDir, customSpan) {
       if (!st) return;
-      const travel = Math.max(0, -dx * st.dir);
-      const span = st.mode === 'leaf' ? st.W * 1.4 : st.W * 0.92;
-      const u = Math.min(0.992, travel / Math.max(120, span));
+      const sign = travelDir !== undefined ? travelDir : -st.dir;
+      const travel = Math.max(0, dx * sign);
+      const span = customSpan || (st.mode === 'leaf' ? st.W * 1.4 : st.W * 0.92);
+      const u = Math.min(0.992, travel / Math.max(96, span));
       if (st.mode === 'leaf') {
         const physical = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * u))) / Math.PI;
         draw(0.55 * physical + 0.45 * u, u);

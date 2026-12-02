@@ -69,6 +69,7 @@
     showBookHeaders: true,
     showBookFooters: true,
     pageAnim: '3d',
+    pageZoom: 1.0,
     // 3. Images, Formulas, Tables & Learning Components
     imgSizePreset: 'medium', // compact | medium | large | custom
     imgMaxHeightPct: 100,
@@ -148,6 +149,7 @@
       showBookHeaders: p.showBookHeaders !== false,
       showBookFooters: p.showBookFooters !== false,
       pageAnim: p.pageAnim === 'slide' ? 'slide' : '3d',
+      pageZoom: Number(clamp(p.pageZoom, 0.75, 2.5, d.pageZoom).toFixed(2)),
       paperTone: ['white', 'sepia', 'sage'].includes(p.paperTone) ? p.paperTone : 'ivory',
       imgSizePreset,
       imgMaxHeightPct: Math.round(clamp(p.imgMaxHeightPct, 65, 135, d.imgMaxHeightPct)),
