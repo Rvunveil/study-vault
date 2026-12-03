@@ -1,0 +1,10 @@
+{
+  "appName": "Term II",
+  "packageId": "io.rvunveil.term_ii",
+  "latestVersionName": "1.0.0",
+  "latestVersionCode": 1,
+  "minSupportedVersionCode": 1,
+  "mandatory": false,
+  "apkUrl": "https://github.com/Rvunveil/study-vault/releases/latest",
+  "releaseNotes": "Initial executive Android release of Term II featuring bespoke II monogram identity, Study Vault library shelf, live WebView reader with preserved Book Mode gestures and S Pen highlights, and in-app update checks."
+}

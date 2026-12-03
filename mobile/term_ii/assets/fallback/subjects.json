@@ -1,0 +1,174 @@
+[
+  {
+    "id": "operations-management",
+    "slot": 1,
+    "title": "Operations Management",
+    "category": "Operations & Supply Chain",
+    "description": "Q vs P inventory systems, PERT/CPM & project crashing, seasonal aggregate planning, newsvendor model, capacity & Industry 4.0.",
+    "path": "subjects/operations-management/",
+    "entry": "Premium_Digital_Study_Journal.html",
+    "status": "available",
+    "cover": "assets/images/subject-covers/operations-management.svg",
+    "accent": "#5FB3C2",
+    "icon": "network",
+    "cases": 6,
+    "tags": [
+      "Operations",
+      "EOQ",
+      "PERT",
+      "CPM",
+      "Crashing",
+      "Aggregate Planning",
+      "Newsvendor",
+      "Industry 4.0"
+    ]
+  },
+  {
+    "id": "macroeconomics",
+    "slot": 2,
+    "title": "Macroeconomics — Must-Do Questions",
+    "category": "Economics & Policy",
+    "description": "Budget deficits, RBI monetary policy & MPC votes, business cycles, 1991 reforms & FDI/PLI, national income, Fisher returns & privatisation.",
+    "path": "subjects/macroeconomics/",
+    "entry": "Macroeconomics_Premium_Study_Journal.html",
+    "status": "available",
+    "cover": "assets/images/subject-covers/macroeconomics.svg",
+    "accent": "#9C6ADE",
+    "icon": "chart",
+    "cases": 7,
+    "tags": [
+      "Macroeconomics",
+      "Fiscal Deficit",
+      "RBI",
+      "MPC",
+      "Inflation",
+      "GDP",
+      "Business Cycles",
+      "1991 Reforms"
+    ]
+  },
+  {
+    "id": "cost-management",
+    "slot": 3,
+    "title": "Cost & Management Accounting",
+    "category": "Accounting",
+    "description": "Marginal costing, CVP & break-even analysis, standard costing variances, flexible budgeting and managerial decisions.",
+    "path": "subjects/cost-management/",
+    "entry": "Executive_Costing_Journal.html",
+    "status": "available",
+    "cover": "assets/images/subject-covers/cost-management.svg",
+    "accent": "#C4A46A",
+    "icon": "ledger",
+    "cases": 6,
+    "tags": [
+      "Accounting",
+      "Costing",
+      "Marginal Costing",
+      "BEP",
+      "Variance",
+      "Budgeting"
+    ]
+  },
+  {
+    "id": "subject-04",
+    "slot": 4,
+    "title": "Subject 04",
+    "category": "Upcoming Shelf",
+    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
+    "path": "subjects/subject-04/",
+    "entry": "index.html",
+    "status": "coming-soon",
+    "cover": "assets/images/subject-covers/slot-04.svg",
+    "accent": "#7041A6",
+    "icon": "book",
+    "tags": [
+      "Upcoming",
+      "Slot 04"
+    ]
+  },
+  {
+    "id": "subject-05",
+    "slot": 5,
+    "title": "Subject 05",
+    "category": "Upcoming Shelf",
+    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
+    "path": "subjects/subject-05/",
+    "entry": "index.html",
+    "status": "coming-soon",
+    "cover": "assets/images/subject-covers/slot-05.svg",
+    "accent": "#8F6D39",
+    "icon": "book",
+    "tags": [
+      "Upcoming",
+      "Slot 05"
+    ]
+  },
+  {
+    "id": "subject-06",
+    "slot": 6,
+    "title": "Subject 06",
+    "category": "Upcoming Shelf",
+    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
+    "path": "subjects/subject-06/",
+    "entry": "index.html",
+    "status": "coming-soon",
+    "cover": "assets/images/subject-covers/slot-06.svg",
+    "accent": "#3B6B5B",
+    "icon": "book",
+    "tags": [
+      "Upcoming",
+      "Slot 06"
+    ]
+  },
+  {
+    "id": "subject-07",
+    "slot": 7,
+    "title": "Subject 07",
+    "category": "Upcoming Shelf",
+    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
+    "path": "subjects/subject-07/",
+    "entry": "index.html",
+    "status": "coming-soon",
+    "cover": "assets/images/subject-covers/slot-07.svg",
+    "accent": "#4B628A",
+    "icon": "book",
+    "tags": [
+      "Upcoming",
+      "Slot 07"
+    ]
+  },
+  {
+    "id": "subject-08",
+    "slot": 8,
+    "title": "Subject 08",
+    "category": "Upcoming Shelf",
+    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
+    "path": "subjects/subject-08/",
+    "entry": "index.html",
+    "status": "coming-soon",
+    "cover": "assets/images/subject-covers/slot-08.svg",
+    "accent": "#8E4B63",
+    "icon": "book",
+    "tags": [
+      "Upcoming",
+      "Slot 08"
+    ]
+  },
+  {
+    "id": "subject-09",
+    "slot": 9,
+    "title": "Subject 09",
+    "category": "Upcoming Shelf",
+    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
+    "path": "subjects/subject-09/",
+    "entry": "index.html",
+    "status": "coming-soon",
+    "cover": "assets/images/subject-covers/slot-09.svg",
+    "accent": "#5C588C",
+    "icon": "book",
+    "tags": [
+      "Upcoming",
+      "Slot 09"
+    ]
+  }
+]
