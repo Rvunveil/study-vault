@@ -342,6 +342,11 @@
               ? `<button type="button" class="card-offline-btn ${isCached ? 'cached' : ''}">${isCached ? 'Offline Ready ✓ (Remove)' : `Make Offline (${sizeLabel})`}</button>`
               : ''}
           </div>
+          ${isAvail && s.experimental ? `
+          <div class="card-exp-box">
+            <span class="card-exp-kicker">Experimental</span>
+            <a class="card-exp-link" href="./${escapeHtml(s.path + s.experimental.entry)}" title="${escapeHtml(s.experimental.note || '')}">${escapeHtml(s.experimental.label)}</a>
+          </div>` : ''}
         </div>
       `;
 

@@ -7,6 +7,11 @@
     "description": "Q vs P inventory systems, PERT/CPM & project crashing, seasonal aggregate planning, newsvendor model, capacity & Industry 4.0.",
     "path": "subjects/operations-management/",
     "entry": "Premium_Digital_Study_Journal.html",
+    "experimental": {
+      "label": "Experimental: Concept-to-Recall →",
+      "entry": "Concept_to_Recall_Experimental_Journal.html",
+      "note": "Concept-to-Recall experimental edition: 6 Case Compasses, Concept Maps, Case Decoders, Active-Recall & 39 Formula Intelligence Cards."
+    },
     "status": "available",
     "cover": "assets/images/subject-covers/operations-management.svg",
     "accent": "#5FB3C2",
