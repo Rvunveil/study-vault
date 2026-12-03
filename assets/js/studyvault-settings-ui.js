@@ -142,19 +142,19 @@
               ${segRow('showBookFooters', 'Running Page Numbers', [['true', 'Shown'], ['false', 'Hidden']], '')}
               <div class="sv-s-card full" style="margin-top:4px;">
                 <div class="sv-s-row" style="margin-bottom:2px;">
-                  <span class="sv-s-lbl">One-Handed Touch &amp; Gesture Navigation</span>
+                  <span class="sv-s-lbl">Natural Two-Way Book Gestures</span>
                   <span style="font-size:11px;font-weight:700;color:#7041A6;">Global Book Mode Controls</span>
                 </div>
-                <div class="sv-s-hint">Right side L→R goes Next · Bottom-right corner R→L or bottom double-tap goes Previous · Left side swipes always go Previous.</div>
+                <div class="sv-s-hint">Both left &amp; right pages turn identically: Left→Right goes Next · Right→Left goes Previous · Centre spine stays protected · Bottom double-tap goes Previous.</div>
               </div>
-              ${segRow('gesturePreset', 'Gesture Sensitivity Preset', [['easy', 'Easy / Thumb-Friendly ★'], ['balanced', 'Balanced'], ['precise', 'Precise']], 'Easy / Thumb-Friendly is recommended for effortless one-handed Samsung tablet reading.', true)}
-              ${sliderRow('gestureLeftWidthPct', 'Left-Side Zone Width (Previous Only)', 8, 34, 1, '%')}
-              ${sliderRow('gestureRightWidthPct', 'Right-Side Zone Width (Main Thumb)', 8, 34, 1, '%')}
-              ${sliderRow('gestureBrAreaPct', 'Bottom-Right Previous Corner Area', 16, 42, 2, '%')}
+              ${segRow('gesturePreset', 'Gesture Sensitivity Preset', [['easy', 'Easy / Thumb-Friendly ★'], ['balanced', 'Balanced'], ['precise', 'Precise']], 'Easy / Thumb-Friendly gives broad ~44% zones on both pages with forgiving diagonal detection.', true)}
+              ${sliderRow('gestureLeftWidthPct', 'Left Page Interaction Zone (% of spread)', 20, 47, 1, '%')}
+              ${sliderRow('gestureRightWidthPct', 'Right Page Interaction Zone (% of spread)', 20, 47, 1, '%')}
+              ${sliderRow('gestureMinDistPx', 'Minimum Horizontal Swipe Distance', 20, 68, 2, 'px')}
+              ${sliderRow('gestureSwipeSens', 'Swipe Sensitivity &amp; Velocity', 0.6, 1.4, 0.05, 'x')}
+              ${sliderRow('gestureInitSlopPx', 'Gesture Activation Threshold', 6, 20, 1, 'px')}
+              ${sliderRow('gestureGuardPct', 'Accidental-Trigger Protection', 70, 135, 5, '%')}
               ${sliderRow('gestureDblTapMs', 'Bottom-Edge Double-Tap Window', 200, 480, 20, 'ms')}
-              ${sliderRow('gestureSwipeSens', 'Swipe Sensitivity &amp; Angle', 0.6, 1.4, 0.05, 'x')}
-              ${sliderRow('gestureMinDistPx', 'Minimum Swipe Distance', 18, 64, 2, 'px')}
-              ${sliderRow('gestureStrengthPct', 'Gesture Activation Strength', 70, 130, 5, '%')}
             </div>
           </div>
 

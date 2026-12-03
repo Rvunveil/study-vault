@@ -40,31 +40,31 @@
 
   const GESTURE_PRESETS = Object.freeze({
     easy: {
-      gestureLeftWidthPct: 20,
-      gestureRightWidthPct: 20,
-      gestureBrAreaPct: 30,
-      gestureDblTapMs: 320,
-      gestureSwipeSens: 1.0,
-      gestureMinDistPx: 28,
-      gestureStrengthPct: 85
+      gestureLeftWidthPct: 44,
+      gestureRightWidthPct: 44,
+      gestureInitSlopPx: 10,
+      gestureMinDistPx: 32,
+      gestureSwipeSens: 1.05,
+      gestureGuardPct: 90,
+      gestureDblTapMs: 320
     },
     balanced: {
-      gestureLeftWidthPct: 15,
-      gestureRightWidthPct: 15,
-      gestureBrAreaPct: 24,
-      gestureDblTapMs: 280,
-      gestureSwipeSens: 0.85,
-      gestureMinDistPx: 36,
-      gestureStrengthPct: 100
+      gestureLeftWidthPct: 40,
+      gestureRightWidthPct: 40,
+      gestureInitSlopPx: 12,
+      gestureMinDistPx: 38,
+      gestureSwipeSens: 0.9,
+      gestureGuardPct: 105,
+      gestureDblTapMs: 280
     },
     precise: {
-      gestureLeftWidthPct: 11,
-      gestureRightWidthPct: 11,
-      gestureBrAreaPct: 20,
-      gestureDblTapMs: 240,
-      gestureSwipeSens: 0.7,
-      gestureMinDistPx: 48,
-      gestureStrengthPct: 120
+      gestureLeftWidthPct: 34,
+      gestureRightWidthPct: 34,
+      gestureInitSlopPx: 15,
+      gestureMinDistPx: 50,
+      gestureSwipeSens: 0.75,
+      gestureGuardPct: 125,
+      gestureDblTapMs: 240
     }
   });
 
@@ -100,15 +100,16 @@
     showBookFooters: true,
     pageAnim: '3d',
     pageZoom: 1.0,
-    // 2b. Touch & Gesture Navigation (Easy / Thumb-Friendly default)
+    // 2b. Touch & Gesture Navigation (Easy / Thumb-Friendly default, broad natural book zones)
+    gestureVer: 2,
     gesturePreset: 'easy', // easy | balanced | precise | custom
-    gestureLeftWidthPct: 20,
-    gestureRightWidthPct: 20,
-    gestureBrAreaPct: 30,
+    gestureLeftWidthPct: 44,
+    gestureRightWidthPct: 44,
+    gestureInitSlopPx: 10,
+    gestureMinDistPx: 32,
+    gestureSwipeSens: 1.05,
+    gestureGuardPct: 90,
     gestureDblTapMs: 320,
-    gestureSwipeSens: 1.0,
-    gestureMinDistPx: 28,
-    gestureStrengthPct: 85,
     // 3. Images, Formulas, Tables & Learning Components
     imgSizePreset: 'medium', // compact | medium | large | custom
     imgMaxHeightPct: 100,
@@ -145,7 +146,12 @@
 
   function sanitize(raw) {
     const d = DEFAULTS;
-    const p = raw && typeof raw === 'object' ? raw : {};
+    let p = raw && typeof raw === 'object' ? { ...raw } : {};
+    // Upgrade legacy narrow-strip v1 gesture prefs automatically onto natural v2 full-page book zones
+    if (raw && typeof raw === 'object' && Number(p.gestureVer || 1) < 2) {
+      const targetPreset = GESTURE_PRESETS[p.gesturePreset] ? p.gesturePreset : 'easy';
+      p = { ...p, ...GESTURE_PRESETS[targetPreset], gesturePreset: targetPreset, gestureVer: 2 };
+    }
     const hwStyle = HW_FONT_STACKS[p.hwStyle] ? p.hwStyle : d.hwStyle;
     const bookDensity = ['compact', 'balanced', 'relaxed'].includes(p.bookDensity) ? p.bookDensity : d.bookDensity;
     const readingMode = p.readingMode === 'book' ? 'book' : 'scroll';
@@ -189,14 +195,15 @@
       showBookFooters: p.showBookFooters !== false,
       pageAnim: p.pageAnim === 'slide' ? 'slide' : '3d',
       pageZoom: Number(clamp(p.pageZoom, 0.75, 2.5, d.pageZoom).toFixed(2)),
+      gestureVer: 2,
       gesturePreset: ['easy', 'balanced', 'precise', 'custom'].includes(p.gesturePreset) ? p.gesturePreset : d.gesturePreset,
-      gestureLeftWidthPct: Math.round(clamp(p.gestureLeftWidthPct, 8, 34, d.gestureLeftWidthPct)),
-      gestureRightWidthPct: Math.round(clamp(p.gestureRightWidthPct, 8, 34, d.gestureRightWidthPct)),
-      gestureBrAreaPct: Math.round(clamp(p.gestureBrAreaPct, 16, 42, d.gestureBrAreaPct)),
-      gestureDblTapMs: Math.round(clamp(p.gestureDblTapMs, 200, 480, d.gestureDblTapMs)),
+      gestureLeftWidthPct: Math.round(clamp(p.gestureLeftWidthPct, 20, 47, d.gestureLeftWidthPct)),
+      gestureRightWidthPct: Math.round(clamp(p.gestureRightWidthPct, 20, 47, d.gestureRightWidthPct)),
+      gestureInitSlopPx: Math.round(clamp(p.gestureInitSlopPx, 6, 20, d.gestureInitSlopPx)),
+      gestureMinDistPx: Math.round(clamp(p.gestureMinDistPx, 20, 68, d.gestureMinDistPx)),
       gestureSwipeSens: Number(clamp(p.gestureSwipeSens, 0.6, 1.4, d.gestureSwipeSens).toFixed(2)),
-      gestureMinDistPx: Math.round(clamp(p.gestureMinDistPx, 18, 64, d.gestureMinDistPx)),
-      gestureStrengthPct: Math.round(clamp(p.gestureStrengthPct, 70, 130, d.gestureStrengthPct)),
+      gestureGuardPct: Math.round(clamp(p.gestureGuardPct, 70, 135, d.gestureGuardPct)),
+      gestureDblTapMs: Math.round(clamp(p.gestureDblTapMs, 200, 480, d.gestureDblTapMs)),
       paperTone: ['white', 'sepia', 'sage'].includes(p.paperTone) ? p.paperTone : 'ivory',
       imgSizePreset,
       imgMaxHeightPct: Math.round(clamp(p.imgMaxHeightPct, 65, 135, d.imgMaxHeightPct)),

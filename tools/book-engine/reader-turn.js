@@ -40,20 +40,24 @@
       return el;
     }
 
-    function begin(dir, _startY, rapid) {
+    function begin(dir, originY, rapid, originX) {
       cancel();
       const n = host.perSpread(), max = host.maxSpread(), from = host.getSpread(), target = from + dir;
       if (target < 0 || target > max) return null;
       const spread = host.spreadEl();
       const R = spread.getBoundingClientRect();
       const W = R.width / n, H = R.height;
+      const oyRatio = originY !== undefined ? Math.max(0.06, Math.min(0.94, (originY - R.top) / Math.max(1, H))) : 0.5;
+      const oxRatio = originX !== undefined ? Math.max(0.04, Math.min(0.96, (originX - R.left) / Math.max(1, R.width))) : (dir > 0 ? 0.85 : 0.15);
+      const yBias = (oyRatio - 0.5) * 2;
       const mode = reduced() ? 'none' : (host.animStyle() === 'slide' ? 'slide' : (n === 2 ? 'leaf' : 'sheet'));
-      st = { dir, from, target, mode, p: 0, dragU: 0, W, H, n, rapid: !!rapid, lifted: dir > 0 ? 1 : 0 };
+      st = { dir, from, target, mode, p: 0, dragU: 0, W, H, n, rapid: !!rapid, lifted: dir > 0 ? 1 : 0, oyRatio, oxRatio, yBias, dyNorm: 0 };
       if (mode === 'none') return st;
 
       const wrap = document.createElement('div');
       wrap.className = `svt svt-${mode} ${dir > 0 ? 'svt-fwd' : 'svt-bwd'}`;
       wrap.setAttribute('aria-hidden', 'true');
+      wrap.style.perspectiveOrigin = `${(oxRatio * 100).toFixed(1)}% ${(oyRatio * 100).toFixed(1)}%`;
       st.wrap = wrap;
 
       if (mode === 'leaf') {
@@ -67,10 +71,15 @@
         const revealShade = div('svt-shade svt-cast-reveal');
         const landShade = div('svt-shade svt-cast-land');
         const flap = div('svt-flap');
+        flap.style.transformOrigin = `${dir > 0 ? '0%' : '100%'} ${(oyRatio * 100).toFixed(1)}%`;
+
+        const localX = dir > 0 ? Math.max(0.08, Math.min(0.92, (oxRatio - 0.5) * 2)) : Math.max(0.08, Math.min(0.92, oxRatio * 2));
+        const frontSheen = div('svt-grab-sheen');
+        frontSheen.style.background = `radial-gradient(circle at ${(localX * 100).toFixed(1)}% ${(oyRatio * 100).toFixed(1)}%, rgba(255,252,242,.22), rgba(24,18,10,.09) 42%, transparent 72%)`;
         const frontFace = div('svt-face svt-front', frontSnap);
         const frontDim = div('svt-face-shade');
         const frontEdge = div('svt-edge-shadow');
-        frontFace.append(frontDim, frontEdge);
+        frontFace.append(frontSheen, frontDim, frontEdge);
 
         const rearFace = div('svt-face svt-rear', backSnap);
         const rearDim = div('svt-face-shade');
@@ -83,6 +92,7 @@
         st.flap = flap;
         st.revealShade = revealShade;
         st.landShade = landShade;
+        st.frontSheen = frontSheen;
         st.frontDim = frontDim;
         st.rearDim = rearDim;
         st.frontEdge = frontEdge;
@@ -106,6 +116,7 @@
 
         const veil = div('svt-veil');
         const flap = div('svt-flap svt-sheet-flap', movingContent);
+        flap.style.transformOrigin = `50% ${(oyRatio * 100).toFixed(1)}%`;
         const edge = div('svt-sheet-edge');
         flap.appendChild(edge);
         wrap.append(veil, flap);
@@ -121,25 +132,29 @@
       return st;
     }
 
-    function draw(p, rawU) {
+    function draw(p, rawU, dyPx) {
       if (!st) return;
       const clamped = Math.min(1, Math.max(0, p));
       st.p = clamped;
       st.dragU = rawU !== undefined ? rawU : clamped;
+      if (dyPx !== undefined) st.dyNorm = Math.max(-0.45, Math.min(0.45, dyPx / Math.max(220, st.H)));
       if (st.mode === 'none') return;
 
       if (st.mode === 'leaf') {
         // Avoid sitting dead edge-on at exactly 90deg during manual drag pauses.
         const q = Math.abs(clamped - 0.5) < 0.002 ? (clamped < 0.5 ? 0.498 : 0.502) : clamped;
         const deg = -st.dir * 180 * q;
-        st.flap.style.transform = `rotateY(${deg.toFixed(3)}deg)`;
-
         const sinP = Math.sin(Math.PI * q);
+        const tiltX = (st.yBias * 7.6 + st.dyNorm * 6.0) * sinP;
+        const tiltZ = (-st.dir * st.yBias * 3.2 + st.dyNorm * 2.2) * sinP;
+        st.flap.style.transform = `rotateX(${tiltX.toFixed(2)}deg) rotateZ(${tiltZ.toFixed(2)}deg) rotateY(${deg.toFixed(3)}deg)`;
+
         // Subtle directional shading purely via GPU opacity layers.
         const revealOp = q < 0.72 ? (1 - q / 0.72) * 0.82 : 0;
         const landOp = q > 0.34 ? Math.sin(Math.PI * ((q - 0.34) / 0.66)) * 0.78 : 0;
         st.revealShade.style.opacity = revealOp.toFixed(3);
         st.landShade.style.opacity = landOp.toFixed(3);
+        if (st.frontSheen) st.frontSheen.style.opacity = (q <= 0.55 ? Math.sin(Math.PI * Math.min(1, q * 1.45)) * 0.88 : 0).toFixed(3);
 
         const frontOp = q < 0.5 ? Math.pow(q * 2, 1.25) * 0.92 : 0.92;
         const rearOp = q > 0.5 ? Math.pow((1 - q) * 2, 1.25) * 0.88 : 0.88;
@@ -152,25 +167,27 @@
         return;
       }
 
-      // Sheet / Slide mode (forward: 0% -> -100%; backward: -100% -> 0%)
+      // Sheet / Slide mode (forward: 0% -> -100%; backward: -100% -> 0%) with origin tilt
       const xPct = st.dir > 0 ? -clamped * 100 : (-1 + clamped) * 100;
-      st.flap.style.transform = `translate3d(${xPct.toFixed(3)}%, 0, 0)`;
+      const sinP = Math.sin(Math.PI * clamped);
+      const sheetRot = (-st.dir * st.yBias * 1.6 + st.dyNorm * 1.4) * sinP;
+      st.flap.style.transform = `translate3d(${xPct.toFixed(3)}%, 0, 0) rotate(${sheetRot.toFixed(2)}deg)`;
       const veilScale = st.mode === 'sheet' ? 1.0 : 0.85;
       st.veil.style.opacity = ((st.dir > 0 ? 1 - clamped : clamped) * veilScale).toFixed(3);
-      st.edge.style.opacity = Math.sin(Math.PI * clamped).toFixed(3);
+      st.edge.style.opacity = sinP.toFixed(3);
     }
 
-    function drag(dx, travelDir, customSpan) {
+    function drag(dx, travelDir, customSpan, dy) {
       if (!st) return;
       const sign = travelDir !== undefined ? travelDir : -st.dir;
       const travel = Math.max(0, dx * sign);
-      const span = customSpan || (st.mode === 'leaf' ? st.W * 1.4 : st.W * 0.92);
+      const span = customSpan || (st.mode === 'leaf' ? st.W * 1.15 : st.W * 0.92);
       const u = Math.min(0.992, travel / Math.max(96, span));
       if (st.mode === 'leaf') {
         const physical = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * u))) / Math.PI;
-        draw(0.55 * physical + 0.45 * u, u);
+        draw(0.55 * physical + 0.45 * u, u, dy);
       } else {
-        draw(u, u);
+        draw(u, u, dy);
       }
     }
 
@@ -224,7 +241,8 @@
     return {
       begin, draw, drag, settle, cancel,
       get active() { return !!st; },
-      get progress() { return st ? st.dragU : 0; }
+      get progress() { return st ? st.dragU : 0; },
+      get origin() { return st ? { x: st.oxRatio, y: st.oyRatio, transformOrigin: st.flap?.style.transformOrigin, perspectiveOrigin: st.wrap?.style.perspectiveOrigin } : null; }
     };
   }
 

@@ -231,9 +231,9 @@
             <div class="book-reader-shell" id="bookReaderShell" data-layout="double" aria-label="Book reading mode">
               <div class="book-binding"><div class="book-spread" id="bookSpread">
                 <button type="button" class="book-edge-zone book-edge-prev" aria-label="Previous page"></button>
-                <div class="book-thumb-zone book-thumb-left" id="bookThumbZoneLeft" role="button" tabindex="0" aria-label="Left-hand previous page gesture zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
+                <div class="book-thumb-zone book-thumb-left" id="bookThumbZoneLeft" role="button" tabindex="0" aria-label="Left page previous edge control"><span class="book-thumb-grip" aria-hidden="true"></span></div>
                 ${slot('Left', 'left')}${slot('Right', 'right')}
-                <div class="book-thumb-zone book-thumb-right" id="bookThumbZone" role="button" tabindex="0" aria-label="Right-hand page turn gesture zone"><span class="book-thumb-grip" aria-hidden="true"></span><span class="book-thumb-br-cue" aria-hidden="true"></span></div>
+                <div class="book-thumb-zone book-thumb-right" id="bookThumbZone" role="button" tabindex="0" aria-label="Right page next edge control"><span class="book-thumb-grip" aria-hidden="true"></span></div>
                 <button type="button" class="book-edge-zone book-edge-next" aria-label="Next page"></button>
               </div></div>
             </div>
@@ -300,8 +300,6 @@
       shell.style.setProperty('--bk-max-w', Math.min(natural, curLayout === 'double' ? Math.max(userMax, 700) : Math.min(userMax, 900)) + 'px');
       shell.style.setProperty('--bk-gutter-pad', Math.max(-8, ((p.gutterWidth ?? 26) - 26) / 2) + 'px');
       shell.style.setProperty('--bk-edge-w', Math.max(20, Math.min(46, (p.marginOuter || 24) - 1)) + 'px');
-      shell.style.setProperty('--sv-g-left-w', Math.max(8, Math.min(34, Number(p.gestureLeftWidthPct) || 20)) + '%');
-      shell.style.setProperty('--sv-g-right-w', Math.max(8, Math.min(34, Number(p.gestureRightWidthPct) || 20)) + '%');
     }
 
     function clampPan(z, x, y) {
@@ -1135,23 +1133,23 @@
 
     function resolveGestureCfg(r) {
       const p = prefs();
-      const leftPct = Math.max(8, Math.min(34, Number(p.gestureLeftWidthPct) || 20));
-      const rightPct = Math.max(8, Math.min(34, Number(p.gestureRightWidthPct) || 20));
-      const brPct = Math.max(16, Math.min(42, Number(p.gestureBrAreaPct) || 30));
-      const leftZoneW = Math.min(r.width * 0.38, Math.max(64, r.width * (leftPct / 100)));
-      const rightZoneW = Math.min(r.width * 0.38, Math.max(64, r.width * (rightPct / 100)));
-      const brW = Math.min(r.width * 0.46, Math.max(rightZoneW, r.width * (brPct / 100)));
-      const brH = Math.min(r.height * 0.46, Math.max(112, r.height * (brPct / 100)));
-      const bottomTapH = Math.min(156, Math.max(64, r.height * 0.14));
+      const leftPct = Math.max(20, Math.min(47, Number(p.gestureLeftWidthPct) || 44));
+      const rightPct = Math.max(20, Math.min(47, Number(p.gestureRightWidthPct) || 44));
+      const initSlop = Math.max(6, Math.min(20, Number(p.gestureInitSlopPx) || 10));
+      const minDist = Math.max(20, Math.min(68, Number(p.gestureMinDistPx) || 32));
+      const sens = Math.max(0.6, Math.min(1.4, Number(p.gestureSwipeSens) || 1.05));
+      const guardPct = Math.max(70, Math.min(135, Number(p.gestureGuardPct) || 90));
+      const guard = guardPct / 100;
       const dblTapMs = Math.max(200, Math.min(480, Number(p.gestureDblTapMs) || 320));
-      const sens = Math.max(0.6, Math.min(1.4, Number(p.gestureSwipeSens) || 1.0));
-      const minDist = Math.max(18, Math.min(64, Number(p.gestureMinDistPx) || 28));
-      const strength = Math.max(0.7, Math.min(1.3, (Number(p.gestureStrengthPct) || 85) / 100));
-      const initSlop = Math.max(7, Math.min(16, Math.round(9 / sens)));
-      const maxDiagRatio = Math.max(0.55, Math.min(1.75, 1.35 * sens));
+      const leftZoneW = Math.min(r.width * 0.48, Math.max(72, r.width * (leftPct / 100)));
+      const rightZoneW = Math.min(r.width * 0.48, Math.max(72, r.width * (rightPct / 100)));
+      const bottomTapH = Math.min(156, Math.max(64, r.height * 0.14));
+      // Allows natural curved thumb diagonals while rejecting vertical movement
+      const maxDiagRatio = Math.max(0.55, Math.min(1.65, 1.35 / guard));
+      const minVel = Math.max(0.14, Math.min(0.45, 0.22 * (guard / sens)));
       return {
-        leftZoneW, rightZoneW, brW, brH, bottomTapH,
-        dblTapMs, sens, minDist, strength, initSlop, maxDiagRatio,
+        leftPct, rightPct, leftZoneW, rightZoneW, bottomTapH,
+        dblTapMs, sens, guardPct, guard, initSlop, minDist, maxDiagRatio, minVel,
         preset: p.gesturePreset || 'easy'
       };
     }
@@ -1161,10 +1159,10 @@
       const dxR = r.right - x;
       const dyB = r.bottom - y;
       const inBottomEdge = dyB >= -10 && dyB <= cfg.bottomTapH;
+      if (perSpread() === 1) return { zone: 'single', inBottomEdge };
       if (dxL >= -12 && dxL <= cfg.leftZoneW) return { zone: 'left', inBottomEdge };
-      if (dxR >= -12 && dxR <= cfg.brW && dyB >= -10 && dyB <= cfg.brH) return { zone: 'bottom-right', inBottomEdge };
       if (dxR >= -12 && dxR <= cfg.rightZoneW) return { zone: 'right', inBottomEdge };
-      return { zone: 'body', inBottomEdge };
+      return { zone: 'spine', inBottomEdge };
     }
 
     function bindInput() {
@@ -1190,8 +1188,8 @@
       // 2. S Pen text selection & instant highlighting
       // 3. Interactive buttons, panels, quiz controls & links
       // 4. Whole-page 2-finger pinch-to-zoom & 1-finger pan while zoomed
-      // 5. Intentional navigation gestures (Right L->R = Next, Bottom-Right R->L = Prev,
-      //    Left = Prev only, Bottom-Edge Double-Tap = Prev, Outer-Edge Single-Tap = Next/Prev)
+      // 5. Uniform two-way Book Mode gestures (Both page halves: L->R = Next, R->L = Prev;
+      //    protected center spine; bottom-edge double-tap = Prev; outer-edge taps = Prev/Next)
       // 6. Normal reading & vertical scrolling
       let g = null, pinch = null, lastBottomTap = null, pendingTapTimer = null;
       const pts = new Map();
@@ -1201,7 +1199,7 @@
       };
       const sideOf = x => { const r = spread.getBoundingClientRect(); return (x - r.left) / Math.max(1, r.width); };
       const clearThumbTouch = () => {
-        thumbRight?.classList.remove('is-touching', 'is-corner-touching');
+        thumbRight?.classList.remove('is-touching');
         thumbLeft?.classList.remove('is-touching');
       };
       // Blank outer margins outside the columns of readable text.
@@ -1276,7 +1274,6 @@
         if (turner.active) turner.cancel();
         if (e.pointerType === 'touch') {
           if (reg.zone === 'left') thumbLeft?.classList.add('is-touching');
-          else if (reg.zone === 'bottom-right') thumbRight?.classList.add('is-touching', 'is-corner-touching');
           else if (reg.zone === 'right') thumbRight?.classList.add('is-touching');
         }
 
@@ -1301,7 +1298,7 @@
           maxTravel: 0,
           endTravel: 0
         };
-        if (reg.zone !== 'body' && e.pointerType !== 'touch') e.preventDefault();
+        if (reg.zone !== 'spine' && e.pointerType !== 'touch') e.preventDefault();
       });
 
       const onMove = e => {
@@ -1343,46 +1340,29 @@
 
         if (!g.drag) {
           const cfg = g.cfg;
-          const isZone = g.zone !== 'body';
-          const slop = isZone ? cfg.initSlop : Math.max(16, cfg.initSlop * 1.75);
+          if (g.zone === 'spine') {
+            g.disqualified = true; clearThumbTouch(); return;
+          }
+          const slop = cfg.initSlop;
           const diag = Math.hypot(dx, dy);
           if (diag < slop) return;
 
-          // Step 4: Classify horizontal vs vertical movement cleanly (forgiving diagonal arcs in thumb zones)
-          if (isZone) {
-            if (Math.abs(dy) > Math.max(16, Math.abs(dx) * cfg.maxDiagRatio)) {
-              g.disqualified = true; clearThumbTouch(); cancelPendingTap(); return;
-            }
-            if (Math.abs(dx) < Math.max(6, slop * 0.7)) return;
-          } else {
-            if (Math.abs(dy) > Math.abs(dx) * 0.72 || (now - g.t > 550) || String(global.getSelection()).trim()) {
-              g.disqualified = true; return;
-            }
-            if (Math.abs(dx) < slop) return;
+          // Step 4: Classify horizontal vs vertical intent (forgiving diagonal arcs, reject predominantly vertical)
+          if (Math.abs(dy) > Math.max(15, Math.abs(dx) * cfg.maxDiagRatio)) {
+            g.disqualified = true; clearThumbTouch(); cancelPendingTap(); return;
           }
+          if (Math.abs(dx) < Math.max(6, slop * 0.68)) return;
+          if (String(global.getSelection()).trim()) { g.disqualified = true; clearThumbTouch(); return; }
 
-          // Step 5: Apply exact gesture map for the classified starting region
-          let dir = 0, travelDir = 0;
-          if (g.zone === 'right') {
-            if (dx > 0) { dir = 1; travelDir = 1; }
-            else { g.disqualified = true; clearThumbTouch(); return; } // No accidental PREVIOUS in right upper/middle
-          } else if (g.zone === 'bottom-right') {
-            if (dx > 0) { dir = 1; travelDir = 1; }
-            else { dir = -1; travelDir = -1; }
-          } else if (g.zone === 'left') {
-            dir = -1; // Left side is dedicated PREVIOUS-only (L->R and R->L both go PREVIOUS)
-            travelDir = dx >= 0 ? 1 : -1;
-          } else {
-            if (g.fx >= 0.5 && dx < 0) { dir = 1; travelDir = -1; }
-            else if (g.fx < 0.5 && dx > 0) { dir = -1; travelDir = 1; }
-            else { g.disqualified = true; return; }
-          }
+          // Step 5: Identical two-way rule on both pages: Left->Right = NEXT (+1), Right->Left = PREVIOUS (-1)
+          const dir = dx > 0 ? 1 : -1;
+          const travelDir = dir;
 
           cancelPendingTap();
           lastBottomTap = null;
-          // Capture pointer on live spread BEFORE turner.begin() repaints/detaches child DOM nodes!
+          // Capture pointer on live spread BEFORE turner.begin() builds/renders overlays!
           try { spread.setPointerCapture(e.pointerId); } catch (_) {}
-          if (!turner.begin(dir, g.y)) {
+          if (!turner.begin(dir, g.y, false, g.x)) {
             try { if (spread.hasPointerCapture?.(e.pointerId)) spread.releasePointerCapture(e.pointerId); } catch (_) {}
             g.disqualified = true; clearThumbTouch(); return;
           }
@@ -1403,7 +1383,7 @@
         g.endTravel = travel;
         g.maxTravel = Math.max(g.maxTravel, travel);
         e.preventDefault();
-        turner.drag(dx, g.travelDir);
+        turner.drag(dx, g.travelDir, undefined, dy);
       };
 
       const end = (e, cancelled) => {
@@ -1438,10 +1418,10 @@
           const endTravel = cancelled ? cur.endTravel : ((e.clientX - cur.x) * cur.travelDir);
           const stale = now - cur.lt > 140;
           const v = stale ? 0 : cur.v * cur.travelDir;
-          const minDist = cur.zone === 'body' ? Math.max(46, cfg.minDist * 1.4) : cfg.minDist * cfg.strength;
-          const minVel = (cur.zone === 'body' ? 0.34 : 0.21) * cfg.strength;
-          const minProg = (cur.zone === 'body' ? 0.20 : 0.13) * cfg.strength;
-          // Distinguishes pull-back cancellations from valid shorter thumb swipes
+          const minDist = cfg.minDist;
+          const minVel = cfg.minVel;
+          const minProg = 0.14 * cfg.guard;
+          // Distinguishes intentional pull-back cancellations from valid short deliberate swipes
           const pulledBack = cur.maxTravel >= 54 && endTravel < Math.min(minDist * 0.9, cur.maxTravel * 0.42);
           const distOrVelCommit = (v > minVel && endTravel >= 16) || ((endTravel >= minDist || turner.progress > minProg) && v > -0.25);
           const allowOnCancel = cancelled && endTravel >= minDist * 1.25 && v > -0.1;
@@ -1681,11 +1661,6 @@
         S.subscribe(g => {
           A.onSettings?.(g);
           doc.documentElement.setAttribute('data-sv-paper', g.paperTone || 'ivory');
-          const sh = shellEl();
-          if (sh) {
-            sh.style.setProperty('--sv-g-left-w', Math.max(8, Math.min(34, Number(g.gestureLeftWidthPct) || 20)) + '%');
-            sh.style.setProperty('--sv-g-right-w', Math.max(8, Math.min(34, Number(g.gestureRightWidthPct) || 20)) + '%');
-          }
           if (Math.abs((g.pageZoom || 1) - pageZoom) > 0.015) applyPageZoomDom(g.pageZoom || 1, panX, panY, false);
           const want = prefs().readingMode;
           if ((want === 'book') !== isBook) setMode(want); else schedule();
@@ -1707,6 +1682,7 @@
       box: () => L && L.box,
       anchor: () => ({ ...loadAnchor() }),
       spread: () => curSpread,
+      turnOrigin: () => turner.origin,
       gestureConfig: () => { const sp = $('bookSpread'); return sp ? resolveGestureCfg(sp.getBoundingClientRect()) : null; },
       goToAnchor: (k, o) => { finishLayoutNow(); setAnchor(k, o); goToPage(Math.max(0, pageOfAnchor(allPages(), anchor))); setAnchor(k, o); },
       blocks: () => { buildContentModel(); return chapters.flatMap(c => c.blocks.map(b => ({ k: b.key, c: b.c, type: b.type, n: unitCount(b), len: b.el.textContent.length }))); },

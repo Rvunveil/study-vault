@@ -761,30 +761,20 @@ body.book-mode-active [data-sv-topbar] .brand-sub, body.book-mode-active [data-s
 .sv-reader .book-edge-prev { left: 0; }
 .sv-reader .book-edge-next { right: 0; }
 
-/* Left & Right-hand ergonomic thumb gesture zones + bottom-right corner cue:
-   Right side L->R = Next; Bottom-Right R->L = Prev; Left side = Prev only */
+/* Subtle outer-edge touch affordance (functional gesture zones cover broad page halves via coordinates) */
 .sv-reader .book-thumb-zone {
-  position: absolute; top: 4%; bottom: 4%; width: var(--sv-g-zone-w, clamp(54px, 20%, 240px)); z-index: 14;
+  position: absolute; top: 4%; bottom: 4%; width: clamp(32px, 3.2vw, 48px); z-index: 14;
   display: flex; align-items: center; pointer-events: none;
   background: transparent; user-select: none; -webkit-user-select: none;
 }
-.sv-reader .book-thumb-right { right: 0; width: var(--sv-g-right-w, clamp(54px, 20%, 240px)); justify-content: flex-end; padding-right: 6px; }
-.sv-reader .book-thumb-left  { left: 0;  width: var(--sv-g-left-w,  clamp(54px, 20%, 240px)); justify-content: flex-start; padding-left: 6px; }
+.sv-reader .book-thumb-right { right: 0; justify-content: flex-end; padding-right: 6px; }
+.sv-reader .book-thumb-left  { left: 0;  justify-content: flex-start; padding-left: 6px; }
 .sv-reader .book-thumb-grip {
   width: 4px; height: 54px; border-radius: 999px; background: rgba(150, 128, 88, 0.2);
   transition: background-color .16s ease, transform .16s ease; pointer-events: none;
 }
 .sv-reader .book-thumb-zone.is-touching .book-thumb-grip,
 .sv-reader .book-thumb-zone:hover .book-thumb-grip { background: rgba(196, 164, 106, 0.72); transform: scaleX(1.35); }
-.sv-reader .book-thumb-br-cue {
-  position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px;
-  border-right: 2.5px solid rgba(150, 128, 88, 0.28); border-bottom: 2.5px solid rgba(150, 128, 88, 0.28);
-  border-bottom-right-radius: 8px; pointer-events: none; opacity: 0.75;
-  transition: border-color .16s ease, transform .16s ease, opacity .16s ease;
-}
-.sv-reader .book-thumb-right.is-corner-touching .book-thumb-br-cue {
-  border-color: rgba(196, 164, 106, 0.9); transform: scale(1.14); opacity: 1;
-}
 html:has(body.book-mode-active), body.book-mode-active { overscroll-behavior-x: contain; }
 .book-reader-shell, .book-spread { touch-action: pinch-zoom; overscroll-behavior-x: contain; }
 .book-reader-shell.is-page-zoomed .book-spread { touch-action: none; }
@@ -874,6 +864,7 @@ html[data-theme="evening"] :is(.svt-face, .svt-reveal, .svt-spread-pack) { backg
 
 /* Composite directional shading scrims animated solely via opacity */
 .svt-face-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity; z-index: 6; }
+.svt-grab-sheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity; z-index: 5; }
 .svt-leaf.svt-fwd .svt-front .svt-face-shade { background: linear-gradient(90deg, rgba(24,18,10,.06), rgba(24,18,10,.20)); }
 .svt-leaf.svt-fwd .svt-rear .svt-face-shade  { background: linear-gradient(270deg, rgba(24,18,10,.05), rgba(24,18,10,.20)); }
 .svt-leaf.svt-bwd .svt-front .svt-face-shade { background: linear-gradient(270deg, rgba(24,18,10,.06), rgba(24,18,10,.20)); }
