@@ -761,23 +761,32 @@ body.book-mode-active [data-sv-topbar] .brand-sub, body.book-mode-active [data-s
 .sv-reader .book-edge-prev { left: 0; }
 .sv-reader .book-edge-next { right: 0; }
 
-/* Left & Right-hand ergonomic thumb gesture zones:
-   Right zone: L->R = Next, R->L = Prev, Tap = Next
-   Left  zone: R->L = Next, L->R = Prev, Tap = Prev */
+/* Left & Right-hand ergonomic thumb gesture zones + bottom-right corner cue:
+   Right side L->R = Next; Bottom-Right R->L = Prev; Left side = Prev only */
 .sv-reader .book-thumb-zone {
-  position: absolute; top: 6%; bottom: 6%; width: clamp(46px, 5.2vw, 64px); z-index: 14;
+  position: absolute; top: 4%; bottom: 4%; width: var(--sv-g-zone-w, clamp(54px, 20%, 240px)); z-index: 14;
   display: flex; align-items: center; pointer-events: none;
   background: transparent; user-select: none; -webkit-user-select: none;
 }
-.sv-reader .book-thumb-right { right: 0; justify-content: flex-end; padding-right: 4px; }
-.sv-reader .book-thumb-left  { left: 0;  justify-content: flex-start; padding-left: 4px; }
+.sv-reader .book-thumb-right { right: 0; width: var(--sv-g-right-w, clamp(54px, 20%, 240px)); justify-content: flex-end; padding-right: 6px; }
+.sv-reader .book-thumb-left  { left: 0;  width: var(--sv-g-left-w,  clamp(54px, 20%, 240px)); justify-content: flex-start; padding-left: 6px; }
 .sv-reader .book-thumb-grip {
-  width: 4px; height: 52px; border-radius: 999px; background: rgba(150, 128, 88, 0.22);
-  transition: background-color .18s ease, transform .18s ease; pointer-events: none;
+  width: 4px; height: 54px; border-radius: 999px; background: rgba(150, 128, 88, 0.2);
+  transition: background-color .16s ease, transform .16s ease; pointer-events: none;
 }
 .sv-reader .book-thumb-zone.is-touching .book-thumb-grip,
 .sv-reader .book-thumb-zone:hover .book-thumb-grip { background: rgba(196, 164, 106, 0.72); transform: scaleX(1.35); }
-.book-reader-shell, .book-spread { touch-action: pan-y; }
+.sv-reader .book-thumb-br-cue {
+  position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px;
+  border-right: 2.5px solid rgba(150, 128, 88, 0.28); border-bottom: 2.5px solid rgba(150, 128, 88, 0.28);
+  border-bottom-right-radius: 8px; pointer-events: none; opacity: 0.75;
+  transition: border-color .16s ease, transform .16s ease, opacity .16s ease;
+}
+.sv-reader .book-thumb-right.is-corner-touching .book-thumb-br-cue {
+  border-color: rgba(196, 164, 106, 0.9); transform: scale(1.14); opacity: 1;
+}
+html:has(body.book-mode-active), body.book-mode-active { overscroll-behavior-x: contain; }
+.book-reader-shell, .book-spread { touch-action: pinch-zoom; overscroll-behavior-x: contain; }
 .book-reader-shell.is-page-zoomed .book-spread { touch-action: none; }
 
 body.bk-immersive .sv-reader { top: 0 !important; z-index: 500; }
@@ -787,7 +796,7 @@ body.bk-immersive .bk-exit { display: block; position: absolute; bottom: 4px; le
 
 /* ---------- page box: identical for the measuring host and the visible page ---------- */
 .book-page-flow { display: flow-root; overflow: hidden; padding-right: 0; overflow-wrap: break-word; }
-.book-page-flow.bk-scrollable { overflow-y: auto; }
+.book-page-flow.bk-scrollable { overflow-y: auto; touch-action: pan-y pinch-zoom; }
 .sv-reader .book-page-flow.chapter-body, .sv-reader .book-page-flow.chapter-article,
 .book-proof-print-root .book-page-flow.chapter-body, .book-proof-print-root .book-page-flow.chapter-article { margin: 0; padding: 0; max-width: none; width: auto; background: transparent; border: 0; box-shadow: none; border-radius: 0; }
 .book-page-flow.bk-measure { position: absolute !important; left: 0; top: 0; flex: none; height: auto !important; min-height: 0; visibility: hidden; pointer-events: none; z-index: -1; contain: layout style; }
@@ -831,10 +840,10 @@ html:not([data-sv-subject="cost-management"]) .book-page-flow .journal-cover { m
 .book-page-right .book-running-head > span:last-child { margin-left: auto; }
 .book-running-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
 
-html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: #FFFFFF; }
-html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
-html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-spread-pack) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
-html[data-theme="evening"] :is(.svt-face, .svt-spread-pack) { background: var(--cream); }
+html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-reveal, .svt-spread-pack) { background: #FFFFFF; }
+html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-reveal, .svt-spread-pack) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
+html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-reveal, .svt-spread-pack) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
+html[data-theme="evening"] :is(.svt-face, .svt-reveal, .svt-spread-pack) { background: var(--cream); }
 
 .bk-busy { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; background: rgba(23,25,30,.86); color: #F5F0E6; font: 600 12.5px Inter, sans-serif; padding: 8px 14px; border-radius: 999px; }
 
@@ -887,6 +896,11 @@ html[data-theme="evening"] .svt-shade { filter: brightness(.7); }
 .svt-leaf.svt-bwd .svt-front .svt-edge-shadow { left: 0; background: linear-gradient(90deg, rgba(24,18,10,.12), transparent); }
 
 /* Single-page portrait glide & Slide preference */
+.svt-reveal { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 1; display: flex; overflow: hidden; background: var(--cream); contain: layout style paint; }
+.svt-reveal > .book-page-slot { width: 100%; height: 100%; box-sizing: border-box; display: flex !important; }
+.svt-leaf.svt-fwd .svt-reveal { left: 50%; }
+.svt-leaf.svt-bwd .svt-reveal { left: 0; }
+.svt-under { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
 .svt-sheet-flap { inset: 0; overflow: visible; z-index: 4; }
 .svt-spread-pack { width: 100%; height: 100%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--cream); contain: layout style paint; }
 .svt-spread-pack > .book-page-slot { height: 100%; box-sizing: border-box; display: flex !important; }

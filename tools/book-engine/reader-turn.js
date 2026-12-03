@@ -58,13 +58,12 @@
 
       if (mode === 'leaf') {
         const lifted = st.lifted, stay = 1 - lifted;
-        // Grab outgoing front page, build incoming back page on stay temporarily, then leave from/target aligned underneath.
+        // Build outgoing & incoming snapshots cleanly without touching live slot DOM during drag.
         const frontSnap = host.snapshot(lifted);
-        host.paint(stay, target);
-        const backSnap = host.snapshot(stay);
-        host.paint(stay, from);
-        host.paint(lifted, target);
+        const revealSnap = host.buildSlot(lifted, target);
+        const backSnap = host.buildSlot(stay, target);
 
+        const revealLayer = div('svt-reveal', revealSnap);
         const revealShade = div('svt-shade svt-cast-reveal');
         const landShade = div('svt-shade svt-cast-land');
         const flap = div('svt-flap');
@@ -79,7 +78,7 @@
         rearFace.append(rearDim, rearEdge);
 
         flap.append(frontFace, rearFace);
-        wrap.append(revealShade, landShade, flap);
+        wrap.append(revealLayer, revealShade, landShade, flap);
 
         st.flap = flap;
         st.revealShade = revealShade;
@@ -89,22 +88,20 @@
         st.frontEdge = frontEdge;
         st.rearEdge = rearEdge;
       } else {
-        // Apple Books sheet glide / slide: forward drags/slides top page left to uncover target; backward glides target in from left.
+        // Apple Books sheet glide / slide: keep live slots intact under .svt until turn commits.
         let movingContent;
         if (dir > 0) {
           movingContent = div('svt-spread-pack');
           movingContent.appendChild(host.snapshot(0));
           if (n === 2) movingContent.appendChild(host.snapshot(1));
-          host.paint(0, target);
-          if (n === 2) host.paint(1, target);
+          const underContent = div('svt-spread-pack');
+          underContent.appendChild(host.buildSlot(0, target));
+          if (n === 2) underContent.appendChild(host.buildSlot(1, target));
+          wrap.appendChild(div('svt-under', underContent));
         } else {
-          host.paint(0, target);
-          if (n === 2) host.paint(1, target);
           movingContent = div('svt-spread-pack');
-          movingContent.appendChild(host.snapshot(0));
-          if (n === 2) movingContent.appendChild(host.snapshot(1));
-          host.paint(0, from);
-          if (n === 2) host.paint(1, from);
+          movingContent.appendChild(host.buildSlot(0, target));
+          if (n === 2) movingContent.appendChild(host.buildSlot(1, target));
         }
 
         const veil = div('svt-veil');
@@ -119,6 +116,7 @@
       }
 
       spread.appendChild(wrap);
+      host.fitWrap?.(wrap);
       draw(0);
       return st;
     }
@@ -178,21 +176,7 @@
 
     function finishDom(s0, commit) {
       host.setSpread(commit ? s0.target : s0.from);
-      if (s0.mode === 'leaf') {
-        if (commit) {
-          host.paint(1 - s0.lifted, s0.target);
-          if (host.chrome) host.chrome();
-          else host.render();
-        } else {
-          host.paint(s0.lifted, s0.from);
-        }
-      } else if (s0.mode !== 'none') {
-        if (commit ? s0.dir < 0 : s0.dir > 0) host.render();
-        else if (host.chrome) host.chrome();
-        else host.render();
-      } else {
-        host.render();
-      }
+      if (commit) host.render();
       s0.wrap?.remove();
     }
 

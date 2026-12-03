@@ -38,6 +38,36 @@
     }
   };
 
+  const GESTURE_PRESETS = Object.freeze({
+    easy: {
+      gestureLeftWidthPct: 20,
+      gestureRightWidthPct: 20,
+      gestureBrAreaPct: 30,
+      gestureDblTapMs: 320,
+      gestureSwipeSens: 1.0,
+      gestureMinDistPx: 28,
+      gestureStrengthPct: 85
+    },
+    balanced: {
+      gestureLeftWidthPct: 15,
+      gestureRightWidthPct: 15,
+      gestureBrAreaPct: 24,
+      gestureDblTapMs: 280,
+      gestureSwipeSens: 0.85,
+      gestureMinDistPx: 36,
+      gestureStrengthPct: 100
+    },
+    precise: {
+      gestureLeftWidthPct: 11,
+      gestureRightWidthPct: 11,
+      gestureBrAreaPct: 20,
+      gestureDblTapMs: 240,
+      gestureSwipeSens: 0.7,
+      gestureMinDistPx: 48,
+      gestureStrengthPct: 120
+    }
+  });
+
   const DEFAULTS = Object.freeze({
     schemaVersion: 1,
     // 1. Typography & Handwriting
@@ -70,6 +100,15 @@
     showBookFooters: true,
     pageAnim: '3d',
     pageZoom: 1.0,
+    // 2b. Touch & Gesture Navigation (Easy / Thumb-Friendly default)
+    gesturePreset: 'easy', // easy | balanced | precise | custom
+    gestureLeftWidthPct: 20,
+    gestureRightWidthPct: 20,
+    gestureBrAreaPct: 30,
+    gestureDblTapMs: 320,
+    gestureSwipeSens: 1.0,
+    gestureMinDistPx: 28,
+    gestureStrengthPct: 85,
     // 3. Images, Formulas, Tables & Learning Components
     imgSizePreset: 'medium', // compact | medium | large | custom
     imgMaxHeightPct: 100,
@@ -150,6 +189,14 @@
       showBookFooters: p.showBookFooters !== false,
       pageAnim: p.pageAnim === 'slide' ? 'slide' : '3d',
       pageZoom: Number(clamp(p.pageZoom, 0.75, 2.5, d.pageZoom).toFixed(2)),
+      gesturePreset: ['easy', 'balanced', 'precise', 'custom'].includes(p.gesturePreset) ? p.gesturePreset : d.gesturePreset,
+      gestureLeftWidthPct: Math.round(clamp(p.gestureLeftWidthPct, 8, 34, d.gestureLeftWidthPct)),
+      gestureRightWidthPct: Math.round(clamp(p.gestureRightWidthPct, 8, 34, d.gestureRightWidthPct)),
+      gestureBrAreaPct: Math.round(clamp(p.gestureBrAreaPct, 16, 42, d.gestureBrAreaPct)),
+      gestureDblTapMs: Math.round(clamp(p.gestureDblTapMs, 200, 480, d.gestureDblTapMs)),
+      gestureSwipeSens: Number(clamp(p.gestureSwipeSens, 0.6, 1.4, d.gestureSwipeSens).toFixed(2)),
+      gestureMinDistPx: Math.round(clamp(p.gestureMinDistPx, 18, 64, d.gestureMinDistPx)),
+      gestureStrengthPct: Math.round(clamp(p.gestureStrengthPct, 70, 130, d.gestureStrengthPct)),
       paperTone: ['white', 'sepia', 'sage'].includes(p.paperTone) ? p.paperTone : 'ivory',
       imgSizePreset,
       imgMaxHeightPct: Math.round(clamp(p.imgMaxHeightPct, 65, 135, d.imgMaxHeightPct)),
@@ -361,6 +408,7 @@
   global.StudyVaultSettings = {
     GLOBAL_KEY,
     DEFAULTS,
+    GESTURE_PRESETS,
     HW_FONT_STACKS,
     get,
     update,

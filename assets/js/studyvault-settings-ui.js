@@ -140,6 +140,21 @@
               ${sliderRow('sectionSpacing', 'Section & Heading Gap', 0.7, 1.4, 0.05, 'x')}
               ${segRow('showBookHeaders', 'Running Book Headers', [['true', 'Shown'], ['false', 'Hidden']], '')}
               ${segRow('showBookFooters', 'Running Page Numbers', [['true', 'Shown'], ['false', 'Hidden']], '')}
+              <div class="sv-s-card full" style="margin-top:4px;">
+                <div class="sv-s-row" style="margin-bottom:2px;">
+                  <span class="sv-s-lbl">One-Handed Touch &amp; Gesture Navigation</span>
+                  <span style="font-size:11px;font-weight:700;color:#7041A6;">Global Book Mode Controls</span>
+                </div>
+                <div class="sv-s-hint">Right side L→R goes Next · Bottom-right corner R→L or bottom double-tap goes Previous · Left side swipes always go Previous.</div>
+              </div>
+              ${segRow('gesturePreset', 'Gesture Sensitivity Preset', [['easy', 'Easy / Thumb-Friendly ★'], ['balanced', 'Balanced'], ['precise', 'Precise']], 'Easy / Thumb-Friendly is recommended for effortless one-handed Samsung tablet reading.', true)}
+              ${sliderRow('gestureLeftWidthPct', 'Left-Side Zone Width (Previous Only)', 8, 34, 1, '%')}
+              ${sliderRow('gestureRightWidthPct', 'Right-Side Zone Width (Main Thumb)', 8, 34, 1, '%')}
+              ${sliderRow('gestureBrAreaPct', 'Bottom-Right Previous Corner Area', 16, 42, 2, '%')}
+              ${sliderRow('gestureDblTapMs', 'Bottom-Edge Double-Tap Window', 200, 480, 20, 'ms')}
+              ${sliderRow('gestureSwipeSens', 'Swipe Sensitivity &amp; Angle', 0.6, 1.4, 0.05, 'x')}
+              ${sliderRow('gestureMinDistPx', 'Minimum Swipe Distance', 18, 64, 2, 'px')}
+              ${sliderRow('gestureStrengthPct', 'Gesture Activation Strength', 70, 130, 5, '%')}
             </div>
           </div>
 
@@ -220,6 +235,7 @@
         const val = Number(inp.value);
         const patch = { [key]: val };
         if (key === 'imgMaxHeightPct') patch.imgSizePreset = 'custom';
+        if (key.startsWith('gesture')) patch.gesturePreset = 'custom';
         S.update(patch);
       });
     });
@@ -230,9 +246,11 @@
         let val = btn.dataset.svChoice;
         if (val === 'true') val = true;
         else if (val === 'false') val = false;
-        const patch = { [key]: val };
+        let patch = { [key]: val };
         if (key === 'imgSizePreset') {
           patch.imgMaxHeightPct = val === 'compact' ? 80 : (val === 'large' ? 122 : 100);
+        } else if (key === 'gesturePreset' && S.GESTURE_PRESETS && S.GESTURE_PRESETS[val]) {
+          patch = { ...S.GESTURE_PRESETS[val], gesturePreset: val };
         }
         S.update(patch);
       });

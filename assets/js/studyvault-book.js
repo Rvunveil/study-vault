@@ -1276,13 +1276,12 @@
 
       if (mode === 'leaf') {
         const lifted = st.lifted, stay = 1 - lifted;
-        // Grab outgoing front page, build incoming back page on stay temporarily, then leave from/target aligned underneath.
+        // Build outgoing & incoming snapshots cleanly without touching live slot DOM during drag.
         const frontSnap = host.snapshot(lifted);
-        host.paint(stay, target);
-        const backSnap = host.snapshot(stay);
-        host.paint(stay, from);
-        host.paint(lifted, target);
+        const revealSnap = host.buildSlot(lifted, target);
+        const backSnap = host.buildSlot(stay, target);
 
+        const revealLayer = div('svt-reveal', revealSnap);
         const revealShade = div('svt-shade svt-cast-reveal');
         const landShade = div('svt-shade svt-cast-land');
         const flap = div('svt-flap');
@@ -1297,7 +1296,7 @@
         rearFace.append(rearDim, rearEdge);
 
         flap.append(frontFace, rearFace);
-        wrap.append(revealShade, landShade, flap);
+        wrap.append(revealLayer, revealShade, landShade, flap);
 
         st.flap = flap;
         st.revealShade = revealShade;
@@ -1307,22 +1306,20 @@
         st.frontEdge = frontEdge;
         st.rearEdge = rearEdge;
       } else {
-        // Apple Books sheet glide / slide: forward drags/slides top page left to uncover target; backward glides target in from left.
+        // Apple Books sheet glide / slide: keep live slots intact under .svt until turn commits.
         let movingContent;
         if (dir > 0) {
           movingContent = div('svt-spread-pack');
           movingContent.appendChild(host.snapshot(0));
           if (n === 2) movingContent.appendChild(host.snapshot(1));
-          host.paint(0, target);
-          if (n === 2) host.paint(1, target);
+          const underContent = div('svt-spread-pack');
+          underContent.appendChild(host.buildSlot(0, target));
+          if (n === 2) underContent.appendChild(host.buildSlot(1, target));
+          wrap.appendChild(div('svt-under', underContent));
         } else {
-          host.paint(0, target);
-          if (n === 2) host.paint(1, target);
           movingContent = div('svt-spread-pack');
-          movingContent.appendChild(host.snapshot(0));
-          if (n === 2) movingContent.appendChild(host.snapshot(1));
-          host.paint(0, from);
-          if (n === 2) host.paint(1, from);
+          movingContent.appendChild(host.buildSlot(0, target));
+          if (n === 2) movingContent.appendChild(host.buildSlot(1, target));
         }
 
         const veil = div('svt-veil');
@@ -1337,6 +1334,7 @@
       }
 
       spread.appendChild(wrap);
+      host.fitWrap?.(wrap);
       draw(0);
       return st;
     }
@@ -1396,21 +1394,7 @@
 
     function finishDom(s0, commit) {
       host.setSpread(commit ? s0.target : s0.from);
-      if (s0.mode === 'leaf') {
-        if (commit) {
-          host.paint(1 - s0.lifted, s0.target);
-          if (host.chrome) host.chrome();
-          else host.render();
-        } else {
-          host.paint(s0.lifted, s0.from);
-        }
-      } else if (s0.mode !== 'none') {
-        if (commit ? s0.dir < 0 : s0.dir > 0) host.render();
-        else if (host.chrome) host.chrome();
-        else host.render();
-      } else {
-        host.render();
-      }
+      if (commit) host.render();
       s0.wrap?.remove();
     }
 
@@ -1698,9 +1682,9 @@
             <div class="book-reader-shell" id="bookReaderShell" data-layout="double" aria-label="Book reading mode">
               <div class="book-binding"><div class="book-spread" id="bookSpread">
                 <button type="button" class="book-edge-zone book-edge-prev" aria-label="Previous page"></button>
-                <div class="book-thumb-zone book-thumb-left" id="bookThumbZoneLeft" role="button" tabindex="0" aria-label="Left-hand thumb page turn zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
+                <div class="book-thumb-zone book-thumb-left" id="bookThumbZoneLeft" role="button" tabindex="0" aria-label="Left-hand previous page gesture zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
                 ${slot('Left', 'left')}${slot('Right', 'right')}
-                <div class="book-thumb-zone book-thumb-right" id="bookThumbZone" role="button" tabindex="0" aria-label="Right-hand thumb page turn zone"><span class="book-thumb-grip" aria-hidden="true"></span></div>
+                <div class="book-thumb-zone book-thumb-right" id="bookThumbZone" role="button" tabindex="0" aria-label="Right-hand page turn gesture zone"><span class="book-thumb-grip" aria-hidden="true"></span><span class="book-thumb-br-cue" aria-hidden="true"></span></div>
                 <button type="button" class="book-edge-zone book-edge-next" aria-label="Next page"></button>
               </div></div>
             </div>
@@ -1719,8 +1703,8 @@
       doc.body.appendChild(root);
       if (!$('bookProofPrintRoot')) { const pr = doc.createElement('div'); pr.className = 'book-proof-print-root'; pr.id = 'bookProofPrintRoot'; pr.setAttribute('aria-hidden', 'true'); doc.body.appendChild(pr); }
       if (!$('bookProofDynamicPageRule')) { const st = doc.createElement('style'); st.id = 'bookProofDynamicPageRule'; doc.head.appendChild(st); }
-      root.querySelector('.book-edge-prev').addEventListener('click', () => { if (performance.now() < swallowUntil) return; turnPage(-1); });
-      root.querySelector('.book-edge-next').addEventListener('click', () => { if (performance.now() < swallowUntil) return; turnPage(1); });
+      root.querySelector('.book-edge-prev').addEventListener('click', () => { if (performance.now() < swallowUntil || performance.now() < edgeSwallowUntil) return; turnPage(-1); });
+      root.querySelector('.book-edge-next').addEventListener('click', () => { if (performance.now() < swallowUntil || performance.now() < edgeSwallowUntil) return; turnPage(1); });
       $('btnBookPrev').addEventListener('click', () => turnPage(-1));
       $('btnBookNext').addEventListener('click', () => turnPage(1));
       $('svZoomOutBtn').addEventListener('click', () => setPageZoom(pageZoom - 0.15, undefined, undefined, true));
@@ -1767,6 +1751,8 @@
       shell.style.setProperty('--bk-max-w', Math.min(natural, curLayout === 'double' ? Math.max(userMax, 700) : Math.min(userMax, 900)) + 'px');
       shell.style.setProperty('--bk-gutter-pad', Math.max(-8, ((p.gutterWidth ?? 26) - 26) / 2) + 'px');
       shell.style.setProperty('--bk-edge-w', Math.max(20, Math.min(46, (p.marginOuter || 24) - 1)) + 'px');
+      shell.style.setProperty('--sv-g-left-w', Math.max(8, Math.min(34, Number(p.gestureLeftWidthPct) || 20)) + '%');
+      shell.style.setProperty('--sv-g-right-w', Math.max(8, Math.min(34, Number(p.gestureRightWidthPct) || 20)) + '%');
     }
 
     function clampPan(z, x, y) {
@@ -2380,6 +2366,24 @@
       maxSpread: () => Math.max(0, Math.ceil(allPages().length / perSpread()) - 1),
       spreadEl: () => $('bookSpread'), animStyle: () => prefs().pageAnim,
       paint: (side, spread) => paintSide(side, allPages(), spread * perSpread() + side),
+      buildSlot: (side, spread) => {
+        const idx = spread * perSpread() + side, pages = allPages(), page = pages[idx] || null;
+        const [a, b] = headText(page, side), n = side === 0 ? 'Left' : 'Right';
+        const clone = slotRefs(side).slot.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.querySelectorAll('[id]').forEach(el => { if (!el.closest('svg')) el.removeAttribute('id'); });
+        const spans = clone.querySelectorAll('.book-running-head span');
+        if (spans[0]) spans[0].textContent = a;
+        if (spans[1]) spans[1].textContent = b;
+        const fspan = clone.querySelector('.book-running-foot span');
+        if (fspan) fspan.textContent = page ? String(idx + 1).padStart(2, '0') : '';
+        const fl = clone.querySelector('.book-page-flow');
+        if (fl) fillFlow(fl, page, L.box);
+        clone.dataset.page = page ? String(idx + 1) : '';
+        clone.dataset.svSlot = n;
+        return clone;
+      },
+      fitWrap: wrap => wrap.querySelectorAll('.book-page-flow').forEach(fl => Array.from(fl.children).forEach(fitWidths)),
       snapshot: (side) => {
         const c = slotRefs(side).slot.cloneNode(true);
         c.removeAttribute('id');
@@ -2537,7 +2541,7 @@
       return o ? { key: b.key, el: o } : null;
     }
 
-    let swallowUntil = 0, pendingFocus = null;
+    let swallowUntil = 0, edgeSwallowUntil = 0, pendingFocus = null;
     const CONTROLS = 'button, [role=button], summary, input, select, textarea, label, [onclick], [data-sv-click]';
 
     function onActivate(ev) {
@@ -2580,6 +2584,40 @@
       twin.el.dispatchEvent(new Event(ev.type, { bubbles: true }));
     }
 
+    function resolveGestureCfg(r) {
+      const p = prefs();
+      const leftPct = Math.max(8, Math.min(34, Number(p.gestureLeftWidthPct) || 20));
+      const rightPct = Math.max(8, Math.min(34, Number(p.gestureRightWidthPct) || 20));
+      const brPct = Math.max(16, Math.min(42, Number(p.gestureBrAreaPct) || 30));
+      const leftZoneW = Math.min(r.width * 0.38, Math.max(64, r.width * (leftPct / 100)));
+      const rightZoneW = Math.min(r.width * 0.38, Math.max(64, r.width * (rightPct / 100)));
+      const brW = Math.min(r.width * 0.46, Math.max(rightZoneW, r.width * (brPct / 100)));
+      const brH = Math.min(r.height * 0.46, Math.max(112, r.height * (brPct / 100)));
+      const bottomTapH = Math.min(156, Math.max(64, r.height * 0.14));
+      const dblTapMs = Math.max(200, Math.min(480, Number(p.gestureDblTapMs) || 320));
+      const sens = Math.max(0.6, Math.min(1.4, Number(p.gestureSwipeSens) || 1.0));
+      const minDist = Math.max(18, Math.min(64, Number(p.gestureMinDistPx) || 28));
+      const strength = Math.max(0.7, Math.min(1.3, (Number(p.gestureStrengthPct) || 85) / 100));
+      const initSlop = Math.max(7, Math.min(16, Math.round(9 / sens)));
+      const maxDiagRatio = Math.max(0.55, Math.min(1.75, 1.35 * sens));
+      return {
+        leftZoneW, rightZoneW, brW, brH, bottomTapH,
+        dblTapMs, sens, minDist, strength, initSlop, maxDiagRatio,
+        preset: p.gesturePreset || 'easy'
+      };
+    }
+
+    function classifyGestureRegion(x, y, r, cfg) {
+      const dxL = x - r.left;
+      const dxR = r.right - x;
+      const dyB = r.bottom - y;
+      const inBottomEdge = dyB >= -10 && dyB <= cfg.bottomTapH;
+      if (dxL >= -12 && dxL <= cfg.leftZoneW) return { zone: 'left', inBottomEdge };
+      if (dxR >= -12 && dxR <= cfg.brW && dyB >= -10 && dyB <= cfg.brH) return { zone: 'bottom-right', inBottomEdge };
+      if (dxR >= -12 && dxR <= cfg.rightZoneW) return { zone: 'right', inBottomEdge };
+      return { zone: 'body', inBottomEdge };
+    }
+
     function bindInput() {
       const spread = $('bookSpread');
       const thumbRight = $('bookThumbZone');
@@ -2598,28 +2636,32 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turnPage(-1); }
       });
 
-      // Gesture priority:
+      // Strict interaction priority:
       // 1. Open Image Viewer / Menu -> ignore page gestures
-      // 2. S Pen over readable text -> highlighting & selection (never turned by finger swipe)
-      // 3. Whole-page 2-finger pinch-to-zoom & 1-finger pan while zoomed
-      // 4. Bidirectional left & right thumb zones + Book page edges
-      // 5. Ordinary reading, scrolling & text selection
-      let g = null, pinch = null;
+      // 2. S Pen text selection & instant highlighting
+      // 3. Interactive buttons, panels, quiz controls & links
+      // 4. Whole-page 2-finger pinch-to-zoom & 1-finger pan while zoomed
+      // 5. Intentional navigation gestures (Right L->R = Next, Bottom-Right R->L = Prev,
+      //    Left = Prev only, Bottom-Edge Double-Tap = Prev, Outer-Edge Single-Tap = Next/Prev)
+      // 6. Normal reading & vertical scrolling
+      let g = null, pinch = null, lastBottomTap = null, pendingTapTimer = null;
       const pts = new Map();
       const pinchMetrics = () => {
         const [a, b] = [...pts.values()];
         return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
       };
       const sideOf = x => { const r = spread.getBoundingClientRect(); return (x - r.left) / Math.max(1, r.width); };
-      const inRect = (el, x, y) => {
-        const r = el?.getBoundingClientRect();
-        return !!(r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
+      const clearThumbTouch = () => {
+        thumbRight?.classList.remove('is-touching', 'is-corner-touching');
+        thumbLeft?.classList.remove('is-touching');
       };
-      const clearThumbTouch = () => { thumbRight?.classList.remove('is-touching'); thumbLeft?.classList.remove('is-touching'); };
-      // The blank outer margins, outside the column of text.
+      // Blank outer margins outside the columns of readable text.
       const inMargin = x => {
         const l = $('bookLeftFlow').getBoundingClientRect(), r = (perSpread() === 2 ? $('bookRightFlow') : $('bookLeftFlow')).getBoundingClientRect();
         return x < l.left - 1 || x > r.right + 1;
+      };
+      const cancelPendingTap = () => {
+        if (pendingTapTimer) { clearTimeout(pendingTapTimer); pendingTapTimer = null; }
       };
 
       zoomVp.addEventListener('wheel', e => {
@@ -2630,26 +2672,32 @@
 
       spread.addEventListener('pointerdown', e => {
         if (!ready() || global.StudyVaultViewer?.isOpen() || global.StudyVaultViewer?.isMenuOpen?.()) return;
-        pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        const now = performance.now();
+        if (e.isPrimary) {
+          for (const [pid, pInfo] of pts) {
+            if (now - pInfo.t > 8000) pts.delete(pid);
+          }
+        }
+        pts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: now });
 
-        // 2-finger whole-page pinch-to-zoom takes priority cleanly (without cancelling Focus two-finger stationary hold)
+        // Priority 4: 2-finger whole-page pinch-to-zoom takes priority over swipes/taps
         if (pts.size === 2 && e.pointerType !== 'pen') {
+          cancelPendingTap();
+          lastBottomTap = null;
           if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; clearThumbTouch(); }
           const m = pinchMetrics();
           pinch = { startD: m.d, startZ: pageZoom, startPanX: panX, startPanY: panY, mx: m.x, my: m.y, active: false };
           return;
         }
         if (pts.size > 2 || !e.isPrimary || e.button > 0) {
-          if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; }
+          if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; clearThumbTouch(); }
           return;
         }
-        if (e.target.closest('button:not(.book-edge-zone), input, select, textarea, a, label, summary')) return;
+        // Priority 3: Interactive buttons, panels, quiz/memory controls & inline links
+        if (e.target.closest('button:not(.book-edge-zone), input, select, textarea, a:not(.toc-card), label, summary, [data-open-lab], [role=button]:not(.book-thumb-zone):not(.ai-visual-img-wrap)')) return;
         if (String(global.getSelection()).trim()) return;
 
-        const thumbSide = e.pointerType === 'pen' || (e.pointerType === 'mouse' && !inMargin(e.clientX)) ? 0
-          : (inRect(thumbRight, e.clientX, e.clientY) ? 1 : (inRect(thumbLeft, e.clientX, e.clientY) ? -1 : 0));
-        const inThumb = thumbSide !== 0;
-        // S Pen owns reading & highlighting unless explicitly in pure outer bezel outside text flow
+        // Priority 2: S Pen owns text selection & instant highlighting
         if (e.pointerType === 'pen') {
           if (global.StudyVaultHighlights?.isPenMode?.()) return;
           const hitEls = doc.elementsFromPoint ? doc.elementsFromPoint(e.clientX, e.clientY) : [e.target];
@@ -2657,25 +2705,61 @@
           if (!inMargin(e.clientX) && textHit && !e.target.closest('img, figure, hr')) return;
         }
 
-        // Whole-page panned single-finger drag takes priority over page swipes while zoomed in
-        if (pageZoom > 1.03 && !inThumb && !e.target.closest('.book-edge-zone')) {
+        // Priority 4b: 1-finger pan while page is zoomed in
+        if (pageZoom > 1.03 && !e.target.closest('.book-edge-zone') && !inMargin(e.clientX)) {
+          cancelPendingTap();
           g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, pan: true, ox: panX, oy: panY };
           return;
         }
 
-        const fx = sideOf(e.clientX), r = spread.getBoundingClientRect();
-        const edgePx = Math.max(44, r.width * 0.055);
-        const edge = inThumb || (e.pointerType === 'touch' ? (e.clientX - r.left < edgePx || r.right - e.clientX < edgePx) : inMargin(e.clientX));
-        if (e.pointerType === 'mouse' && !edge) return;
+        // Mouse only navigates from blank outer margins (never accidentally while dragging text)
+        if (e.pointerType === 'mouse' && !inMargin(e.clientX)) return;
+
+        const r = spread.getBoundingClientRect();
+        const cfg = resolveGestureCfg(r);
+        const reg = classifyGestureRegion(e.clientX, e.clientY, r, cfg);
+
+        // If Tap 2 is starting in the bottom double-tap zone, cancel any delayed single-tap immediately
+        if (lastBottomTap && reg.inBottomEdge && (now - lastBottomTap.t) <= cfg.dblTapMs && Math.hypot(e.clientX - lastBottomTap.x, e.clientY - lastBottomTap.y) <= 84) {
+          cancelPendingTap();
+        }
+
         if (turner.active) turner.cancel();
-        if (thumbSide > 0) thumbRight?.classList.add('is-touching');
-        else if (thumbSide < 0) thumbLeft?.classList.add('is-touching');
-        g = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, drag: false, edge, thumbSide, fx };
-        if (edge && e.pointerType !== 'touch') e.preventDefault();
+        if (e.pointerType === 'touch') {
+          if (reg.zone === 'left') thumbLeft?.classList.add('is-touching');
+          else if (reg.zone === 'bottom-right') thumbRight?.classList.add('is-touching', 'is-corner-touching');
+          else if (reg.zone === 'right') thumbRight?.classList.add('is-touching');
+        }
+
+        g = {
+          id: e.pointerId,
+          eType: e.pointerType,
+          x: e.clientX,
+          y: e.clientY,
+          t: now,
+          lx: e.clientX,
+          lt: now,
+          v: 0,
+          drag: false,
+          locked: false,
+          disqualified: false,
+          zone: reg.zone,
+          inBottomEdge: reg.inBottomEdge,
+          onImg: !!e.target.closest('img, figure img') || !!e.target.closest('a'),
+          fx: sideOf(e.clientX),
+          rect: r,
+          cfg,
+          maxTravel: 0,
+          endTravel: 0
+        };
+        if (reg.zone !== 'body' && e.pointerType !== 'touch') e.preventDefault();
       });
 
-      spread.addEventListener('pointermove', e => {
-        if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const onMove = e => {
+        if (pts.has(e.pointerId)) {
+          const prevPt = pts.get(e.pointerId);
+          pts.set(e.pointerId, { x: e.clientX, y: e.clientY, t: prevPt ? prevPt.t : performance.now() });
+        }
 
         if (pinch && pts.size >= 2) {
           const m = pinchMetrics();
@@ -2693,13 +2777,13 @@
           return;
         }
 
-        if (!g || e.pointerId !== g.id) return;
+        if (!g || e.pointerId !== g.id || g.disqualified) return;
         const dx = e.clientX - g.x, dy = e.clientY - g.y, now = performance.now();
 
         if (g.pan) {
           if (!g.drag && Math.hypot(dx, dy) >= 8) {
             g.drag = true;
-            try { spread.setPointerCapture(e.pointerId); } catch (x) {}
+            try { spread.setPointerCapture(e.pointerId); } catch (_) {}
           }
           if (g.drag) {
             e.preventDefault();
@@ -2709,32 +2793,69 @@
         }
 
         if (!g.drag) {
-          const slop = g.edge ? 8 : 18;
-          if (!g.edge && Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)) { g = null; clearThumbTouch(); return; }
-          if (Math.abs(dx) < slop || (!g.edge && Math.abs(dx) < Math.abs(dy) * 1.4)) return;
-          if (!g.edge && (now - g.t > 550 || String(global.getSelection()).trim())) { g = null; return; }
-          // Right thumb zone (thumbSide=+1): L->R (dx>0) = NEXT (+1), R->L (dx<0) = PREV (-1); travelDir = dir
-          // Left  thumb zone (thumbSide=-1): R->L (dx<0) = NEXT (+1), L->R (dx>0) = PREV (-1); travelDir = -dir
-          // Page body / outer margins (thumbSide=0): R->L (dx<0) = NEXT (+1), L->R (dx>0) = PREV (-1); travelDir = -dir
-          const dir = g.thumbSide > 0 ? (dx > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
-          const travelDir = g.thumbSide > 0 ? dir : -dir;
-          if (!g.thumbSide && perSpread() === 2 && (dir > 0 ? g.fx < 0.5 : g.fx > 0.5)) { g = null; return; }
-          if (!turner.begin(dir, g.y)) { g = null; clearThumbTouch(); return; }
-          g.drag = true; g.dir = dir; g.travelDir = travelDir;
-          try { spread.setPointerCapture(e.pointerId); } catch (x) {}
+          const cfg = g.cfg;
+          const isZone = g.zone !== 'body';
+          const slop = isZone ? cfg.initSlop : Math.max(16, cfg.initSlop * 1.75);
+          const diag = Math.hypot(dx, dy);
+          if (diag < slop) return;
+
+          // Step 4: Classify horizontal vs vertical movement cleanly (forgiving diagonal arcs in thumb zones)
+          if (isZone) {
+            if (Math.abs(dy) > Math.max(16, Math.abs(dx) * cfg.maxDiagRatio)) {
+              g.disqualified = true; clearThumbTouch(); cancelPendingTap(); return;
+            }
+            if (Math.abs(dx) < Math.max(6, slop * 0.7)) return;
+          } else {
+            if (Math.abs(dy) > Math.abs(dx) * 0.72 || (now - g.t > 550) || String(global.getSelection()).trim()) {
+              g.disqualified = true; return;
+            }
+            if (Math.abs(dx) < slop) return;
+          }
+
+          // Step 5: Apply exact gesture map for the classified starting region
+          let dir = 0, travelDir = 0;
+          if (g.zone === 'right') {
+            if (dx > 0) { dir = 1; travelDir = 1; }
+            else { g.disqualified = true; clearThumbTouch(); return; } // No accidental PREVIOUS in right upper/middle
+          } else if (g.zone === 'bottom-right') {
+            if (dx > 0) { dir = 1; travelDir = 1; }
+            else { dir = -1; travelDir = -1; }
+          } else if (g.zone === 'left') {
+            dir = -1; // Left side is dedicated PREVIOUS-only (L->R and R->L both go PREVIOUS)
+            travelDir = dx >= 0 ? 1 : -1;
+          } else {
+            if (g.fx >= 0.5 && dx < 0) { dir = 1; travelDir = -1; }
+            else if (g.fx < 0.5 && dx > 0) { dir = -1; travelDir = 1; }
+            else { g.disqualified = true; return; }
+          }
+
+          cancelPendingTap();
+          lastBottomTap = null;
+          // Capture pointer on live spread BEFORE turner.begin() repaints/detaches child DOM nodes!
+          try { spread.setPointerCapture(e.pointerId); } catch (_) {}
+          if (!turner.begin(dir, g.y)) {
+            try { if (spread.hasPointerCapture?.(e.pointerId)) spread.releasePointerCapture(e.pointerId); } catch (_) {}
+            g.disqualified = true; clearThumbTouch(); return;
+          }
+          g.drag = true;
+          g.locked = true;
+          g.dir = dir;
+          g.travelDir = travelDir;
           global.getSelection().removeAllRanges();
         }
+
         const dt = now - g.lt;
         if (dt >= 4) {
           const instV = (e.clientX - g.lx) / dt;
-          g.v = g.v * 0.45 + instV * 0.55;
+          g.v = g.v * 0.42 + instV * 0.58;
           g.lx = e.clientX; g.lt = now;
         }
+        const travel = dx * g.travelDir;
+        g.endTravel = travel;
+        g.maxTravel = Math.max(g.maxTravel, travel);
         e.preventDefault();
-        const r = spread.getBoundingClientRect();
-        const thumbSpan = g.thumbSide ? Math.min(220, (r.width / pageZoom) * 0.44) : undefined;
-        turner.drag(dx, g.travelDir, thumbSpan);
-      });
+        turner.drag(dx, g.travelDir);
+      };
 
       const end = (e, cancelled) => {
         pts.delete(e.pointerId);
@@ -2746,38 +2867,96 @@
           pinch = null;
         }
         if (!g || e.pointerId !== g.id) return;
+        const cur = g;
+        g = null;
         clearThumbTouch();
-        if (g.pan) {
-          if (g.drag) {
+
+        if (cur.pan) {
+          if (cur.drag) {
             swallowUntil = performance.now() + 260;
             applyPageZoomDom(pageZoom, panX, panY, true);
           }
-          g = null;
           return;
         }
-        if (g.drag) {
-          const stale = performance.now() - g.lt > 95;
-          const v = stale ? 0 : g.v * g.travelDir;
-          const minProg = g.thumbSide ? 0.16 : 0.2;
-          const minVel = g.thumbSide ? 0.28 : 0.35;
-          const commit = !cancelled && (v > minVel || (turner.progress > minProg && v > -0.22));
-          swallowUntil = performance.now() + 380;
+
+        const now = performance.now();
+        if (cur.disqualified) return;
+
+        // Step 6 & 7: Trigger at most one navigation action & lock out duplicates until end
+        if (cur.drag) {
+          lastBottomTap = null;
+          const cfg = cur.cfg;
+          const endTravel = cancelled ? cur.endTravel : ((e.clientX - cur.x) * cur.travelDir);
+          const stale = now - cur.lt > 140;
+          const v = stale ? 0 : cur.v * cur.travelDir;
+          const minDist = cur.zone === 'body' ? Math.max(46, cfg.minDist * 1.4) : cfg.minDist * cfg.strength;
+          const minVel = (cur.zone === 'body' ? 0.34 : 0.21) * cfg.strength;
+          const minProg = (cur.zone === 'body' ? 0.20 : 0.13) * cfg.strength;
+          // Distinguishes pull-back cancellations from valid shorter thumb swipes
+          const pulledBack = cur.maxTravel >= 54 && endTravel < Math.min(minDist * 0.9, cur.maxTravel * 0.42);
+          const distOrVelCommit = (v > minVel && endTravel >= 16) || ((endTravel >= minDist || turner.progress > minProg) && v > -0.25);
+          const allowOnCancel = cancelled && endTravel >= minDist * 1.25 && v > -0.1;
+          const commit = (!cancelled || allowOnCancel) && !pulledBack && distOrVelCommit;
+          swallowUntil = now + 380;
           turner.settle(commit, v);
-        } else if (!cancelled && g.thumbSide && inMargin(g.x) && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 12 && !String(global.getSelection()).trim()) {
-          // Outer edge taps: Right edge tap -> NEXT (+1), Left edge tap -> PREV (-1); taps over text never turn
-          swallowUntil = performance.now() + 380;
-          turnPage(g.thumbSide);
+          return;
         }
-        g = null;
+
+        // Handle intentional taps (outside active drags, text selections, images, or S Pen resting)
+        const moveDist = Math.hypot(e.clientX - cur.x, e.clientY - cur.y);
+        const heldMs = now - cur.t;
+        if (cancelled || moveDist >= 12 || heldMs >= 420 || cur.onImg || cur.eType === 'pen' || String(global.getSelection()).trim()) return;
+
+        const cfg = cur.cfg;
+        const marginSide = inMargin(cur.x) ? (cur.x < cur.rect.left + cur.rect.width / 2 ? -1 : 1) : 0;
+
+        if (cur.inBottomEdge) {
+          // Priority C: Bottom-edge double-tap -> PREVIOUS spread (covers bottom-left, bottom-center, bottom-right)
+          if (lastBottomTap && (now - lastBottomTap.t) <= cfg.dblTapMs && Math.hypot(cur.x - lastBottomTap.x, cur.y - lastBottomTap.y) <= 84) {
+            cancelPendingTap();
+            lastBottomTap = null;
+            swallowUntil = now + 420;
+            edgeSwallowUntil = now + 420;
+            turnPage(-1);
+          } else {
+            // Tap 1 in bottom zone: delay any outer-edge single-tap turn so Tap 2 isn't hijacked by a forward turn
+            lastBottomTap = { t: now, x: cur.x, y: cur.y };
+            edgeSwallowUntil = now + cfg.dblTapMs + 140;
+            if (marginSide !== 0) {
+              cancelPendingTap();
+              const tapSpread = curSpread;
+              pendingTapTimer = setTimeout(() => {
+                pendingTapTimer = null;
+                lastBottomTap = null;
+                if (isBook && ready() && curSpread === tapSpread && !turner.active) turnPage(marginSide);
+              }, cfg.dblTapMs + 24);
+            }
+          }
+          return;
+        }
+
+        // Priority D: Standard single-tap on upper/middle outer margin edge -> NEXT (right) / PREVIOUS (left)
+        if (marginSide !== 0) {
+          lastBottomTap = null;
+          swallowUntil = now + 380;
+          edgeSwallowUntil = now + 380;
+          turnPage(marginSide);
+        }
       };
-      spread.addEventListener('pointerup', e => end(e, false));
-      spread.addEventListener('pointercancel', e => end(e, true));
+
+      global.addEventListener('pointermove', onMove);
+      global.addEventListener('pointerup', e => end(e, false));
+      global.addEventListener('pointercancel', e => end(e, true));
       spread.addEventListener('lostpointercapture', e => { if (e.target === spread && g && g.drag && e.pointerId === g.id) end(e, false); });
+      global.addEventListener('blur', () => {
+        pts.clear(); pinch = null; clearThumbTouch();
+        if (g) { if (g.drag && !g.pan) turner.settle(false); g = null; }
+      });
       spread.addEventListener('touchmove', e => { if ((pinch?.active || (g && g.drag)) && e.cancelable) e.preventDefault(); }, { passive: false });
 
-      // Tapping the outer margin of a page turns it; everywhere else stays ordinary page.
+      // Fallback outer-margin click handler (when not already swallowed by pointer pipeline / double-tap wait)
       spread.addEventListener('click', e => {
-        if (performance.now() < swallowUntil) return;
+        if (performance.now() < swallowUntil || performance.now() < edgeSwallowUntil) return;
         const slot = e.target.closest('.book-page-slot');
         if (!slot || e.target.closest('button, a, input, label, img, figure, [role=button], .book-thumb-zone') || String(global.getSelection()).trim()) return;
         if (!inMargin(e.clientX)) return;
@@ -2953,6 +3132,11 @@
         S.subscribe(g => {
           A.onSettings?.(g);
           doc.documentElement.setAttribute('data-sv-paper', g.paperTone || 'ivory');
+          const sh = shellEl();
+          if (sh) {
+            sh.style.setProperty('--sv-g-left-w', Math.max(8, Math.min(34, Number(g.gestureLeftWidthPct) || 20)) + '%');
+            sh.style.setProperty('--sv-g-right-w', Math.max(8, Math.min(34, Number(g.gestureRightWidthPct) || 20)) + '%');
+          }
           if (Math.abs((g.pageZoom || 1) - pageZoom) > 0.015) applyPageZoomDom(g.pageZoom || 1, panX, panY, false);
           const want = prefs().readingMode;
           if ((want === 'book') !== isBook) setMode(want); else schedule();
@@ -2974,6 +3158,7 @@
       box: () => L && L.box,
       anchor: () => ({ ...loadAnchor() }),
       spread: () => curSpread,
+      gestureConfig: () => { const sp = $('bookSpread'); return sp ? resolveGestureCfg(sp.getBoundingClientRect()) : null; },
       goToAnchor: (k, o) => { finishLayoutNow(); setAnchor(k, o); goToPage(Math.max(0, pageOfAnchor(allPages(), anchor))); setAnchor(k, o); },
       blocks: () => { buildContentModel(); return chapters.flatMap(c => c.blocks.map(b => ({ k: b.key, c: b.c, type: b.type, n: unitCount(b), len: b.el.textContent.length }))); },
       element: k => blockByKey.get(k)?.el,
