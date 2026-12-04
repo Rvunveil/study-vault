@@ -1,7 +1,7 @@
 /* Optional lightweight Service Worker for The Study Vault.
    Caches ONLY the central library shell automatically.
    Subject journals (~5–8 MB each) are NEVER auto-cached; they are cached ONLY on user click. */
-const SHELL_CACHE = 'study-vault-shell-v10';
+const SHELL_CACHE = 'study-vault-shell-v11';
 const SHELL_ASSETS = [
   './',
   './index.html',
