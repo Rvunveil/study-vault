@@ -77,9 +77,9 @@
   {
     "id": "business-law",
     "slot": 4,
-    "title": "Business Law — Innoventive v. ICICI",
+    "title": "Business Law — All 3 Cases",
     "category": "Legal & Regulatory",
-    "description": "Complete 18-chapter case journal & downloadable PDF on Innoventive Industries Ltd. v. ICICI Bank (2017) & IBC 2016.",
+    "description": "Complete Q1–Q3 assignment journal & PDF: Innoventive Industries (IBC), Cyrus Mistry & Tata Motors (Companies Act), and Wage & IR Codes.",
     "path": "subjects/business-law/",
     "entry": "Business_Law_Assignment_Journal.html",
     "status": "available",
@@ -87,9 +87,9 @@
     "accent": "#B8860B",
     "icon": "book",
     "tags": [
-      "IBC 2016",
+      "3 Case Studies",
       "Assignment PDF",
-      "18 Chapters"
+      "IBC · Co. Act · Labour"
     ]
   },
   {
