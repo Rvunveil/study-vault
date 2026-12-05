@@ -93,20 +93,21 @@
     ]
   },
   {
-    "id": "subject-05",
+    "id": "business-law-focused",
     "slot": 5,
-    "title": "Subject 05",
-    "category": "Upcoming Shelf",
-    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
-    "path": "subjects/subject-05/",
-    "entry": "index.html",
-    "status": "coming-soon",
-    "cover": "assets/images/subject-covers/slot-05.svg",
-    "accent": "#8F6D39",
+    "title": "Business Law — Focused Lesson",
+    "category": "Legal & Regulatory",
+    "description": "Independent focused exam journal & PDF covering Innoventive (IBC), Cyrus Mistry (2016–2021) & Wage/IR Labour Codes.",
+    "path": "subjects/business-law-focused/",
+    "entry": "Business_Law_Focused_Journal.html",
+    "status": "available",
+    "cover": "assets/images/subject-covers/business-law-focused.svg",
+    "accent": "#7A1C24",
     "icon": "book",
     "tags": [
-      "Upcoming",
-      "Slot 05"
+      "Focused Exam",
+      "3 Cases",
+      "PDF"
     ]
   },
   {

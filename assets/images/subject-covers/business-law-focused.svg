@@ -1,0 +1,20 @@
+<svg viewBox="0 0 480 280" width="480" height="280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="blfBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2B1218"/><stop offset="100%" stop-color="#4A1A26"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#blfBg)"/>
+  <rect x="14" y="14" width="452" height="252" rx="8" fill="none" stroke="#E6CA8F" stroke-opacity="0.55" stroke-width="1.2"/>
+  <g transform="translate(306, 62)" stroke="#E6CA8F" stroke-width="2" fill="none" opacity="0.88">
+    <rect x="12" y="10" width="96" height="118" rx="8" fill="rgba(230,202,143,0.09)"/>
+    <line x1="30" y1="36" x2="90" y2="36"/><line x1="30" y1="58" x2="90" y2="58"/>
+    <line x1="30" y1="80" x2="72" y2="80"/><circle cx="82" cy="100" r="10" fill="rgba(230,202,143,0.22)"/>
+  </g>
+  <rect x="38" y="42" width="46" height="46" rx="8" fill="rgba(230,202,143,0.16)" stroke="#E6CA8F"/>
+  <text x="61" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#E6CA8F">BL·F</text>
+  <text x="38" y="128" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#E6CA8F">VOLUME V · FOCUSED EDITION</text>
+  <text x="38" y="162" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#FCFAF5">Business Law</text>
+  <text x="38" y="192" font-family="Georgia, serif" font-size="23" font-weight="700" fill="#FCFAF5">Focused Lesson</text>
+  <text x="38" y="228" font-family="sans-serif" font-size="12" fill="#E5D5D8">3 Focused Cases · Exam Synthesis · PDF</text>
+</svg>

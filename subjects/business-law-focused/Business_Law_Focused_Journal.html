@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Business Law Focused Lesson — 3 Cases &amp; Exam Synthesis</title>
+  <link rel="stylesheet" href="../../assets/vendor/google-fonts.css">
+  <style>
+    :root {
+      --bg: #FAF7F0; --paper: #FFFFFF; --paper-alt: #F4EFE4; --ink: #1E2430; --ink-strong: #111622;
+      --muted: #5B6475; --line: #DFD7C8; --navy: #2B1218; --gold: #C4A46A; --burgundy: #7A1C24;
+      --pink-bg: #FDF2F8; --pink-border: #F472B6; --pink-accent: #DB2777; --pink-ink: #831843;
+      --topbar-h: 58px; --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Serif 4', Georgia, serif; --font-ui: 'Inter', system-ui, sans-serif;
+      --font-hand: 'Caveat', cursive; --shadow-sm: 0 2px 10px rgba(17,22,34,0.06);
+    }
+    [data-theme="evening"] {
+      --bg: #141218; --paper: #1D1821; --paper-alt: #251F2B; --ink: #EAE4EA; --ink-strong: #FAF7FA;
+      --muted: #A99FB0; --line: #382E40; --navy: #E6CA8F; --pink-bg: #2D1827; --pink-ink: #FBCFE8;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 18px; line-height: 1.72; }
+    .topbar { position: sticky; top: 0; z-index: 200; height: var(--topbar-h); background: #2B1218; color: #F7EFE2; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 2px solid var(--gold); }
+    .topbar-btn { min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(196,164,106,0.55); background: rgba(255,255,255,0.08); color: #F7EFE2; font-family: var(--font-ui); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+    .brand-monogram { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1.5px solid var(--gold); border-radius: 6px; color: #E6CA8F; font-family: var(--font-display); font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .breadcrumb-pill { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-ui); font-size: 13px; color: #E5D5D8; }
+    .workspace-body { display: flex; min-height: calc(100vh - var(--topbar-h)); }
+    .toc-sidebar { width: 295px; flex-shrink: 0; background: #220E14; color: #E8E1D3; padding: 14px; overflow-y: auto; max-height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); font-family: var(--font-ui); }
+    .toc-sidebar.collapsed { display: none; }
+    .toc-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 10px; font-weight: 700; }
+    .toc-ch-group { margin-bottom: 8px; }
+    .toc-ch-btn { width: 100%; text-align: left; background: rgba(255,255,255,0.07); border: 1px solid rgba(230,202,143,0.28); border-radius: 8px; color: #F3EDE0; padding: 9px 10px; cursor: pointer; display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; font-weight: 700; }
+    .toc-ch-num { color: #E6CA8F; font-weight: 800; flex-shrink: 0; }
+    .toc-sec-list { list-style: none; margin: 4px 0 6px; padding: 0 0 0 8px; display: none; }
+    .toc-ch-group.open .toc-sec-list { display: block; }
+    .toc-sec-list a { display: block; padding: 4px 8px; font-size: 11.8px; color: #D8C7CC; text-decoration: none; border-left: 2px solid rgba(230,202,143,0.25); line-height: 1.35; }
+    .toc-sec-list a:hover { color: #E6CA8F; border-left-color: #E6CA8F; }
+    .reading-main { flex: 1; min-width: 0; padding: 24px 18px 60px; }
+    .reading-canvas { max-width: 72ch; margin: 0 auto; }
+    .journal-cover { background: linear-gradient(135deg, #2B1218 0%, #4A1A26 100%); color: #FCFAF5; border-radius: 16px; padding: 34px 28px; border: 1.5px solid var(--gold); margin-bottom: 28px; box-shadow: var(--shadow-sm); }
+    .cover-kicker { font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #E6CA8F; font-weight: 700; }
+    .cover-title { font-family: var(--font-display); font-size: 2.05rem; margin: 10px 0 8px; line-height: 1.18; }
+    .cover-subtitle { font-size: 1.02rem; color: #E5D5D8; margin: 0 0 18px; }
+    .cover-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .cover-btn { padding: 10px 18px; border-radius: 8px; font-family: var(--font-ui); font-size: 13.5px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--gold); cursor: pointer; }
+    .cover-btn.primary { background: var(--gold); color: #1D0B10; }
+    .cover-btn.secondary { background: rgba(255,255,255,0.1); color: #FCFAF5; }
+    .toc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .toc-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(230,202,143,0.34); border-radius: 10px; padding: 14px; text-decoration: none; color: #FCFAF5; display: block; }
+    .toc-card-top { display: flex; justify-content: space-between; font-family: var(--font-ui); font-size: 10.5px; font-weight: 700; color: #E6CA8F; margin-bottom: 5px; }
+    .toc-card-title { font-family: var(--font-display); font-size: 1.02rem; font-weight: 700; line-height: 1.28; margin-bottom: 6px; }
+    .toc-card-sub { font-family: var(--font-ui); font-size: 11.8px; color: #E5D5D8; line-height: 1.4; }
+    .chapter-block { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 32px; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .chapter-opener { background: linear-gradient(135deg, #2B1218 0%, #4A1A26 100%); color: #FCFAF5; padding: 26px 28px; border-bottom: 2px solid var(--gold); }
+    .chapter-opener-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: #E6CA8F; margin-bottom: 6px; }
+    .marks-pill { background: rgba(196,164,106,0.25); padding: 2px 9px; border-radius: 999px; }
+    .chapter-opener h1 { font-family: var(--font-display); font-size: 1.75rem; margin: 0 0 6px; line-height: 1.22; }
+    .chapter-opener-sub { margin: 0; color: #E5D5D8; font-size: 0.95rem; font-family: var(--font-ui); }
+    .chapter-body { padding: 24px 28px; }
+    .chapter-body h2, .chapter-body h3, .chapter-body h4 { font-family: var(--font-display); color: var(--navy); margin: 1.25em 0 0.45em; line-height: 1.28; }
+    .stat-callout { display: inline-block; margin: 10px 10px 6px 0; padding: 8px 14px; background: var(--paper-alt); border: 1.5px solid var(--gold); border-radius: 8px; }
+    .stat-num { font-family: var(--font-ui); font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+    .code-box { background: var(--paper-alt); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 13.5px; line-height: 1.5; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--paper-alt); color: var(--navy); font-weight: 700; }
+    blockquote { margin: 14px 0; padding: 10px 16px; border-left: 4px solid var(--gold); background: var(--paper-alt); border-radius: 6px; }
+    .pink-memory-hook { margin: 0 0 20px; padding: 11px 15px; background: var(--pink-bg); border: 1.5px solid var(--pink-border); border-left: 5px solid var(--pink-accent); border-radius: 10px; }
+    .pink-hook-badge { font-family: var(--font-ui); font-size: 10.5px; font-weight: 800; color: #fff; background: var(--pink-accent); padding: 2px 9px; border-radius: 5px; display: inline-block; margin-bottom: 4px; }
+    .pink-hook-text { font-family: var(--font-hand); font-size: 1.32rem; font-weight: 700; color: var(--pink-ink); line-height: 1.32; }
+    .chapter-nav-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 16px 28px; background: var(--paper-alt); border-top: 1px solid var(--line); font-family: var(--font-ui); }
+    .ch-nav-btn { padding: 8px 14px; border-radius: 8px; border: 1.5px solid var(--gold); background: var(--paper); color: var(--ink-strong); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+    @media (max-width: 900px) { .toc-sidebar { display: none; position: fixed; left: 0; top: var(--topbar-h); bottom: 0; z-index: 250; } .toc-sidebar.open { display: block; } }
+    @media print {
+      .topbar, .toc-sidebar, .chapter-nav-footer, .cover-actions, #svQuickControls { display: none !important; }
+      body { background: #fff !important; color: #111 !important; font-size: 10.5pt; line-height: 1.48; }
+      .reading-main { padding: 0; } .reading-canvas { max-width: 100%; }
+      .chapter-block { border: none; box-shadow: none; break-before: page; }
+      .chapter-opener { background: #2B1218 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .pink-memory-hook, .stat-callout { -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+      table, tr { break-inside: avoid; }
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/css/studyvault-hw-fonts.css">
+  <link rel="stylesheet" href="../../assets/css/studyvault-settings.css">
+  <link rel="stylesheet" href="../../assets/css/studyvault-forest.css">
+  <link rel="stylesheet" href="../../assets/css/studyvault-book.css">
+</head>
+<body data-vault-subject="business-law-focused">
+  <div class="app-shell">
+    <header class="topbar">
+      <button type="button" class="topbar-btn" id="btn-toc-toggle">☰ Sections</button>
+      <span class="brand-monogram">BLF</span>
+      <div class="breadcrumb-pill">Business Law Focused Lesson · Innoventive, Cyrus Mistry &amp; Labour Codes</div>
+      <a class="topbar-btn" href="./Business_Law_Focused.pdf" target="_blank">📄 PDF</a>
+    </header>
+    <div class="workspace-body">
+      <aside class="toc-sidebar" id="toc-sidebar">
+        <div class="toc-header"><span>Focused Guide</span><a href="#cover" style="color:#E6CA8F;font-size:12px;text-decoration:none;">Cover</a></div>
+        <div class="toc-ch-group open"><button type="button" class="toc-ch-btn" data-target="ch1"><span class="toc-ch-num">OVERVIEW</span><span style="flex:1;">Focused Roadmap &amp; 3-Case Scope</span></button><ul class="toc-sec-list"><li><a href="#ch1-s1">Three assignments, three specific topics - explained from zero</a></li></ul></div><div class="toc-ch-group "><button type="button" class="toc-ch-btn" data-target="ch2"><span class="toc-ch-num">CASE 1</span><span style="flex:1;">Innoventive Industries Ltd. v. ICICI Bank</span></button><ul class="toc-sec-list"><li><a href="#ch2-s1">Focus: Slide 5 - Issues and Slide 6 - Arguments</a></li><li><a href="#ch2-s2">A. First understand the situation</a></li><li><a href="#ch2-s3">B. SLIDE 5 - FIVE ISSUES BEFORE THE SUPREME COURT</a></li><li><a href="#ch2-s10">C. SLIDE 6 - ARGUMENTS OF BOTH PARTIES</a></li><li><a href="#ch2-s11">1. Innoventive Industries&#x27; arguments</a></li><li><a href="#ch2-s16">2. ICICI Bank&#x27;s arguments</a></li><li><a href="#ch2-s21">D. Compare both parties&#x27; arguments</a></li><li><a href="#ch2-s22">E. The difference between Issues, Arguments and Decisions</a></li></ul></div><div class="toc-ch-group "><button type="button" class="toc-ch-btn" data-target="ch3"><span class="toc-ch-num">CASE 2</span><span style="flex:1;">Cyrus Mistry &amp; Tata Motors (2016–2021)</span></button><ul class="toc-sec-list"><li><a href="#ch3-s1">Focus: Court and Tribunal Decisions</a></li><li><a href="#ch3-s2">A. First understand the difference between the two legal disputes</a></li><li><a href="#ch3-s5">B. First understand the legal words used in the court case</a></li><li><a href="#ch3-s9">C. Which legal provisions were involved?</a></li><li><a href="#ch3-s10">E. DECISION 1 - BOMBAY HIGH COURT</a></li><li><a href="#ch3-s12">F. DECISION 2 - NCLT: THE FIRST STAGE OF OPPRESSION AND MISMANAGEMENT LITIGATION</a></li><li><a href="#ch3-s21">G. DECISION 3 - NCLAT: THE DECISION THAT CHANGED EVERYTHING</a></li><li><a href="#ch3-s31">H. DECISION 4 - SUPREME COURT OF INDIA</a></li><li><a href="#ch3-s41">I. ALL COURT AND TRIBUNAL DECISIONS IN ONE TABLE</a></li><li><a href="#ch3-s42">J. Why did the final decision change from NCLT to NCLAT and then Supreme Court?</a></li></ul></div><div class="toc-ch-group "><button type="button" class="toc-ch-btn" data-target="ch4"><span class="toc-ch-num">CASE 3</span><span style="flex:1;">Code on Wages, 2019 &amp; Industrial Relations Code, 2020</span></button><ul class="toc-sec-list"><li><a href="#ch4-s1">Focus: Slide 7 - What the old law said versus what it says now</a></li><li><a href="#ch4-s2">A. First, understand the two different areas</a></li><li><a href="#ch4-s3">B. OLD LAW VS NEW LAW - NINE IMPORTANT CHANGES</a></li><li><a href="#ch4-s8">Illustrative monthly salary</a></li><li><a href="#ch4-s31">14</a></li><li><a href="#ch4-s32">60</a></li></ul></div><div class="toc-ch-group "><button type="button" class="toc-ch-btn" data-target="ch5"><span class="toc-ch-num">EXAM SYNTHESIS</span><span style="flex:1;">Slide 7 Comparison, Model Exam Answers &amp; Self-Test</span></button><ul class="toc-sec-list"><li><a href="#ch5-s1">PART 17 - COMPLETE SLIDE 7 COMPARISON TABLE</a></li><li><a href="#ch5-s2">Who benefits from these changes?</a></li><li><a href="#ch5-s3">Benefits for workers</a></li><li><a href="#ch5-s4">Benefits for employers</a></li><li><a href="#ch5-s5">Concerns for workers and unions</a></li><li><a href="#ch5-s6">PART 18 - HOW TO ANSWER THESE THREE FOCUSED TOPICS IN YOUR EXAMINATION</a></li><li><a href="#ch5-s7">1. Innoventive - Issues and arguments</a></li><li><a href="#ch5-s8">2. Cyrus Mistry - Court and Tribunal Decisions</a></li><li><a href="#ch5-s9">3. Labour Codes - Old versus New</a></li><li><a href="#ch5-s10">PART 19 - FINAL TEST: CHECK YOUR UNDERSTANDING</a></li><li><a href="#ch5-s11">THE LAST THING I WANT YOU TO REMEMBER</a></li><li><a href="#ch5-s12">Your one-page memory sheet</a></li></ul></div>
+      </aside>
+      <main class="reading-main" id="journal-content">
+        <div class="reading-canvas">
+          <section class="journal-cover" id="cover">
+            <div class="cover-kicker">VOLUME V · INDEPENDENT STUDY JOURNAL &amp; EXAM SYNTHESIS</div>
+            <h1 class="cover-title">Business Law — Focused Exam Lesson</h1>
+            <p class="cover-subtitle">Independent deep-dive covering Case 1 (Innoventive Industries v. ICICI Bank), Case 2 (Cyrus Mistry &amp; Tata Motors), Case 3 (Wage Code 2019 &amp; IR Code 2020), Slide 7 Comparison &amp; Exam Test</p>
+            <div class="cover-actions">
+              <a class="cover-btn primary" href="#ch1">Start Lesson</a>
+              <a class="cover-btn secondary" href="#ch2">Case 1</a>
+              <a class="cover-btn secondary" href="#ch3">Case 2</a>
+              <a class="cover-btn secondary" href="#ch4">Case 3</a>
+              <a class="cover-btn secondary" href="./Business_Law_Focused.pdf" target="_blank">Download PDF</a>
+            </div>
+            <div class="toc-grid"><a class="toc-card" href="#ch1"><div class="toc-card-top"><span>OVERVIEW</span><span>1 PARTS</span></div><div class="toc-card-title">Focused Roadmap &amp; 3-Case Scope</div><div class="toc-card-sub">What this focused Business Law lesson covers</div></a><a class="toc-card" href="#ch2"><div class="toc-card-top"><span>CASE 1 · IBC 2016</span><span>8 PARTS</span></div><div class="toc-card-title">Innoventive Industries Ltd. v. ICICI Bank</div><div class="toc-card-sub">Section 7 Admission Gate, Moratorium &amp; Section 238 vs State Relief Acts</div></a><a class="toc-card" href="#ch3"><div class="toc-card-top"><span>CASE 2 · COMPANIES ACT</span><span>10 PARTS</span></div><div class="toc-card-title">Cyrus Mistry &amp; Tata Motors (2016–2021)</div><div class="toc-card-sub">Board Removal, Sections 100/115/169, Oppression &amp; Prejudice (241–242) &amp; Supreme Court Ruling</div></a><a class="toc-card" href="#ch4"><div class="toc-card-top"><span>CASE 3 · LABOUR CODES</span><span>6 PARTS</span></div><div class="toc-card-title">Code on Wages, 2019 &amp; Industrial Relations Code, 2020</div><div class="toc-card-sub">50% Wage Rule, 100-&gt;300 Retrenchment Threshold, 14/60 Strike Notice &amp; 5-yr vs 1-yr Gratuity</div></a><a class="toc-card" href="#ch5"><div class="toc-card-top"><span>EXAM SYNTHESIS</span><span>12 PARTS</span></div><div class="toc-card-title">Slide 7 Comparison, Model Exam Answers &amp; Self-Test</div><div class="toc-card-sub">Parts 17–19 &amp; Final Key Takeaways across all 3 Focused Cases</div></a></div>
+          </section>
+          
+<section class="chapter-block" id="ch1" data-code="OVERVIEW">
+  <header class="chapter-opener">
+    <div class="chapter-opener-meta">
+      <span>OVERVIEW</span>
+      <span class="marks-pill">FOCUSED LESSON · SECTION 1 OF 5</span>
+    </div>
+    <h1>Focused Roadmap &amp; 3-Case Scope</h1>
+    <p class="chapter-opener-sub">What this focused Business Law lesson covers</p>
+  </header>
+  <div class="chapter-body">
+    <div class="pink-memory-hook">
+      <div class="pink-hook-head"><span class="pink-hook-badge">EXAM MEMORY HOOK</span></div>
+      <div class="pink-hook-text">Three core exam targets: (1) Innoventive Sec 7 &amp; 238 IBC, (2) Cyrus Mistry Sec 169 &amp; 241-242 Co. Act 2013, (3) Wage Code 50% Rule &amp; IR Code 300/14-60/51%.</div>
+    </div>
+    <h3 id="ch1-s1" data-searchable="1">Three assignments, three specific topics - explained from zero</h3>
+<p data-searchable="1">We'll concentrate only on the parts you've identified. We won't spend time repeating all the background from the previous lessons.</p>
+<p data-searchable="1">(CASE 1 · INNOVENTIVE)</p>
+<p data-searchable="1"><strong>Slides 5 and 6 - Issues and Arguments</strong></p>
+<p data-searchable="1">What questions did the Supreme Court have to decide? What did Innoventive argue? What did ICICI Bank argue? Why did the Court agree with the bank?</p>
+<hr>
+<p data-searchable="1">(CASE 2 · CYRUS MISTRY)</p>
+<p data-searchable="1"><strong>Court and Tribunal Decisions</strong></p>
+<p data-searchable="1">What happened at the Bombay High Court, NCLT, NCLAT and Supreme Court? Why did each institution reach its decision? Why did the final outcome change?</p>
+<hr>
+<p data-searchable="1">(CASE 3 · LABOUR CODES)</p>
+<p data-searchable="1"><strong>Slide 7 - Old Law versus New Law</strong></p>
+<p data-searchable="1">What did the old labour laws say? What has changed under the new Codes? Who benefits, who faces additional responsibilities, and why?</p>
+<p data-searchable="1">First, understand the difference between the three tasks.</p>
+<ul><li>An <strong>issue</strong> is a legal question that the Court must answer.</li><li>An <strong>argument</strong> is what a party tells the Court to persuade it.</li><li>A <strong>judgment</strong> is the decision given by the Court or tribunal.</li><li>A <strong>comparison</strong> shows how an earlier legal rule differs from the new legal rule.</li></ul>
+<p data-searchable="1">These four ideas are going to guide the entire lesson.</p>
+<hr>
+  </div>
+  <footer class="chapter-nav-footer"><a class="ch-nav-btn" href="#cover">← Cover</a><a class="ch-nav-btn" href="#ch2">Next Section →</a></footer>
+</section>
+<section class="chapter-block" id="ch2" data-code="CASE 1 · IBC 2016">
+  <header class="chapter-opener">
+    <div class="chapter-opener-meta">
+      <span>CASE 1 · IBC 2016</span>
+      <span class="marks-pill">FOCUSED LESSON · SECTION 2 OF 5</span>
+    </div>
+    <h1>Innoventive Industries Ltd. v. ICICI Bank</h1>
+    <p class="chapter-opener-sub">Section 7 Admission Gate, Moratorium &amp; Section 238 vs State Relief Acts</p>
+  </header>
+  <div class="chapter-body">
+    <div class="pink-memory-hook">
+      <div class="pink-hook-head"><span class="pink-hook-badge">EXAM MEMORY HOOK</span></div>
+      <div class="pink-hook-text">Section 7 is a gate, not a trial: NCLT checks debt + default in 14 days; Section 238 IBC overrides Maharashtra Relief Undertakings Act.</div>
+    </div>
+    <h3 id="ch2-s1" data-searchable="1">Focus: Slide 5 - Issues and Slide 6 - Arguments</h3>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/2ouFOreBHvYenDZsTpBtdkb0RGVBEiPogYJ2biX5iFShiPN7MWFjOfUzSrUWVdC5B8cc36XjNqTLuDa4J9qoBa6G2LwK3uPLlvJCxtIxJbb0rGlpw6s8iX1GTz8N_28_tMgrKjgI6Ai-HLii1Q-aky1KpM8hAkSnEbGRvKmcS2xkQ1sz3nl1l5tuRAx73p01?purpose=fullsize" target="_blank" rel="noopener">![BL Case Presentation | PDF | Bankruptcy | Appeal</a>](https://www.scribd.com/document/708494915/BL-Case-Presentation)</p>
+<p data-searchable="1">Your presentation's slide 5 asks five questions.</p>
+<p data-searchable="1">Your slide 6 presents a debate between two parties:</p>
+<p data-searchable="1"><strong>Innoventive Industries:</strong> The company that could not repay its lenders.</p>
+<p data-searchable="1"><strong>ICICI Bank:</strong> The bank that wanted the insolvency process to begin.</p>
+<p data-searchable="1">Our goal is to understand why the company made each argument, what the bank said in response, and why the Supreme Court ultimately agreed with ICICI.</p>
+<h3 id="ch2-s2" data-searchable="1">A. First understand the situation</h3>
+<p data-searchable="1">Imagine you own a factory.</p>
+<p data-searchable="1">You borrow money from a bank.</p>
+<p data-searchable="1">Your factory starts losing money, and you cannot repay the loan.</p>
+<p data-searchable="1">You approach the government and request protection because you employ many people.</p>
+<p data-searchable="1">The government gives your company temporary protection under a State law.</p>
+<p data-searchable="1">Then the bank approaches a tribunal and says:</p>
+<p data-searchable="1">"This company has defaulted. We want insolvency proceedings to begin under the new Central law."</p>
+<p data-searchable="1">You reply:</p>
+<p data-searchable="1">"But the State government has already protected us!"</p>
+<p data-searchable="1">The bank responds:</p>
+<p data-searchable="1">"The new Central law takes priority over the conflicting State protection."</p>
+<p data-searchable="1">Now the dispute is no longer simply about unpaid money.</p>
+<p data-searchable="1">It has become a question about:</p>
+<ol><li>Management control.</li><li>The meaning of financial default.</li><li>The powers of the NCLT.</li><li>The failed restructuring arrangement.</li><li>The priority of Central law over State law.</li></ol>
+<p data-searchable="1"><strong>These are the five issues in your slide 5.</strong></p>
+<hr>
+<h3 id="ch2-s3" data-searchable="1">B. SLIDE 5 - FIVE ISSUES BEFORE THE SUPREME COURT</h3>
+<p data-searchable="1">One important point: your group has organised five issues from the Court's reasoning. They are not a formally numbered five-question list in the original judgment.</p>
+<p data-searchable="1">Let's understand all five.</p>
+<h4 id="ch2-s4" data-searchable="1">ISSUE 1 - Can former directors appeal in the company's name after an IRP takes charge?</h4>
+<p data-searchable="1">(Court's answer: No)</p>
+<p data-searchable="1"><strong>First understand the problem.</strong></p>
+<p data-searchable="1">Before insolvency proceedings, a company is normally managed by its Board of Directors.</p>
+<p data-searchable="1">For example:</p>
+<p data-searchable="1">Imagine you are the managing director of a company.</p>
+<p data-searchable="1">You and the other directors make decisions, run operations and represent the company.</p>
+<p data-searchable="1">Now your company defaults on its loans.</p>
+<p data-searchable="1">A bank files an application under Section 7 of the IBC.</p>
+<p data-searchable="1">The NCLT admits the application and an Interim Resolution Professional (IRP) takes charge.</p>
+<p data-searchable="1">What happens to the former board?</p>
+<p data-searchable="1">Its management powers are displaced under the IBC.</p>
+<p data-searchable="1">The IRP now manages the company as prescribed by law.</p>
+<p data-searchable="1">The former directors can no longer behave as though they are still managing the company.</p>
+<p data-searchable="1"><strong>What did Innoventive argue?</strong></p>
+<p data-searchable="1">The former directors wanted to challenge the NCLT's decision.</p>
+<p data-searchable="1">They argued that they were aggrieved and also referred to their interests as shareholders.</p>
+<p data-searchable="1">They wanted to be able to appeal.</p>
+<p data-searchable="1"><strong>What did ICICI Bank argue?</strong></p>
+<p data-searchable="1">ICICI argued that once an IRP took charge, the former directors no longer had authority to represent the company in that appeal.</p>
+<p data-searchable="1">The company was now represented through the insolvency framework.</p>
+<p data-searchable="1"><strong>What did the Supreme Court decide?</strong></p>
+<p data-searchable="1">The Court agreed with ICICI.</p>
+<p data-searchable="1">It held that the appeal filed by the former directors in the company's name was not maintainable.</p>
+<p data-searchable="1">But there is a small additional point worth remembering.</p>
+<p data-searchable="1">The Supreme Court still examined the substantive issues because this was the first case under the new IBC framework and it wanted to clarify how the law should work.</p>
+<p data-searchable="1"><strong>Understand the legal expression: Maintainable.</strong></p>
+<p data-searchable="1">When a lawyer says that an appeal is maintainable, it means that the appeal is legally capable of being considered by the court, including the question of whether the person filing it has the necessary authority or legal standing.</p>
+<p data-searchable="1">It does not automatically mean that the appeal will succeed.</p>
+<p data-searchable="1"><em>Easy example:</em></p>
+<p data-searchable="1">Imagine a college replaces its student council president.</p>
+<p data-searchable="1">The old president cannot automatically continue signing official documents on behalf of the new council.</p>
+<p data-searchable="1">Authority has shifted.</p>
+<p data-searchable="1">That is the basic concept here.</p>
+<hr>
+<h4 id="ch2-s5" data-searchable="1">ISSUE 2 - What exactly amounts to default under the IBC?</h4>
+<p data-searchable="1">(Court's answer: A broad definition)</p>
+<p data-searchable="1">This is one of the most important questions in the case.</p>
+<p data-searchable="1"><strong>First, what is default?</strong></p>
+<p data-searchable="1">Suppose you borrow ₹1 lakh.</p>
+<p data-searchable="1">Your agreement says that you must pay ₹10,000 every month.</p>
+<p data-searchable="1">This month you pay ₹8,000.</p>
+<p data-searchable="1">You do not pay the remaining ₹2,000.</p>
+<p data-searchable="1">Have you defaulted?</p>
+<p data-searchable="1">Yes. The unpaid portion can amount to default.</p>
+<p data-searchable="1">You do not necessarily have to fail to repay the entire ₹1 lakh.</p>
+<p data-searchable="1">Section 3(12) of the IBC recognises non-payment of the whole or any part or instalment of a debt when it has become due and payable.</p>
+<p data-searchable="1"><strong>What did Innoventive argue?</strong></p>
+<p data-searchable="1">Remember the Maharashtra Relief Undertakings Act?</p>
+<p data-searchable="1">Maharashtra had issued notifications declaring Innoventive a relief undertaking.</p>
+<p data-searchable="1">Innoventive argued that these notifications temporarily suspended its liabilities.</p>
+<p data-searchable="1">Its argument was:</p>
+<p data-searchable="1">"The State government has suspended our liabilities. Therefore, there is nothing legally due and payable."</p>
+<p data-searchable="1">In other words, the company wanted the Court to treat the State protection as preventing a finding of default.</p>
+<p data-searchable="1"><strong>What did ICICI Bank argue?</strong></p>
+<p data-searchable="1">ICICI argued that a financial debt existed and that the company had failed to repay it when it became due.</p>
+<p data-searchable="1">A State protection measure could not be used to prevent the IBC from operating where the Code overrides the conflicting State law.</p>
+<p data-searchable="1"><strong>What did the Supreme Court decide?</strong></p>
+<p data-searchable="1">The Court held that default means non-payment of debt that is due and payable.</p>
+<p data-searchable="1">Even an unpaid part of the debt can qualify.</p>
+<p data-searchable="1">The debt must be payable in law and in fact.</p>
+<p data-searchable="1">A mere disagreement with the lender does not automatically remove the default.</p>
+<p data-searchable="1"><strong>Understand this distinction:</strong></p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Situation</th><th>Explanation</th></tr></thead><tbody><tr><td>Loan instalment unpaid</td><td>Can be default</td></tr><tr><td>Only part of instalment unpaid</td><td>Can be default</td></tr><tr><td>Payment date has not arrived</td><td>No default on that payment merely because it remains unpaid</td></tr><tr><td>Borrower disagrees with the bank</td><td>Disagreement alone does not remove a debt that is due</td></tr></tbody></table></div>
+<p data-searchable="1"><strong>What you should remember:</strong> The IBC does not require an entire loan to remain unpaid before default can arise.</p>
+<hr>
+<h4 id="ch2-s6" data-searchable="1">ISSUE 3 - How far can the NCLT investigate when admitting a Section 7 application?</h4>
+<p data-searchable="1">(Court's answer: Limited enquiry)</p>
+<p data-searchable="1">This is the principle famously explained as:</p>
+<div class="stat-callout"><span class="stat-num">Section 7 is a gate, not a trial.</span></div>
+<p data-searchable="1">Let's imagine you are entering an examination hall.</p>
+<p data-searchable="1">The person at the entrance checks:</p>
+<ul><li>Your name.</li><li>Your registration.</li><li>Your hall ticket.</li></ul>
+<p data-searchable="1">They do not conduct the entire examination at the entrance.</p>
+<p data-searchable="1">The entrance process only determines whether you meet the conditions for entry.</p>
+<p data-searchable="1">Similarly, the NCLT does not conduct a complete trial into every disagreement between the bank and the borrower when deciding whether to admit a Section 7 application.</p>
+<p data-searchable="1">It checks three main things.</p>
+<p data-searchable="1"><strong>The three checks</strong></p>
+<p data-searchable="1"><strong>1. Is there a financial debt?</strong></p>
+<p data-searchable="1">Has the company borrowed money or incurred a qualifying financial obligation?</p>
+<p data-searchable="1"><strong>2. Has default occurred?</strong></p>
+<p data-searchable="1">Has the company failed to pay the debt when it became due?</p>
+<p data-searchable="1"><strong>3. Is the application complete?</strong></p>
+<p data-searchable="1">Has the financial creditor submitted the required information and documents?</p>
+<p data-searchable="1"><strong>What did Innoventive want?</strong></p>
+<p data-searchable="1">It wanted the tribunal to consider its wider circumstances, including:</p>
+<ul><li>The Maharashtra notifications.</li><li>The restructuring agreement.</li><li>The alleged failure of the lenders to provide funds.</li></ul>
+<p data-searchable="1">It wanted these matters to stop or delay the insolvency application.</p>
+<p data-searchable="1"><strong>What did ICICI Bank argue?</strong></p>
+<p data-searchable="1">The bank argued that Section 7 should not turn into a long trial.</p>
+<p data-searchable="1">If financial debt and default are established through the necessary evidence, the application should be admitted if complete.</p>
+<p data-searchable="1"><strong>What did the Supreme Court decide?</strong></p>
+<p data-searchable="1">The Court agreed with the narrow Section 7 approach.</p>
+<p data-searchable="1">It explained that the tribunal principally checks financial debt, default and completeness.</p>
+<p data-searchable="1">It does not investigate every wider disagreement as though it were conducting an ordinary civil trial.</p>
+<p data-searchable="1">The judgment also discussed the statutory 14-day period for ascertaining default.</p>
+<p data-searchable="1"><strong>Important:</strong> This does not mean the debtor has no defence at all. It may argue that the debt is not due in law or fact, or that the application is incomplete.</p>
+<p data-searchable="1">It means that every disagreement cannot be used to stop the admission process.</p>
+<hr>
+<h4 id="ch2-s7" data-searchable="1">ISSUE 4 - Could Innoventive use the argument that lenders never released funds under the MRA?</h4>
+<p data-searchable="1">(Court's answer: No)</p>
+<p data-searchable="1">First, remember what MRA means.</p>
+<p data-searchable="1"><strong>MRA = Master Restructuring Agreement.</strong></p>
+<p data-searchable="1">It was the agreement entered into as part of the lenders' attempt to restructure Innoventive's debt.</p>
+<p data-searchable="1">Under the arrangement:</p>
+<ul><li>The creditors were expected to infuse funds.</li><li>Innoventive had to fulfil its obligations.</li></ul>
+<p data-searchable="1">The company later argued:</p>
+<p data-searchable="1">"The lenders did not release the promised funds. Therefore, we should not be treated as having defaulted."</p>
+<p data-searchable="1">This sounds like a serious argument.</p>
+<p data-searchable="1">Imagine you sign a contract with someone.</p>
+<p data-searchable="1">The other person promises to provide certain money.</p>
+<p data-searchable="1">You claim that the money was never provided.</p>
+<p data-searchable="1">You then argue that you should not be held responsible for the contractual consequences.</p>
+<p data-searchable="1">That is broadly the defence Innoventive attempted to raise.</p>
+<p data-searchable="1"><strong>What did ICICI Bank argue?</strong></p>
+<p data-searchable="1">The bank said this was an afterthought.</p>
+<p data-searchable="1">Why?</p>
+<p data-searchable="1">Because Innoventive had not raised this argument in its original reply.</p>
+<p data-searchable="1">It introduced the second plea on 16 January 2017, just one day before the NCLT admitted the application on 17 January.</p>
+<p data-searchable="1">The bank also argued that the repayment obligation was unconditional.</p>
+<p data-searchable="1"><strong>What did the Supreme Court decide?</strong></p>
+<p data-searchable="1">The Court rejected the argument for two reasons.</p>
+<p data-searchable="1"><strong>Reason 1: It was raised too late.</strong></p>
+<p data-searchable="1">The second plea should have been raised in the appropriate earlier response.</p>
+<p data-searchable="1">The company could not simply wait and introduce an additional defence at the last moment.</p>
+<p data-searchable="1"><strong>Reason 2: It failed on the merits.</strong></p>
+<p data-searchable="1">The Court found that the repayment obligation under the restructuring arrangement was unconditional.</p>
+<p data-searchable="1">Therefore, the allegation about non-release of funds did not defeat the Section 7 application.</p>
+<p data-searchable="1"><strong>Understand the word belated.</strong></p>
+<p data-searchable="1">Belated means late or delayed beyond the appropriate time.</p>
+<p data-searchable="1"><em>Easy example:</em></p>
+<p data-searchable="1">Imagine your professor asks you to submit an assignment on Monday.</p>
+<p data-searchable="1">You submit nothing.</p>
+<p data-searchable="1">On Friday, after your marks have been finalised, you suddenly say:</p>
+<p data-searchable="1">"I had another explanation that I forgot to give on Monday."</p>
+<p data-searchable="1">Your professor may reject that late explanation.</p>
+<p data-searchable="1">That is the basic idea of the Court's reasoning about the second MRA plea.</p>
+<hr>
+<h4 id="ch2-s8" data-searchable="1">ISSUE 5 - Can the Maharashtra Relief Undertakings Act and the IBC operate together?</h4>
+<p data-searchable="1">(Court's answer: IBC prevails)</p>
+<p data-searchable="1">This is the biggest constitutional question in this case.</p>
+<p data-searchable="1">First, understand the two laws.</p>
+<p data-searchable="1"><strong>Maharashtra Relief Undertakings Act, 1958</strong></p>
+<p data-searchable="1">The State law was designed to provide temporary protection to certain financially troubled industrial undertakings and help prevent unemployment.</p>
+<p data-searchable="1"><strong>Insolvency and Bankruptcy Code, 2016</strong></p>
+<p data-searchable="1">The Central law provides a structured insolvency process when a corporate debtor defaults on financial debt.</p>
+<p data-searchable="1">Now imagine:</p>
+<p data-searchable="1">The State law effectively says:</p>
+<p data-searchable="1">"Certain liabilities and recovery proceedings of this protected company are temporarily suspended."</p>
+<p data-searchable="1">The IBC framework says:</p>
+<p data-searchable="1">"A qualifying creditor can initiate insolvency proceedings, and following admission, the company is managed through the insolvency professional."</p>
+<p data-searchable="1">Can both systems operate simultaneously in the same situation?</p>
+<p data-searchable="1">That is the question.</p>
+<p data-searchable="1"><strong>What did Innoventive argue?</strong></p>
+<p data-searchable="1">It argued that the two laws dealt with different subjects.</p>
+<p data-searchable="1">Its reasoning:</p>
+<ul><li>Maharashtra Act = employment and unemployment.</li><li>IBC = bankruptcy and insolvency.</li></ul>
+<p data-searchable="1">It relied on two different entries in the Concurrent List.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Law</th><th>Constitutional entry</th></tr></thead><tbody><tr><td>Maharashtra Relief Undertakings Act</td><td>Entry 23 - employment and unemployment</td></tr><tr><td>IBC</td><td>Entry 9 - bankruptcy and insolvency</td></tr></tbody></table></div>
+<p data-searchable="1">The company said that because the entries were different, the two laws were not repugnant.</p>
+<p data-searchable="1"><strong>What did ICICI Bank argue?</strong></p>
+<p data-searchable="1">The bank argued that both laws affected:</p>
+<ul><li>Recovery proceedings.</li><li>The ability to enforce liabilities.</li><li>The management of the company.</li></ul>
+<p data-searchable="1">The State law contemplated State protection and possible State intervention.</p>
+<p data-searchable="1">The IBC established its own moratorium and professional management system.</p>
+<p data-searchable="1">Both could not operate together in the relevant situation.</p>
+<p data-searchable="1"><strong>What did the Supreme Court decide?</strong></p>
+<p data-searchable="1">The Supreme Court agreed with ICICI.</p>
+<p data-searchable="1">It found that the two laws conflicted in their actual operation.</p>
+<p data-searchable="1">It applied:</p>
+<ul><li>Article 254(1) of the Constitution.</li><li>Section 238 of the IBC.</li></ul>
+<p data-searchable="1">The IBC prevailed over the inconsistent State law.</p>
+<h4 id="ch2-s9" data-searchable="1">What does repugnancy mean?</h4>
+<p data-searchable="1">Repugnancy is a legal conflict between laws.</p>
+<p data-searchable="1">Imagine:</p>
+<ul><li>Law A says that something is permitted.</li><li>Law B says that the same thing must not happen.</li></ul>
+<p data-searchable="1">If both cannot operate together in the relevant field, there may be repugnancy.</p>
+<p data-searchable="1"><strong>What is Article 254(1)?</strong></p>
+<p data-searchable="1">It deals with conflict between State legislation and Parliamentary legislation on Concurrent List subjects.</p>
+<p data-searchable="1">Generally, when the two laws conflict, the Parliamentary law prevails to the extent of the conflict, subject to the constitutional exceptions.</p>
+<p data-searchable="1"><strong>What is Section 238?</strong></p>
+<p data-searchable="1">It is the IBC's overriding-effect provision.</p>
+<p data-searchable="1">It says that the Code prevails over inconsistent provisions in other laws.</p>
+<p data-searchable="1">That is why the Court preferred the IBC in this case.</p>
+<hr>
+<h3 id="ch2-s10" data-searchable="1">C. SLIDE 6 - ARGUMENTS OF BOTH PARTIES</h3>
+<p data-searchable="1">Now we move from the questions to the actual debate.</p>
+<p data-searchable="1">Imagine two lawyers standing in front of a judge.</p>
+<p data-searchable="1">One lawyer represents Innoventive.</p>
+<p data-searchable="1">The other represents ICICI Bank.</p>
+<p data-searchable="1">Both are looking at the same facts, but they interpret the law differently.</p>
+<p data-searchable="1"><strong>The important thing to understand is that an issue is a question, while an argument is the party's explanation of why its preferred answer should be accepted.</strong></p>
+<p data-searchable="1">Your slide 6 identifies four arguments from each side.</p>
+<h3 id="ch2-s11" data-searchable="1">1. Innoventive Industries' arguments</h3>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/7CQidPMAfqp1yGJgsMZ6V8rAX96Hyd5pz5RCTBY9DavXSSsMgak7F_kv-Qn9Hg7peeCDV2JP1YEXyVar-HEuzpmP9DUPhrxI_mHpB_PJ5rJPnUM7QLAuQizSpbmLfyyNV9-TuXldb_88cNFvLRAq70P9L6IZe-yv2dLrWCU9T3FLeClGUyZUAz8W1d_3ijWr?purpose=fullsize" target="_blank" rel="noopener">![Abhishek Singhvi says no knee-jerk reaction, thorough probe needed on cash recovery incident at Delhi Judge's residence - India Today</a>](https://www.indiatoday.in/india/story/abhishek-singhvi-no-knee-jerk-reaction-thorough-probe-cash-recovery-delhi-high-court-yashwant-varma-supreme-court-2699129-2025-03-26)</p>
+<p data-searchable="1"><strong>Represented by Dr. A.M. Singhvi</strong></p>
+<p data-searchable="1">Senior Advocate for Innoventive Industries.</p>
+<h4 id="ch2-s12" data-searchable="1">Argument 1 - Temporary suspension of liabilities</h4>
+<p data-searchable="1"><strong>What did the company say?</strong></p>
+<p data-searchable="1">Innoventive argued that the Maharashtra government had issued two relief-undertaking notifications.</p>
+<p data-searchable="1">These notifications temporarily suspended certain liabilities and proceedings for their enforcement.</p>
+<p data-searchable="1">Therefore, according to the company, its liabilities were protected when ICICI filed the insolvency application.</p>
+<p data-searchable="1"><strong>Why did this matter?</strong></p>
+<p data-searchable="1">Because Innoventive wanted the Court to recognise the State protection as a reason why the debt could not be treated as payable for Section 7 purposes.</p>
+<p data-searchable="1"><strong>What is the easy example?</strong></p>
+<p data-searchable="1">Imagine you owe ₹10,000 to someone.</p>
+<p data-searchable="1">The government gives you a legally valid temporary protection from a particular recovery action.</p>
+<p data-searchable="1">You argue that the creditor should not be able to proceed against you during that protection period.</p>
+<p data-searchable="1">That is the basic reasoning used by Innoventive.</p>
+<p data-searchable="1"><strong>Why did the argument fail?</strong></p>
+<p data-searchable="1">The Supreme Court held that the IBC overrode the inconsistent State law in the circumstances of the case.</p>
+<p data-searchable="1">The company could not use the Maharashtra notifications to stop the insolvency process.</p>
+<h4 id="ch2-s13" data-searchable="1">Argument 2 - There was no repugnancy between the two laws</h4>
+<p data-searchable="1"><strong>What did the company say?</strong></p>
+<p data-searchable="1">Innoventive argued that the Maharashtra Act and IBC dealt with different subjects.</p>
+<p data-searchable="1">The Maharashtra Act dealt with employment and unemployment.</p>
+<p data-searchable="1">The IBC dealt with bankruptcy and insolvency.</p>
+<p data-searchable="1">Therefore, the company said the laws could coexist.</p>
+<p data-searchable="1"><strong>Why did the company make this argument?</strong></p>
+<p data-searchable="1">Because if the laws were considered to be operating in separate fields, Innoventive could argue that the State law did not have to give way to the IBC.</p>
+<p data-searchable="1"><strong>Why did the argument fail?</strong></p>
+<p data-searchable="1">The Supreme Court examined the practical operation of both laws.</p>
+<p data-searchable="1">It found that both affected the recovery of liabilities and the management of the company.</p>
+<p data-searchable="1">The laws conflicted in the relevant situation.</p>
+<p data-searchable="1">Therefore, the IBC prevailed.</p>
+<h4 id="ch2-s14" data-searchable="1">Argument 3 - The lenders failed to release MRA funds</h4>
+<p data-searchable="1"><strong>What did the company say?</strong></p>
+<p data-searchable="1">Innoventive argued that the lenders had promised to infuse funds under the Master Restructuring Agreement.</p>
+<p data-searchable="1">According to the company, those funds were not released.</p>
+<p data-searchable="1">Therefore, it argued that the bank's application was premature.</p>
+<p data-searchable="1"><strong>Understand the word premature.</strong></p>
+<p data-searchable="1">Premature means something is being done before the appropriate time.</p>
+<p data-searchable="1">For example:</p>
+<p data-searchable="1">You promise to pay your friend after receiving your monthly salary.</p>
+<p data-searchable="1">Your friend demands the money before the agreed date.</p>
+<p data-searchable="1">You may argue that the demand is premature.</p>
+<p data-searchable="1">That was the type of defence Innoventive was attempting.</p>
+<p data-searchable="1"><strong>Why did the argument fail?</strong></p>
+<p data-searchable="1">Two reasons:</p>
+<ol><li>It was raised belatedly.</li><li>The Court found the repayment obligation to be unconditional.</li></ol>
+<h4 id="ch2-s15" data-searchable="1">Argument 4 - Former directors should be allowed to appeal</h4>
+<p data-searchable="1"><strong>What did the company say?</strong></p>
+<p data-searchable="1">The former directors argued that they were personally aggrieved and also shareholders.</p>
+<p data-searchable="1">They wanted to challenge the admission order.</p>
+<p data-searchable="1">They also indicated that they could amend their appeal to reflect their position as shareholders.</p>
+<p data-searchable="1"><strong>What is the word standing?</strong></p>
+<p data-searchable="1">Standing refers to a person's legal right or authority to bring a case or appeal.</p>
+<p data-searchable="1">For example:</p>
+<p data-searchable="1">You cannot automatically file a legal challenge just because you dislike a decision.</p>
+<p data-searchable="1">You must have a legally recognised interest or authority to challenge it.</p>
+<p data-searchable="1"><strong>Why did the argument fail?</strong></p>
+<p data-searchable="1">The Supreme Court held that the former directors could not maintain an appeal in the company's name once the IRP had taken charge.</p>
+<p data-searchable="1">The former board's management powers had been displaced.</p>
+<hr>
+<h3 id="ch2-s16" data-searchable="1">2. ICICI Bank's arguments</h3>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/0zgFby3yRTosRshL853EM7mERRFFV-fI3VJx1EizY5cICrl5aMaTg_sBGHhO5rZKsoyRFAmuJUs3bj1CTrWQjb67uTciEaFNJVjsNx9po-OsvUo6s5Kdj-FFQ8KVwHEDFJktekhkyPkjckl--FLBbmuah7s4PkX2uSFz81jtE-hsEjPHpZP9NDjOha3RGjTI?purpose=fullsize" target="_blank" rel="noopener">![Administration &amp; Leadership | IIT Delhi - Abu Dhabi</a>](https://iitdabudhabi.ac.ae/administration)</p>
+<p data-searchable="1"><strong>Represented by Mr. H.N. Salve</strong></p>
+<p data-searchable="1">Senior Advocate for ICICI Bank.</p>
+<h4 id="ch2-s17" data-searchable="1">Argument 1 - The Code ends the old sick-management system</h4>
+<p data-searchable="1"><strong>What did ICICI argue?</strong></p>
+<p data-searchable="1">The bank argued that the IBC was introduced to change the way defaulting companies were managed.</p>
+<p data-searchable="1">Under the old approach, a struggling company's management could remain in control while negotiations, litigation and other proceedings continued.</p>
+<p data-searchable="1">The IBC introduced a professional insolvency framework.</p>
+<p data-searchable="1">Once insolvency admission occurred, the previous board could no longer continue managing the company as before.</p>
+<p data-searchable="1"><strong>Why did the bank argue this?</strong></p>
+<p data-searchable="1">Because Innoventive was trying to rely on State protection and other arguments to delay the insolvency process.</p>
+<p data-searchable="1">ICICI wanted the new Code to be applied as written.</p>
+<p data-searchable="1"><strong>Simple meaning:</strong></p>
+<p data-searchable="1">A company cannot indefinitely remain under the control of the same management when the statutory insolvency process has taken over.</p>
+<h4 id="ch2-s18" data-searchable="1">Argument 2 - The debtor's defence under Section 7 is narrow</h4>
+<p data-searchable="1"><strong>What did ICICI argue?</strong></p>
+<p data-searchable="1">The bank argued that the central question was whether the financial debt was due and whether the company had defaulted.</p>
+<p data-searchable="1">The debtor could argue that the debt was not actually due in law or fact.</p>
+<p data-searchable="1">But it should not be allowed to turn the admission stage into a full trial.</p>
+<p data-searchable="1"><strong>Example:</strong></p>
+<p data-searchable="1">You borrow money from a bank.</p>
+<p data-searchable="1">The repayment date comes.</p>
+<p data-searchable="1">You don't pay.</p>
+<p data-searchable="1">The bank produces the loan records and evidence of default.</p>
+<p data-searchable="1">You cannot automatically prevent admission merely by raising a general disagreement with the bank.</p>
+<p data-searchable="1">The NCLT has to apply the Section 7 test.</p>
+<p data-searchable="1">This argument was accepted by the Supreme Court.</p>
+<h4 id="ch2-s19" data-searchable="1">Argument 3 - The MRA argument was an afterthought</h4>
+<p data-searchable="1"><strong>What did ICICI argue?</strong></p>
+<p data-searchable="1">The company could have raised the question of non-release of restructuring funds in its first reply.</p>
+<p data-searchable="1">Instead, it introduced the argument on 16 January 2017.</p>
+<p data-searchable="1">The bank called this an afterthought.</p>
+<p data-searchable="1">An afterthought is an argument that is introduced later, after the original position has already been taken.</p>
+<p data-searchable="1"><strong>Why did the bank say this mattered?</strong></p>
+<p data-searchable="1">Because insolvency proceedings are time-bound.</p>
+<p data-searchable="1">The company should not be able to keep bringing fresh grounds at the last minute to delay the process.</p>
+<p data-searchable="1">The Supreme Court agreed that this defence had been raised belatedly.</p>
+<h4 id="ch2-s20" data-searchable="1">Argument 4 - Two management systems cannot operate together</h4>
+<p data-searchable="1"><strong>What did ICICI argue?</strong></p>
+<p data-searchable="1">The Maharashtra Act could permit State intervention and suspension of certain recovery proceedings.</p>
+<p data-searchable="1">The IBC provided for:</p>
+<ul><li>Its own moratorium.</li><li>Appointment of an IRP.</li><li>Transfer of management powers.</li><li>A structured insolvency resolution process.</li></ul>
+<p data-searchable="1">The bank argued that both systems could not function simultaneously in the way Innoventive claimed.</p>
+<p data-searchable="1"><strong>Why is this a strong argument?</strong></p>
+<p data-searchable="1">Because one law would attempt to control the company's position through State relief, while the other would require management through an insolvency professional.</p>
+<p data-searchable="1">The two frameworks were inconsistent.</p>
+<p data-searchable="1">The Supreme Court agreed that the IBC prevailed.</p>
+<h3 id="ch2-s21" data-searchable="1">D. Compare both parties' arguments</h3>
+<p data-searchable="1">This is the most useful revision table for slide 6.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Point of dispute</th><th>Innoventive said</th><th>ICICI Bank said</th></tr></thead><tbody><tr><td>State notifications</td><td>Liabilities were temporarily suspended</td><td>State protection could not block the IBC</td></tr><tr><td>Repugnancy</td><td>The two laws covered different fields</td><td>Their operation directly conflicted</td></tr><tr><td>MRA funding</td><td>Lenders failed to release funds</td><td>Defence was late and unsuccessful</td></tr><tr><td>Former directors</td><td>They could challenge as aggrieved parties</td><td>They lost authority to appeal for the company after IRP takeover</td></tr></tbody></table></div>
+<p data-searchable="1">(Final outcome)</p>
+<div class="stat-callout"><span class="stat-num">ICICI Bank won on the contested points.</span></div>
+<p data-searchable="1">The Supreme Court dismissed Innoventive's appeals and confirmed that the IBC process could proceed.</p>
+<h3 id="ch2-s22" data-searchable="1">E. The difference between Issues, Arguments and Decisions</h3>
+<p data-searchable="1">This is extremely important for your examination.</p>
+<p data-searchable="1">Let's use one example.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Category</th><th>Example from Innoventive</th></tr></thead><tbody><tr><td>Issue</td><td>Does the Maharashtra Act prevail over the IBC?</td></tr><tr><td>Innoventive's argument</td><td>They operate in different legal fields.</td></tr><tr><td>ICICI's argument</td><td>Their actual operation conflicts, so the IBC prevails.</td></tr><tr><td>Court's decision</td><td>The IBC prevails under Article 254(1) and Section 238.</td></tr></tbody></table></div>
+<p data-searchable="1">This is how you should structure a case-study answer:</p>
+<p data-searchable="1"><strong>Issue → Arguments of both sides → Court's reasoning → Final decision.</strong></p>
+<p data-searchable="1">That is the full logic of your Innoventive slides 5 and 6.</p>
+<hr>
+  </div>
+  <footer class="chapter-nav-footer"><a class="ch-nav-btn" href="#ch1">← Previous</a><a class="ch-nav-btn" href="#ch3">Next Section →</a></footer>
+</section>
+<section class="chapter-block" id="ch3" data-code="CASE 2 · COMPANIES ACT">
+  <header class="chapter-opener">
+    <div class="chapter-opener-meta">
+      <span>CASE 2 · COMPANIES ACT</span>
+      <span class="marks-pill">FOCUSED LESSON · SECTION 3 OF 5</span>
+    </div>
+    <h1>Cyrus Mistry &amp; Tata Motors (2016–2021)</h1>
+    <p class="chapter-opener-sub">Board Removal, Sections 100/115/169, Oppression &amp; Prejudice (241–242) &amp; Supreme Court Ruling</p>
+  </header>
+  <div class="chapter-body">
+    <div class="pink-memory-hook">
+      <div class="pink-hook-head"><span class="pink-hook-badge">EXAM MEMORY HOOK</span></div>
+      <div class="pink-hook-text">Legal compliance != good governance: Tata Group succeeded legally in SC (2021), but promoter dominance vs minority protection remains key.</div>
+    </div>
+    <h3 id="ch3-s1" data-searchable="1">Focus: Court and Tribunal Decisions</h3>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/svlMDrjnV0OTkNgSU00w8xQpxa2geVJeOtg0iTomtvpJPDiknS8iMpg3__eqm3IS7P2q3nyokfsaWOL8g29I8uHJ2jmpyH9J-27eSFWi50AOH9Iqz3vhM8xl76HZSwWdGXuD_57fhgOrgcJSoT7IagnM18gMsUXz_e05xsGiopSHBfcXchsWy2Zqvi6jXwD4?purpose=fullsize" target="_blank" rel="noopener">![Tata Group has four weeks to challenge NCLAT's reinstatement of Cyrus Mistry - BusinessToday</a>](https://www.businesstoday.in/latest/corporate/story/tata-group-has-four-weeks-to-challenge-nclat-reinstatement-cyrus-mistry-executive-chairman-240709-2019-12-18)</p>
+<p data-searchable="1">This is where we need to be especially careful.</p>
+<p data-searchable="1">Your presentation's slide 8 is titled:</p>
+<p data-searchable="1"><strong>"Mistry quit the boards, then took the fight to court."</strong></p>
+<p data-searchable="1">The timeline contains three important institutions:</p>
+<ul><li>NCLT.</li><li>NCLAT.</li><li>Supreme Court.</li></ul>
+<p data-searchable="1">It also mentions the Bombay High Court.</p>
+<p data-searchable="1">But there are two connected legal tracks, and they must not be mixed up.</p>
+<h3 id="ch3-s2" data-searchable="1">A. First understand the difference between the two legal disputes</h3>
+<h4 id="ch3-s3" data-searchable="1">Dispute 1 - The Tata Motors EGM</h4>
+<p data-searchable="1">On 22 December 2016, Tata Motors held an Extraordinary General Meeting.</p>
+<p data-searchable="1">Mistry had resigned on 19 December.</p>
+<p data-searchable="1">Therefore, his proposed removal resolution was not put to vote.</p>
+<p data-searchable="1">Wadia's proposed removal resolution was put to vote and passed.</p>
+<p data-searchable="1">A related proceeding was taken to the Bombay High Court concerning promoter voting.</p>
+<h4 id="ch3-s4" data-searchable="1">Dispute 2 - The oppression and mismanagement petition</h4>
+<p data-searchable="1">After the Tata Group leadership dispute, two Mistry-associated companies challenged the conduct of Tata Sons and its majority-controlled management.</p>
+<p data-searchable="1">They alleged oppression and mismanagement.</p>
+<p data-searchable="1">This petition eventually travelled through:</p>
+<p data-searchable="1">NCLT → NCLAT → Supreme Court.</p>
+<p data-searchable="1"><strong>The 2021 Supreme Court judgment mainly decided the second dispute, not the original Tata Motors EGM voting exercise.</strong></p>
+<p data-searchable="1">This is a crucial distinction.</p>
+<hr>
+<h3 id="ch3-s5" data-searchable="1">B. First understand the legal words used in the court case</h3>
+<p data-searchable="1">Before looking at the decisions, learn three terms.</p>
+<h4 id="ch3-s6" data-searchable="1">1. Oppression</h4>
+<p data-searchable="1">Oppression means unfairly harsh or prejudicial conduct towards members of a company.</p>
+<p data-searchable="1">Imagine you own shares in a company.</p>
+<p data-searchable="1">Another group of shareholders controls the company.</p>
+<p data-searchable="1">They use their power to unfairly disadvantage you.</p>
+<p data-searchable="1">For example:</p>
+<ul><li>They deliberately prevent you from exercising your shareholder rights.</li><li>They misuse corporate powers against your interests.</li><li>They systematically exclude or unfairly prejudice a minority shareholder.</li></ul>
+<p data-searchable="1">Such conduct may potentially amount to oppression, depending on the facts.</p>
+<h4 id="ch3-s7" data-searchable="1">2. Mismanagement</h4>
+<p data-searchable="1">Mismanagement means improper handling of a company's affairs.</p>
+<p data-searchable="1">For example:</p>
+<ul><li>Serious misuse of company funds.</li><li>Improper transactions.</li><li>Decisions damaging the company's interests.</li><li>Unfair interference in company management.</li></ul>
+<h4 id="ch3-s8" data-searchable="1">3. Reinstatement</h4>
+<p data-searchable="1">Reinstatement means restoring someone to a position they previously held.</p>
+<p data-searchable="1">For example:</p>
+<p data-searchable="1">Mistry is removed as Executive Chairman.</p>
+<p data-searchable="1">A tribunal later says:</p>
+<p data-searchable="1">"Restore him to the position he held before removal."</p>
+<p data-searchable="1">That is reinstatement.</p>
+<p data-searchable="1">These three words are very important for understanding the NCLAT and Supreme Court decisions.</p>
+<h3 id="ch3-s9" data-searchable="1">C. Which legal provisions were involved?</h3>
+<p data-searchable="1">The later court battle involved Sections 241, 242 and 244 of the Companies Act, 2013.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Section</th><th>Simple meaning</th></tr></thead><tbody><tr><td>Section 241</td><td>Allows eligible members to complain about oppression or prejudicial conduct and mismanagement</td></tr><tr><td>Section 242</td><td>Gives NCLT powers to grant relief in appropriate oppression and mismanagement cases</td></tr><tr><td>Section 244</td><td>Prescribes eligibility requirements for members bringing such petitions, with power to waive certain requirements</td></tr></tbody></table></div>
+<p data-searchable="1"><strong>Section 241 is the right to complain.</strong></p>
+<p data-searchable="1"><strong>Section 242 is about what the tribunal can do if the legal requirements are satisfied.</strong></p>
+<p data-searchable="1"><strong>Section 244 is about who is allowed to bring the complaint.</strong></p>
+<p data-searchable="1">The distinction is important.</p>
+<hr>
+<div class="stat-callout"><span class="stat-num">D. THE COMPLETE COURT AND TRIBUNAL TIMELINE</span></div>
+<div class="stat-callout"><span class="stat-num">The legal journey: 2016-2021</span></div>
+<ol><li><strong>16 December 2016 - Bombay High Court</strong></li></ol>
+<p data-searchable="1">Declined to restrain promoters from voting at the EGMs.</p>
+<ol><li><strong>December 2016 - NCLT petition</strong></li></ol>
+<p data-searchable="1">Mistry-associated companies filed an oppression and mismanagement petition against Tata Sons.</p>
+<ol><li><strong>March-April 2017 - NCLT</strong></li></ol>
+<p data-searchable="1">Initially rejected the petition as not maintainable and rejected the waiver request.</p>
+<ol><li><strong>21 September 2017 - NCLAT</strong></li></ol>
+<p data-searchable="1">Granted waiver of the eligibility requirement and sent the matter back to NCLT for consideration on merits.</p>
+<ol><li><strong>9 July 2018 - NCLT</strong></li></ol>
+<p data-searchable="1">Dismissed the petition on its merits.</p>
+<ol><li>(Appeal allowed)</li></ol>
+<p data-searchable="1"><strong>18 December 2019 - NCLAT</strong></p>
+<p data-searchable="1">Set aside NCLT's decision, held the conduct oppressive and prejudicial, and directed Mistry's reinstatement, along with other relief.</p>
+<ol><li>(Final decision)</li></ol>
+<p data-searchable="1"><strong>26 March 2021 - Supreme Court</strong></p>
+<p data-searchable="1">Set aside NCLAT's order and upheld Tata Sons' position.</p>
+<p data-searchable="1">Your presentation slide 8 covers the four major stages from December 2016 to March 2021. Your written report describes the same sequence.</p>
+<p data-searchable="1">Let's now understand every decision, because merely memorising the dates is not enough.</p>
+<h3 id="ch3-s10" data-searchable="1">E. DECISION 1 - BOMBAY HIGH COURT</h3>
+<p data-searchable="1">(16 December 2016)</p>
+<p data-searchable="1"><strong>What was the dispute?</strong></p>
+<p data-searchable="1">You already know Tata Sons held a significant shareholding in Tata Motors.</p>
+<p data-searchable="1">The Tata Motors EGM was being arranged.</p>
+<p data-searchable="1">The promoter shareholders wanted to exercise their voting rights at the meeting.</p>
+<p data-searchable="1">Wadia's side sought to prevent the promoters from voting.</p>
+<p data-searchable="1"><strong>What does restrain mean?</strong></p>
+<p data-searchable="1">To restrain someone means to legally prevent them from doing something.</p>
+<p data-searchable="1">For example:</p>
+<p data-searchable="1">Imagine someone is about to publish confidential material.</p>
+<p data-searchable="1">You approach a court and request an order stopping that publication.</p>
+<p data-searchable="1">You are asking the court to restrain the person.</p>
+<p data-searchable="1"><strong>What was the decision?</strong></p>
+<p data-searchable="1">The Bombay High Court declined to restrain the promoters from voting at the EGMs.</p>
+<p data-searchable="1">What does that mean?</p>
+<p data-searchable="1">The Court did not grant the requested interim protection to stop the voting.</p>
+<p data-searchable="1">The promoters were therefore not prevented by that order from exercising their voting rights.</p>
+<h4 id="ch3-s11" data-searchable="1">Important: Was this a final decision that the promoters were always right?</h4>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">This was a decision concerning the request for interim restraint.</p>
+<p data-searchable="1">It was not the final Supreme Court decision on the larger oppression and mismanagement dispute.</p>
+<p data-searchable="1"><strong>Remember:</strong> Refusing an interim injunction does not automatically mean the court has finally decided every question about the underlying dispute.</p>
+<p data-searchable="1">Your report mentions this development separately from the later NCLT proceedings.</p>
+<hr>
+<h3 id="ch3-s12" data-searchable="1">F. DECISION 2 - NCLT: THE FIRST STAGE OF OPPRESSION AND MISMANAGEMENT LITIGATION</h3>
+<p data-searchable="1">(December 2016 onwards)</p>
+<p data-searchable="1">Now we reach the main legal proceedings.</p>
+<h4 id="ch3-s13" data-searchable="1">Who filed the petition?</h4>
+<p data-searchable="1">Two companies associated with the Mistry family's Shapoorji Pallonji Group:</p>
+<ol><li>Cyrus Investments Private Limited.</li><li>Sterling Investment Corporation Private Limited.</li></ol>
+<p data-searchable="1">They approached the NCLT under Sections 241 and 242 of the Companies Act, 2013.</p>
+<p data-searchable="1">What did they complain about?</p>
+<p data-searchable="1">They alleged that the affairs of Tata Sons were being conducted in an oppressive and prejudicial manner.</p>
+<h4 id="ch3-s14" data-searchable="1">What is the Shapoorji Pallonji Group?</h4>
+<p data-searchable="1">It is the business group associated with the Mistry family.</p>
+<p data-searchable="1">In this litigation, the Tata Group and the Shapoorji Pallonji Group were on opposite sides.</p>
+<h4 id="ch3-s15" data-searchable="1">1. Why did the petition create a problem under Section 244?</h4>
+<p data-searchable="1">Remember, Section 244 deals with eligibility.</p>
+<p data-searchable="1">The two complainant companies together held approximately 2% of Tata Sons' issued share capital, according to the Supreme Court's account.</p>
+<p data-searchable="1">Ordinarily, Section 244 requires the relevant shareholder threshold to be satisfied before members can apply under Section 241.</p>
+<p data-searchable="1">The ordinary threshold includes members holding at least one-tenth of the issued share capital, subject to the statutory conditions.</p>
+<p data-searchable="1">But the law also allows the NCLT to waive certain eligibility requirements.</p>
+<h4 id="ch3-s16" data-searchable="1">What is a waiver?</h4>
+<p data-searchable="1">A waiver means permission to avoid a particular requirement in an eligible case.</p>
+<p data-searchable="1">Imagine your college says:</p>
+<p data-searchable="1">"Students must have attended 75% of classes to take the examination."</p>
+<p data-searchable="1">But you have a genuine exceptional circumstance.</p>
+<p data-searchable="1">You request permission to be exempted from that particular requirement.</p>
+<p data-searchable="1">That is the basic meaning of waiver.</p>
+<p data-searchable="1">The two Mistry-associated companies asked the NCLT to waive the eligibility requirement so that their petition could proceed.</p>
+<h4 id="ch3-s17" data-searchable="1">2. What happened initially at the NCLT?</h4>
+<p data-searchable="1">The initial procedural decisions were:</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Date</th><th>NCLT decision</th></tr></thead><tbody><tr><td>6 March 2017</td><td>Main petition held not maintainable because of the shareholding qualification</td></tr><tr><td>17 April 2017</td><td>Waiver application dismissed</td></tr></tbody></table></div>
+<p data-searchable="1">This was not yet the final decision on all the allegations.</p>
+<p data-searchable="1">It was a decision about whether the petitioners were eligible to proceed.</p>
+<h4 id="ch3-s18" data-searchable="1">3. NCLAT intervenes in September 2017</h4>
+<p data-searchable="1">The two companies appealed.</p>
+<p data-searchable="1">On 21 September 2017, NCLAT granted a waiver of the Section 244 eligibility requirement.</p>
+<p data-searchable="1">It sent the matter back to the NCLT for consideration on the merits.</p>
+<p data-searchable="1"><strong>What does consideration on the merits mean?</strong></p>
+<p data-searchable="1">It means the tribunal will now examine the actual substance of the allegations.</p>
+<p data-searchable="1">For example:</p>
+<ul><li>Was there oppression?</li><li>Was there mismanagement?</li><li>Were the shareholders treated unfairly?</li><li>Did the majority misuse its control?</li></ul>
+<p data-searchable="1">This was a procedural victory for the Mistry side, not a final victory on the actual allegations.</p>
+<p data-searchable="1">The Supreme Court later explained this entire procedural sequence. <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">165 ‘oppressive’ action by contesting Respondents</a>]</p>
+<h4 id="ch3-s19" data-searchable="1">4. What allegations were raised against Tata Sons?</h4>
+<p data-searchable="1">This is important because it helps explain why the case went beyond Mistry's removal.</p>
+<p data-searchable="1">The complaint included several categories:</p>
+<p data-searchable="1"><strong>A. Control of the Tata Sons board</strong></p>
+<p data-searchable="1">The petitioners alleged that Tata Trusts and their nominee directors exercised excessive control through certain Articles of Association.</p>
+<p data-searchable="1">What are Articles of Association?</p>
+<p data-searchable="1">Think of them as a company's internal rulebook.</p>
+<p data-searchable="1">They explain how the company is governed.</p>
+<p data-searchable="1"><strong>B. Removal of Cyrus Mistry</strong></p>
+<p data-searchable="1">The petitioners challenged his removal as Executive Chairman on 24 October 2016.</p>
+<p data-searchable="1"><strong>C. Tata Teleservices and other business transactions</strong></p>
+<p data-searchable="1">They raised questions about certain transactions involving C. Sivasankaran, Sterling Group companies and Tata Teleservices.</p>
+<p data-searchable="1"><strong>D. Corus acquisition</strong></p>
+<p data-searchable="1">They questioned the business decision involving the acquisition of Corus Group.</p>
+<p data-searchable="1"><strong>E. Nano project</strong></p>
+<p data-searchable="1">They raised concerns about the commercial performance and management of the Nano car project.</p>
+<p data-searchable="1"><strong>F. Inter-corporate bridge loan</strong></p>
+<p data-searchable="1">They questioned a bridge loan involving Sterling Computers.</p>
+<p data-searchable="1">A bridge loan is a temporary loan provided to meet immediate financial requirements until longer-term financing becomes available.</p>
+<p data-searchable="1"><strong>G. NTT DoCoMo dispute</strong></p>
+<p data-searchable="1">They raised issues concerning Tata Teleservices and the dispute involving NTT DoCoMo.</p>
+<p data-searchable="1"><strong>H. Transactions involving Mehli Mistry</strong></p>
+<p data-searchable="1">They also raised allegations relating to certain transactions, property and alleged personal favours.</p>
+<p data-searchable="1">These are allegations made by the petitioners. They should not be treated as established facts merely because they were included in a legal petition. <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h4 id="ch3-s20" data-searchable="1">5. What did the NCLT decide on 9 July 2018?</h4>
+<p data-searchable="1">(Petition dismissed)</p>
+<p data-searchable="1">This is the main NCLT decision shown on your slide 8.</p>
+<p data-searchable="1">After hearing the matter on its merits, the NCLT dismissed the oppression and mismanagement petition.</p>
+<p data-searchable="1">Why is this important?</p>
+<p data-searchable="1">Because the Mistry side had already overcome the eligibility problem through the waiver granted by NCLAT.</p>
+<p data-searchable="1">Now the NCLT had examined the allegations themselves.</p>
+<p data-searchable="1">It did not grant the relief sought.</p>
+<p data-searchable="1">The NCLAT later criticised certain remarks made by the NCLT against the petitioners and Mistry, and ordered those remarks to be expunged.</p>
+<p data-searchable="1">What does expunged mean?</p>
+<p data-searchable="1">It means removed from the record.</p>
+<p data-searchable="1"><strong>Easy way to remember the NCLT decision:</strong></p>
+<p data-searchable="1">The Mistry side won permission to bring the petition, but lost the actual case at the NCLT on 9 July 2018.</p>
+<p data-searchable="1"><a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">[165 ‘oppressive’ action by contesting Respondents</a>; <a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">165 ‘oppressive’ action by contesting Respondents</a>]</p>
+<hr>
+<h3 id="ch3-s21" data-searchable="1">G. DECISION 3 - NCLAT: THE DECISION THAT CHANGED EVERYTHING</h3>
+<p data-searchable="1">(18 December 2019)</p>
+<p data-searchable="1">This is the most dramatic decision in your slide 8.</p>
+<p data-searchable="1">Remember:</p>
+<p data-searchable="1">The NCLT dismissed the petition in July 2018.</p>
+<p data-searchable="1">The Mistry side appealed.</p>
+<p data-searchable="1">The matter went to NCLAT.</p>
+<h4 id="ch3-s22" data-searchable="1">What was NCLAT?</h4>
+<p data-searchable="1">National Company Law Appellate Tribunal.</p>
+<p data-searchable="1">It is the appellate body that reviews decisions of the NCLT.</p>
+<p data-searchable="1">Think of it like this:</p>
+<p data-searchable="1">NCLT = first specialised tribunal.</p>
+<p data-searchable="1">NCLAT = appeal tribunal.</p>
+<h4 id="ch3-s23" data-searchable="1">What did Mistry's side argue?</h4>
+<p data-searchable="1">The Mistry-associated companies argued that Tata Sons and its controlling group had acted in an oppressive and prejudicial manner.</p>
+<p data-searchable="1">They challenged the earlier NCLT decision.</p>
+<h4 id="ch3-s24" data-searchable="1">What did NCLAT decide?</h4>
+<p data-searchable="1">NCLAT allowed their appeals.</p>
+<p data-searchable="1">It set aside the NCLT's dismissal order.</p>
+<p data-searchable="1">It concluded that the conduct of the majority group and certain Tata nominees amounted to oppression and prejudice against the minority group and the company.</p>
+<h4 id="ch3-s25" data-searchable="1">Understand why NCLAT reached this conclusion</h4>
+<p data-searchable="1">The tribunal considered the overall sequence of events.</p>
+<p data-searchable="1">According to its findings, important factors included:</p>
+<ol><li>Mistry's sudden removal as Executive Chairman on 24 October 2016.</li><li>Alleged interference by Ratan Tata and certain former or nominee directors.</li><li>Concerns about the affirmative voting rights of certain trust-nominated directors.</li><li>Concerns about the conversion of Tata Sons from a public company into a private company.</li><li>The cumulative effect of various decisions on minority shareholders.</li></ol>
+<p data-searchable="1">The word <strong>cumulative</strong> is important.</p>
+<p data-searchable="1">It means looking at several actions together, rather than considering only one action in isolation.</p>
+<p data-searchable="1">NCLAT believed that the overall chain of events supported a finding of oppression and prejudicial conduct.</p>
+<h4 id="ch3-s26" data-searchable="1">What relief did NCLAT grant?</h4>
+<p data-searchable="1">Relief means the legal remedy or order granted by a tribunal.</p>
+<p data-searchable="1">Your report gives the final order's important consequences.</p>
+<p data-searchable="1"><strong>NCLAT's four main reliefs</strong></p>
+<p data-searchable="1"><strong>1. Mistry's reinstatement</strong></p>
+<p data-searchable="1">It declared the 24 October 2016 board proceedings relating to his removal illegal and directed his restoration as Executive Chairman of Tata Sons and as director of Tata companies for the remaining tenure.</p>
+<hr>
+<p data-searchable="1"><strong>2. Restrictions on Ratan Tata and nominee directors</strong></p>
+<p data-searchable="1">It directed them not to take decisions in advance that required board or shareholder decisions.</p>
+<hr>
+<p data-searchable="1"><strong>3. Restrictions on Article 75</strong></p>
+<p data-searchable="1">It restricted the company's power under Article 75 against the minority shareholders, except in exceptional circumstances and in the company's interest, with reasons recorded and communicated.</p>
+<hr>
+<p data-searchable="1"><strong>4. Tata Sons' private-company status</strong></p>
+<p data-searchable="1">It declared the Registrar of Companies' decision to recognise Tata Sons as a private company illegal.</p>
+<p data-searchable="1">These were significant orders.</p>
+<h4 id="ch3-s27" data-searchable="1">What does Article 75 mean in simple terms?</h4>
+<p data-searchable="1">Article 75 was an article in Tata Sons' Articles of Association connected with the transfer or purchase of shares in specified circumstances.</p>
+<p data-searchable="1">The NCLAT restricted its use against minority members.</p>
+<h4 id="ch3-s28" data-searchable="1">What is an affirmative voting right?</h4>
+<p data-searchable="1">Imagine the board has ten directors.</p>
+<p data-searchable="1">Ordinarily, a decision may be passed through the required majority vote.</p>
+<p data-searchable="1">But suppose certain nominated directors have a special right that requires their affirmative support for particular board decisions.</p>
+<p data-searchable="1">That is a special voting protection.</p>
+<p data-searchable="1">It is sometimes described as a veto-like right.</p>
+<p data-searchable="1">The petitioners argued that the Tata Trusts' nominee directors had excessive affirmative voting powers.</p>
+<p data-searchable="1">NCLAT considered these rights problematic.</p>
+<h4 id="ch3-s29" data-searchable="1">Why was this decision so significant?</h4>
+<p data-searchable="1">Because it did not simply order a financial remedy.</p>
+<p data-searchable="1">It tried to change the balance of power between the majority Tata Group and minority Shapoorji Pallonji Group.</p>
+<p data-searchable="1">The order affected:</p>
+<ul><li>Board control.</li><li>Management appointments.</li><li>Shareholder rights.</li><li>Tata Sons' legal status.</li><li>Mistry's position across Tata companies.</li></ul>
+<p data-searchable="1">The Tata Group challenged this decision in the Supreme Court.</p>
+<h4 id="ch3-s30" data-searchable="1">One additional detail about the NCLAT order</h4>
+<p data-searchable="1">NCLAT did not suspend its entire judgment.</p>
+<p data-searchable="1">However, it temporarily suspended the part ordering Mistry's reinstatement as Executive Chairman of Tata Sons for four weeks to allow smooth functioning of the company.</p>
+<p data-searchable="1">Other directions, including the specified director-reinstatement directions, were not suspended in the same way.</p>
+<p data-searchable="1"><a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">[165 ‘oppressive’ action by contesting Respondents</a>; <a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">165 ‘oppressive’ action by contesting Respondents</a>]</p>
+<hr>
+<h3 id="ch3-s31" data-searchable="1">H. DECISION 4 - SUPREME COURT OF INDIA</h3>
+<p data-searchable="1">(26 March 2021)</p>
+<p data-searchable="1">This is the final and most important decision in your assignment.</p>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/wDX9O2he1dqzWe3J21TqmWpJilLDyqoPUUKMi1iyzMvXNLi_A1MUbnaq_VmjlfbvGpigq20GSBW7lvbIDaAsdVyYYg9t9GIPVLjVqQsKkwYDtbAyRBWbPnHWoC32NIxr18S7-YkYGLSU1PV0agM4OTidVvjucXFbsMgXxFAH61n3n1XZzW1UeTZ3XwofDmLi?purpose=fullsize" target="_blank" rel="noopener">![Supreme Court Rules OBC Creamy Layer Cannot Be Decided Only by Parents Income 2004 DoPT Order Struck Down   - Oneindia Marathi</a>](https://marathi.oneindia.com/india/supreme-court-rules-obc-creamy-layer-cannot-be-decided-only-by-parents-income-2004-dopt-order-struck-050391.html)</p>
+<p data-searchable="1">The Tata Group challenged the NCLAT judgment before the Supreme Court.</p>
+<p data-searchable="1">The important judgment is:</p>
+<p data-searchable="1"><strong>Tata Consultancy Services Ltd. v. Cyrus Investments Pvt. Ltd. &amp; Ors.</strong></p>
+<p data-searchable="1">Date: 26 March 2021.</p>
+<p data-searchable="1">Citation: 2021 INSC 217.</p>
+<p data-searchable="1">The Supreme Court considered the larger dispute under Sections 241 and 242 of the Companies Act.</p>
+<h4 id="ch3-s32" data-searchable="1">What was the Supreme Court being asked to decide?</h4>
+<p data-searchable="1">In simple language:</p>
+<p data-searchable="1">Could the NCLAT legally declare Mistry's removal oppressive and direct his reinstatement?</p>
+<p data-searchable="1">Could it restrict the voting powers of Tata Trusts' nominated directors?</p>
+<p data-searchable="1">Could it interfere with Tata Sons' Articles of Association and its status as a private company?</p>
+<h4 id="ch3-s33" data-searchable="1">The Supreme Court examined five important questions.</h4>
+<h4 id="ch3-s34" data-searchable="1">Question 1 - Was Mistry's removal part of oppression and mismanagement?</h4>
+<p data-searchable="1">The Supreme Court explained that merely removing a director does not automatically amount to oppression.</p>
+<p data-searchable="1">The tribunal must examine whether the removal forms part of a larger pattern of conduct that is oppressive or prejudicial to members or the company.</p>
+<p data-searchable="1">This is a very important legal principle.</p>
+<p data-searchable="1">Imagine:</p>
+<p data-searchable="1">You are a director of a company.</p>
+<p data-searchable="1">The majority shareholders no longer support you.</p>
+<p data-searchable="1">They remove you through the applicable company process.</p>
+<p data-searchable="1">Does that automatically mean oppression?</p>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">The tribunal must examine whether there is a broader oppressive or prejudicial pattern.</p>
+<p data-searchable="1">The Supreme Court stated that the tribunal should not focus only on whether a director's removal was legally valid or justified in isolation.</p>
+<p data-searchable="1">It must consider whether that removal amounts to oppressive or prejudicial conduct towards members.</p>
+<p data-searchable="1">The Court found that the NCLAT had not properly examined this legal test.</p>
+<p data-searchable="1"><a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h4 id="ch3-s35" data-searchable="1">Question 2 - Did the NCLAT properly examine the evidence?</h4>
+<p data-searchable="1">The Supreme Court highlighted an important difference between the NCLT and NCLAT.</p>
+<p data-searchable="1">The NCLT had examined the various allegations individually and given findings based on the evidence.</p>
+<p data-searchable="1">But NCLAT had not specifically overturned many of those findings one by one.</p>
+<p data-searchable="1">Instead, it relied heavily on a broad conclusion about the cumulative conduct of the Tata Group.</p>
+<p data-searchable="1">The Supreme Court questioned this approach.</p>
+<p data-searchable="1">Why?</p>
+<p data-searchable="1">Because an appellate tribunal should properly explain why it disagrees with the findings of the lower tribunal.</p>
+<p data-searchable="1">It cannot merely list allegations and reach a broad conclusion without adequately addressing the evidence.</p>
+<p data-searchable="1">The Supreme Court observed that several findings of the NCLT had not been specifically reversed by NCLAT.</p>
+<p data-searchable="1">These included findings concerning:</p>
+<ul><li>Tata Teleservices and the Siva Group.</li><li>AirAsia.</li><li>Mehli Mistry transactions.</li><li>Nano car project losses.</li><li>Corus acquisition.</li></ul>
+<p data-searchable="1">The Court treated these findings as having reached finality because the relevant challenges to them had not been properly pursued.</p>
+<p data-searchable="1"><strong>Easy example:</strong></p>
+<p data-searchable="1">Imagine:</p>
+<p data-searchable="1">A school disciplinary committee investigates five allegations and gives reasons for rejecting each one.</p>
+<p data-searchable="1">The appeals committee overturns the punishment but does not explain why it disagrees with the five findings.</p>
+<p data-searchable="1">A higher court may question that decision because the reasoning is incomplete.</p>
+<p data-searchable="1">That is broadly what happened here.</p>
+<p data-searchable="1"><a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h4 id="ch3-s36" data-searchable="1">Question 3 - Did the removal of the Executive Chairman automatically make the conduct oppressive?</h4>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">The Court explained an important distinction.</p>
+<p data-searchable="1">The position of <strong>Executive Chairman</strong> is not itself a statutory office regulated in the same manner as the position of a director.</p>
+<p data-searchable="1">A board may have authority under the company's Articles and applicable law to designate or replace its Executive Chairman.</p>
+<p data-searchable="1">But the position of director is a separate statutory matter.</p>
+<p data-searchable="1">Therefore:</p>
+<ul><li>Removal from the position of Executive Chairman.</li><li>Removal from the office of director.</li></ul>
+<p data-searchable="1">These must not be treated as automatically identical.</p>
+<p data-searchable="1">The Court considered the powers of the board and the Articles of Association.</p>
+<p data-searchable="1">It did not accept that replacing Mistry as Executive Chairman, by itself, established oppression.</p>
+<p data-searchable="1"><a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h4 id="ch3-s37" data-searchable="1">Question 4 - Could NCLAT order Mistry's reinstatement?</h4>
+<p data-searchable="1">(Supreme Court: No)</p>
+<p data-searchable="1">This is one of the most important parts of the Supreme Court judgment.</p>
+<p data-searchable="1">Remember:</p>
+<p data-searchable="1">NCLAT had ordered Mistry's reinstatement as Executive Chairman and director across Tata companies.</p>
+<p data-searchable="1">The Supreme Court examined Section 242.</p>
+<p data-searchable="1">Section 242 gives the tribunal power to make orders to bring an end to the matters complained of in an oppression and mismanagement petition.</p>
+<p data-searchable="1">But does this give the tribunal unlimited authority?</p>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">The Supreme Court held that Sections 241 and 242 do not give the tribunal a general power to reinstate a removed director.</p>
+<p data-searchable="1">The Court explained that the broad phrase allowing the tribunal to make appropriate orders cannot be used to invent a power that the statute does not grant.</p>
+<p data-searchable="1">There were also additional difficulties:</p>
+<ul><li>Mistry's original term as Executive Chairman was time-limited.</li><li>The NCLAT order was passed in December 2019, after the original appointment period had run its course.</li><li>Some Tata group companies on whose boards it ordered reinstatement were not parties to the relevant petition.</li><li>Mistry had already resigned from some of those boards.</li></ul>
+<p data-searchable="1">Therefore, the Supreme Court held that the reinstatement order was not legally sustainable.</p>
+<h4 id="ch3-s38" data-searchable="1">Understand the phrase "personal service"</h4>
+<p data-searchable="1">A director's role involves personal responsibilities, qualifications and trust.</p>
+<p data-searchable="1">Courts generally do not force a company to continue a personal service relationship simply by declaring that the removed person must remain in office.</p>
+<p data-searchable="1">There are recognised exceptions under Indian law, but the Supreme Court did not find that Section 242 provided the necessary general reinstatement power in this case.</p>
+<p data-searchable="1"><strong>Simple example:</strong></p>
+<p data-searchable="1">Imagine a company appoints you to a senior leadership position.</p>
+<p data-searchable="1">The relationship depends on your professional qualifications and responsibilities.</p>
+<p data-searchable="1">A court does not automatically force the company to retain you simply because you dispute the decision.</p>
+<p data-searchable="1">The legal remedy must be one permitted by law.</p>
+<p data-searchable="1"><a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h4 id="ch3-s39" data-searchable="1">Question 5 - Could NCLAT restrict the Articles of Association and Tata Sons' corporate structure?</h4>
+<p data-searchable="1">Remember the Articles of Association?</p>
+<p data-searchable="1">They are the internal governing rules of the company.</p>
+<p data-searchable="1">The Supreme Court considered the NCLAT's restrictions on:</p>
+<ul><li>Affirmative voting rights of nominee directors.</li><li>Article 75.</li><li>The actions concerning Tata Sons' conversion from public to private company.</li></ul>
+<p data-searchable="1">The Supreme Court found that the NCLAT had overstepped its authority in granting the particular restrictions and reliefs.</p>
+<p data-searchable="1">For example:</p>
+<ul><li>The challenge to Article 75 had not been properly included in the original petition.</li><li>The pleadings and amendments were not clearly maintained.</li><li>The tribunal could not broadly neutralise an existing Article through a sweeping order without the necessary legal foundation.</li></ul>
+<p data-searchable="1">It also found that Articles 121 and related provisions could not simply be declared oppressive merely because they gave certain nominated directors special voting rights.</p>
+<p data-searchable="1">The historical consent to these provisions and the actual evidence had to be considered.</p>
+<p data-searchable="1">The Supreme Court therefore set aside the NCLAT's broad restrictions.</p>
+<p data-searchable="1"><a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h4 id="ch3-s40" data-searchable="1">So what was the final Supreme Court result?</h4>
+<div class="stat-callout"><span class="stat-num">Tata Group succeeded.</span></div>
+<p data-searchable="1">On 26 March 2021, the Supreme Court set aside the NCLAT's 18 December 2019 order.</p>
+<p data-searchable="1">The NCLAT's directions for Mistry's reinstatement and the other related reliefs did not survive.</p>
+<p data-searchable="1">The Supreme Court upheld Tata Sons' position against the oppression and mismanagement claims.</p>
+<p data-searchable="1">The original Supreme Court judgment dealt with 15 connected civil appeals: 14 challenging the NCLAT order on the Tata side and one cross-appeal from the Mistry-associated companies seeking additional relief. <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<hr>
+<h3 id="ch3-s41" data-searchable="1">I. ALL COURT AND TRIBUNAL DECISIONS IN ONE TABLE</h3>
+<p data-searchable="1">This is the most important revision table for your Cyrus Mistry assignment.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Institution</th><th>Date</th><th>What happened?</th></tr></thead><tbody><tr><td>Bombay High Court</td><td>16 December 2016</td><td>Declined to restrain promoters from voting at the EGMs</td></tr><tr><td>NCLT</td><td>6 March 2017</td><td>Initially held petition not maintainable</td></tr><tr><td>NCLT</td><td>17 April 2017</td><td>Rejected waiver application</td></tr><tr><td>NCLAT</td><td>21 September 2017</td><td>Granted waiver and sent petition back for merits hearing</td></tr><tr><td>NCLT</td><td>9 July 2018</td><td>Dismissed oppression and mismanagement petition</td></tr><tr><td>NCLAT</td><td>18 December 2019</td><td>Set aside NCLT decision and ordered Mistry's reinstatement with other reliefs</td></tr><tr><td>Supreme Court</td><td>26 March 2021</td><td>Set aside NCLAT decision and upheld Tata Sons' position</td></tr></tbody></table></div>
+<p data-searchable="1"><a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">[1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>; <a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">165 ‘oppressive’ action by contesting Respondents</a>; <a href="https://www.nclat.gov.in/sites/default/files/migration/upload/13425174335dfa10b733e05.pdf?utm_source=chatgpt.com#page=165" target="_blank" rel="noopener">165 ‘oppressive’ action by contesting Respondents</a>; <a href="https://api.sci.gov.in/supremecourt/2020/212/212_2020_31_1503_27229_Judgement_26-Mar-2021.pdf?v=20260808122259&amp;utm_source=chatgpt.com#page=1" target="_blank" rel="noopener">1 <strong>REPORTABLE</strong> IN THE SUPREME COURT OF INDIA</a>]</p>
+<h3 id="ch3-s42" data-searchable="1">J. Why did the final decision change from NCLT to NCLAT and then Supreme Court?</h3>
+<p data-searchable="1">This is a question that tests whether you understand the legal reasoning.</p>
+<p data-searchable="1"><strong>At NCLT:</strong> The tribunal examined the allegations and rejected the petition.</p>
+<p data-searchable="1"><strong>At NCLAT:</strong> The appellate tribunal disagreed and interpreted the overall conduct as oppressive and prejudicial.</p>
+<p data-searchable="1"><strong>At Supreme Court:</strong> The Court held that NCLAT had not properly reversed the NCLT's reasoned findings, had not adequately applied the legal test of oppression and had granted relief beyond its statutory powers.</p>
+<p data-searchable="1">In particular, it could not simply order reinstatement under Section 242.</p>
+<h4 id="ch3-s43" data-searchable="1">What is the most important legal lesson?</h4>
+<p data-searchable="1"><strong>A tribunal must have legal authority to grant the remedy it orders.</strong></p>
+<p data-searchable="1">Even when a tribunal believes that one party has been treated unfairly, it must stay within the powers given to it by the Companies Act.</p>
+<p data-searchable="1">That is the heart of the Supreme Court's reasoning.</p>
+<hr>
+<hr>
+  </div>
+  <footer class="chapter-nav-footer"><a class="ch-nav-btn" href="#ch2">← Previous</a><a class="ch-nav-btn" href="#ch4">Next Section →</a></footer>
+</section>
+<section class="chapter-block" id="ch4" data-code="CASE 3 · LABOUR CODES">
+  <header class="chapter-opener">
+    <div class="chapter-opener-meta">
+      <span>CASE 3 · LABOUR CODES</span>
+      <span class="marks-pill">FOCUSED LESSON · SECTION 4 OF 5</span>
+    </div>
+    <h1>Code on Wages, 2019 &amp; Industrial Relations Code, 2020</h1>
+    <p class="chapter-opener-sub">50% Wage Rule, 100-&gt;300 Retrenchment Threshold, 14/60 Strike Notice &amp; 5-yr vs 1-yr Gratuity</p>
+  </header>
+  <div class="chapter-body">
+    <div class="pink-memory-hook">
+      <div class="pink-hook-head"><span class="pink-hook-badge">EXAM MEMORY HOOK</span></div>
+      <div class="pink-hook-text">Watch 50% exclusion add-back on ₹1,00,000 pay, 100-&gt;300 worker threshold jump, and 5-year vs 1-year fixed-term gratuity.</div>
+    </div>
+    <h3 id="ch4-s1" data-searchable="1">Focus: Slide 7 - What the old law said versus what it says now</h3>
+<p data-searchable="1">(Complete comparison lesson)</p>
+<p data-searchable="1">This is the easiest of the three topics to visualise.</p>
+<p data-searchable="1">Your slide 7 is a comparison table.</p>
+<p data-searchable="1">It asks:</p>
+<p data-searchable="1"><strong>Before the new Labour Codes, what were the rules? And after the new Labour Codes, what changed?</strong></p>
+<p data-searchable="1">Think of it like this:</p>
+<p data-searchable="1">Imagine your college has an old rulebook.</p>
+<p data-searchable="1">The college decides to introduce a new rulebook.</p>
+<p data-searchable="1">You want to compare:</p>
+<ul><li>What was the old rule?</li><li>What is the new rule?</li><li>Why was it changed?</li><li>Who benefits?</li><li>Who faces additional responsibilities?</li></ul>
+<p data-searchable="1">That is exactly what we will do.</p>
+<h3 id="ch4-s2" data-searchable="1">A. First, understand the two different areas</h3>
+<p data-searchable="1">Before looking at the table, remember that the two Codes deal with different things.</p>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/7ohcqIji978PQXPv5dt8R69_qG0jvywAjqEKKe5nV_rATNmlUCsHyS5L7_ORtSMi-5a4ly6mcsU436KhQLxIVo8h5NO1bKcxlpxb9eUQutdrBkzqgy8JX7618OY2WRbK01GoL1qSWJ3gQjxM6yX06F3EW4P2oWMUQAIVzcIvntT9alSC2d4VfyaIvK2irfG5?purpose=fullsize" target="_blank" rel="noopener">![Earn Rs 12 lakh or Rs 30 lakh? See how your gratuity changes with 50% basic pay - India Today</a>](https://www.indiatoday.in/business/personal-finance/story/earn-rs-12-lakh-or-rs-30-lakh-see-how-your-gratuity-changes-with-50-basic-pay-2895814-2026-04-14)</p>
+<p data-searchable="1"><strong>Code on Wages, 2019</strong></p>
+<p data-searchable="1">Main question:</p>
+<p data-searchable="1">How much should employees be paid, and when should they receive their money?</p>
+<p data-searchable="1"><a href="https://images.openai.com/static-rsc-4/X7v4vyPugSgArYHTkUDellOrJgUyIUGZEue95ZazjhXhIULv1T-xMfpmsuckQ1ffDBBKlHbgkE0QuE9SESsJ5Ve3jRDDf8uHz3xVZocKHDhYWj1wJYBDfPtAlyElByOzZ9q0n5DKoCRq2Odx70want2zw__DN-o4Co-NrfCeT43u9JiEml4H8fSjUXfiNmPk?purpose=fullsize" target="_blank" rel="noopener">![International solidarity secures agreement for workers | IndustriALL</a>](https://www.industriall-union.org/international-solidarity-secures-agreement-for-workers)</p>
+<p data-searchable="1"><strong>Industrial Relations Code, 2020</strong></p>
+<p data-searchable="1">Main question:</p>
+<p data-searchable="1">How should employers and workers manage their relationship, disputes and employment conditions?</p>
+<p data-searchable="1">Your slide 7 puts the changes from both Codes together.</p>
+<p data-searchable="1">It has nine major comparison rows.</p>
+<p data-searchable="1">Let's understand all nine.</p>
+<hr>
+<h3 id="ch4-s3" data-searchable="1">B. OLD LAW VS NEW LAW - NINE IMPORTANT CHANGES</h3>
+<h4 id="ch4-s4" data-searchable="1">CHANGE 1 - Minimum wage coverage</h4>
+<p data-searchable="1">(Code on Wages, 2019)</p>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Scheduled employments only.</p>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">All employees within the Code's scope.</p>
+<p data-searchable="1">First, what is minimum wage?</p>
+<p data-searchable="1">Minimum wage is the lowest amount an employer is legally required to pay an eligible employee for their work.</p>
+<p data-searchable="1">Imagine you work in a factory.</p>
+<p data-searchable="1">The government fixes the minimum wage applicable to your category of employment.</p>
+<p data-searchable="1">Your employer cannot simply decide to pay you less.</p>
+<p data-searchable="1">That is the basic idea.</p>
+<p data-searchable="1"><strong>What was the old law?</strong></p>
+<p data-searchable="1">Under the Minimum Wages Act, 1948, minimum wage protection was connected to scheduled employments.</p>
+<p data-searchable="1">What are scheduled employments?</p>
+<p data-searchable="1">These were particular employment categories listed in the law.</p>
+<p data-searchable="1">For example:</p>
+<p data-searchable="1">The government might list certain manufacturing, agricultural or industrial employment categories for which minimum wages were fixed.</p>
+<p data-searchable="1">The coverage depended on the employment being within the statutory schedule.</p>
+<p data-searchable="1">This could leave gaps in wage protection.</p>
+<p data-searchable="1"><strong>What is the new law?</strong></p>
+<p data-searchable="1">The Code on Wages, 2019 extends the minimum-wage framework to all employees covered by the Code, instead of limiting it to scheduled employments.</p>
+<h4 id="ch4-s5" data-searchable="1">Example</h4>
+<p data-searchable="1">Imagine:</p>
+<ul><li>Person A works in a manufacturing factory.</li><li>Person B works in a different category of business.</li><li>Both fall within the Code's definition of employee.</li></ul>
+<p data-searchable="1">Under the new framework, minimum-wage protection is no longer dependent on whether their employment falls within a pre-existing scheduled-employment list.</p>
+<h4 id="ch4-s6" data-searchable="1">Why is this change important?</h4>
+<p data-searchable="1">For employees:</p>
+<p data-searchable="1">More people receive statutory minimum-wage protection.</p>
+<p data-searchable="1">For employers:</p>
+<p data-searchable="1">More categories of employment must be considered when fixing and reviewing wages.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = scheduled employments.</p>
+<p data-searchable="1">New = broader minimum-wage coverage for all employees within the Code.</p>
+<hr>
+<h4 id="ch4-s7" data-searchable="1">CHANGE 2 - One definition of wages</h4>
+<p data-searchable="1">(Code on Wages, 2019)</p>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Different definitions of wages under different Acts.</p>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">One common definition, with the 50% exclusion rule.</p>
+<p data-searchable="1">This is one of the most important changes.</p>
+<p data-searchable="1"><strong>First, what are wages?</strong></p>
+<p data-searchable="1">Wages are the monetary remuneration given to an employee for working.</p>
+<p data-searchable="1">But there is a complication.</p>
+<p data-searchable="1">Imagine your monthly salary is ₹50,000.</p>
+<p data-searchable="1">It is divided into:</p>
+<ul><li>Basic salary.</li><li>Dearness allowance.</li><li>House rent allowance.</li><li>Other allowances.</li></ul>
+<p data-searchable="1">Which components should count as wages for calculating statutory benefits?</p>
+<p data-searchable="1">This was a problem under the old legal framework.</p>
+<p data-searchable="1">Different labour laws used different definitions.</p>
+<p data-searchable="1">For example, the definition of wages under the Payment of Wages Act was not necessarily identical to the definition under other wage-related laws.</p>
+<p data-searchable="1">This created confusion.</p>
+<p data-searchable="1"><strong>What is the new law?</strong></p>
+<p data-searchable="1">The Code on Wages introduces a common statutory definition.</p>
+<p data-searchable="1">It includes:</p>
+<ol><li>Basic pay.</li><li>Dearness allowance.</li><li>Retaining allowance, if any.</li></ol>
+<p data-searchable="1">Certain components are excluded.</p>
+<p data-searchable="1">However, there is a special rule.</p>
+<p data-searchable="1"><strong>The 50% rule.</strong></p>
+<p data-searchable="1">If the specified excluded components exceed 50% of total remuneration, the excess must be added back to wages.</p>
+<p data-searchable="1">Let's understand through a salary example.</p>
+<h3 id="ch4-s8" data-searchable="1">Illustrative monthly salary</h3>
+<div class="stat-callout"><span class="stat-num">₹1,00,000</span></div>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Salary component</th><th>Amount</th></tr></thead><tbody><tr><td>Basic + DA</td><td>₹30,000</td></tr><tr><td>Other allowances</td><td>₹70,000</td></tr><tr><td>Total</td><td><strong>₹1,00,000</strong></td></tr></tbody></table></div>
+<hr>
+<p data-searchable="1"><strong>Step 1: Find 50% of remuneration.</strong></p>
+<p data-searchable="1">50% of ₹1,00,000 = ₹50,000.</p>
+<p data-searchable="1"><strong>Step 2: Find the excess exclusions.</strong></p>
+<p data-searchable="1">₹70,000 - ₹50,000 = ₹20,000.</p>
+<p data-searchable="1"><strong>Step 3: Add the excess back.</strong></p>
+<p data-searchable="1">₹30,000 + ₹20,000 = ₹50,000.</p>
+<p data-searchable="1">Illustrative wage base</p>
+<div class="stat-callout"><span class="stat-num">₹50,000</span></div>
+<p data-searchable="1">Earlier illustrative basic + DA base: ₹30,000.</p>
+<h4 id="ch4-s9" data-searchable="1">Why does the government want this?</h4>
+<p data-searchable="1">Because employers should not be able to artificially keep the statutory wage base very low by moving too much remuneration into excluded allowances.</p>
+<h4 id="ch4-s10" data-searchable="1">Who benefits?</h4>
+<p data-searchable="1">Employees may receive higher wage-linked statutory benefits, such as gratuity.</p>
+<h4 id="ch4-s11" data-searchable="1">Who faces additional costs?</h4>
+<p data-searchable="1">Employers may have to recognise higher liabilities for employee benefits.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = different wage definitions.</p>
+<p data-searchable="1">New = one definition + 50% rule.</p>
+<p data-searchable="1"><a href="https://www.indiacode.nic.in/bitstream/123456789/15793/1/aA2019-29.pdf?v=20260619075209&amp;utm_source=chatgpt.com#page=7" target="_blank" rel="noopener">[The Code on Wages, 2019</a>; <a href="https://www.labour.gov.in/static/uploads/2025/06/c328da14bbb15fc4ad571dc33e7a4ab3.pdf?v=20261202122612&amp;utm_source=chatgpt.com#page=4" target="_blank" rel="noopener">The Code on Wages 2019 No. 29 of 2019</a>]</p>
+<hr>
+<h4 id="ch4-s12" data-searchable="1">CHANGE 3 - Timely payment of wages</h4>
+<p data-searchable="1">(Code on Wages, 2019)</p>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Different payment provisions and coverage under separate laws.</p>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Common statutory payment deadlines, including two working days for specified exit situations.</p>
+<p data-searchable="1">First, imagine you work in a company.</p>
+<p data-searchable="1">You complete your work for the month.</p>
+<p data-searchable="1">You expect your salary.</p>
+<p data-searchable="1">But the employer keeps delaying it.</p>
+<p data-searchable="1">You ask HR:</p>
+<p data-searchable="1">"When will I receive my salary?"</p>
+<p data-searchable="1">They reply:</p>
+<p data-searchable="1">"We will pay when we have time."</p>
+<p data-searchable="1">That is exactly the kind of problem wage-payment laws seek to prevent.</p>
+<p data-searchable="1"><strong>What was the old law?</strong></p>
+<p data-searchable="1">The earlier system had separate payment provisions.</p>
+<p data-searchable="1">The Payment of Wages Act prescribed deadlines for employees and establishments covered by it.</p>
+<p data-searchable="1">However, there was no single universal exit-payment framework covering every employee in the way your comparison slide intends to illustrate.</p>
+<p data-searchable="1"><em>Important correction to the slide's shorthand:</em> It should not be understood as saying that there were literally no statutory wage-payment deadlines before the new Code. There were deadlines under the earlier law, but coverage and requirements were fragmented.</p>
+<p data-searchable="1"><strong>What is the new law?</strong></p>
+<p data-searchable="1">The Code on Wages establishes a more uniform statutory payment framework.</p>
+<p data-searchable="1">Under Section 17:</p>
+<ul><li>Daily wages are paid at the end of the shift.</li><li>Weekly wages are paid before the weekly holiday.</li><li>Fortnightly wages are paid before the end of the second day after the fortnight.</li><li>Monthly wages are paid before the seventh day of the succeeding month.</li></ul>
+<p data-searchable="1">There is also a particularly important rule for an employee who:</p>
+<ul><li>Resigns.</li><li>Is dismissed.</li><li>Is removed.</li><li>Is retrenched.</li><li>Becomes unemployed due to closure of the establishment.</li></ul>
+<p data-searchable="1">The wages payable in these specified situations are generally required to be paid within two working days.</p>
+<h4 id="ch4-s13" data-searchable="1">Example</h4>
+<p data-searchable="1">Imagine you resign on Monday.</p>
+<p data-searchable="1">Your employer cannot simply keep your earned final wages pending indefinitely.</p>
+<p data-searchable="1">The statutory general deadline is two working days, subject to the Code and any applicable variation allowed by the government.</p>
+<h4 id="ch4-s14" data-searchable="1">Why is this change important?</h4>
+<p data-searchable="1">For employees:</p>
+<p data-searchable="1">They receive money they have earned within a predictable period.</p>
+<p data-searchable="1">For employers:</p>
+<p data-searchable="1">Payroll and exit procedures must be organised properly.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = separate deadlines and limited coverage.</p>
+<p data-searchable="1">New = broader statutory payment rules and two-working-day final wage payment in specified exit situations.</p>
+<p data-searchable="1"><a href="https://www.labour.gov.in/static/uploads/2025/06/c328da14bbb15fc4ad571dc33e7a4ab3.pdf?v=20261202122612&amp;utm_source=chatgpt.com#page=4" target="_blank" rel="noopener">[The Code on Wages 2019 No. 29 of 2019</a>]</p>
+<hr>
+<h4 id="ch4-s15" data-searchable="1">CHANGE 4 - Inspection system</h4>
+<p data-searchable="1">(Code on Wages and Industrial Relations Code)</p>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Inspectors.</p>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Inspector-cum-Facilitators.</p>
+<p data-searchable="1">First, who is a labour inspector?</p>
+<p data-searchable="1">A labour inspector is an official who checks whether an employer follows applicable labour laws.</p>
+<p data-searchable="1">For example, the inspector may check:</p>
+<ul><li>Wage records.</li><li>Payment registers.</li><li>Employment records.</li><li>Working conditions.</li><li>Compliance documents.</li></ul>
+<p data-searchable="1"><strong>What was the old system?</strong></p>
+<p data-searchable="1">Different labour laws had their own inspection frameworks and procedures.</p>
+<p data-searchable="1">This could make compliance complicated for businesses.</p>
+<p data-searchable="1"><strong>What is the new system?</strong></p>
+<p data-searchable="1">The new Codes introduce the Inspector-cum-Facilitator concept.</p>
+<p data-searchable="1">Let's break the word down:</p>
+<ul><li>Inspector = person who checks compliance.</li><li>Facilitator = person who helps or guides others.</li></ul>
+<p data-searchable="1">So the official has a dual role.</p>
+<p data-searchable="1">They can check whether employers are following the law.</p>
+<p data-searchable="1">They can also guide employers on compliance and help them understand their obligations.</p>
+<h4 id="ch4-s16" data-searchable="1">Example</h4>
+<p data-searchable="1">Imagine you open a small factory.</p>
+<p data-searchable="1">You are unfamiliar with a new wage-record requirement.</p>
+<p data-searchable="1">Under the facilitator approach, the official's function includes helping you understand the requirement, not simply penalising you.</p>
+<p data-searchable="1">This does not mean the inspector has lost enforcement powers.</p>
+<p data-searchable="1">Inspection and enforcement remain important.</p>
+<h4 id="ch4-s17" data-searchable="1">Why is this change important?</h4>
+<p data-searchable="1">For employers:</p>
+<p data-searchable="1">It can reduce confusion and encourage voluntary compliance.</p>
+<p data-searchable="1">For employees:</p>
+<p data-searchable="1">It is intended to improve effective compliance with labour protections.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = Inspector.</p>
+<p data-searchable="1">New = Inspector + Facilitator.</p>
+<hr>
+<h4 id="ch4-s18" data-searchable="1">CHANGE 5 - Permission for lay-off, retrenchment and closure</h4>
+<p data-searchable="1">(Industrial Relations Code, 2020)</p>
+<div class="stat-callout"><span class="stat-num">100+</span></div>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Special prior permission threshold.</p>
+<div class="stat-callout"><span class="stat-num">300+</span></div>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Special prior permission threshold.</p>
+<p data-searchable="1">This is one of the biggest changes in the Industrial Relations Code.</p>
+<p data-searchable="1">But first, understand three words.</p>
+<p data-searchable="1"><strong>Lay-off</strong></p>
+<p data-searchable="1">A temporary inability of an employer to provide work to a worker in legally recognised circumstances.</p>
+<p data-searchable="1">Example:</p>
+<p data-searchable="1">A factory cannot operate because there is a serious shortage of electricity or raw materials.</p>
+<p data-searchable="1">Workers may be temporarily laid off, subject to the law.</p>
+<p data-searchable="1"><strong>Retrenchment</strong></p>
+<p data-searchable="1">Termination of a worker's employment as part of reducing surplus workforce or for another reason covered by the statutory definition, subject to its exclusions.</p>
+<p data-searchable="1">Example:</p>
+<p data-searchable="1">A company has 500 workers.</p>
+<p data-searchable="1">It no longer needs 100 positions.</p>
+<p data-searchable="1">It decides to reduce the workforce.</p>
+<p data-searchable="1">This may involve retrenchment.</p>
+<p data-searchable="1"><strong>Closure</strong></p>
+<p data-searchable="1">Permanently shutting down an industrial undertaking.</p>
+<p data-searchable="1">Example:</p>
+<p data-searchable="1">A factory closes permanently because the business is no longer viable.</p>
+<h4 id="ch4-s19" data-searchable="1">What was the old law?</h4>
+<p data-searchable="1">Under the earlier Industrial Disputes Act, the special prior-government-permission requirements under the relevant Chapter V-B generally applied to specified establishments employing 100 or more workers.</p>
+<h4 id="ch4-s20" data-searchable="1">What is the new law?</h4>
+<p data-searchable="1">Under Chapter X of the IR Code, the special prior-permission threshold is raised to 300 workers.</p>
+<p data-searchable="1">The relevant provisions cover specified non-seasonal factories, mines and plantations, subject to the statutory requirements.</p>
+<h4 id="ch4-s21" data-searchable="1">Example</h4>
+<p data-searchable="1">Imagine two factories.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Particular</th><th>Factory A</th><th>Factory B</th></tr></thead><tbody><tr><td>Employees</td><td>150</td><td>450</td></tr><tr><td>Old 100-worker threshold</td><td>Crossed</td><td>Crossed</td></tr><tr><td>New 300-worker threshold</td><td>Not crossed</td><td>Crossed</td></tr></tbody></table></div>
+<p data-searchable="1">Under the new special permission framework, Factory B falls within the 300-worker category.</p>
+<p data-searchable="1">Factory A does not cross that special threshold.</p>
+<h4 id="ch4-s22" data-searchable="1">Does this mean Factory A can dismiss employees however it likes?</h4>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">This is the most important point.</p>
+<p data-searchable="1">The higher threshold changes the requirement for prior government permission under the special Chapter X procedure.</p>
+<p data-searchable="1">It does not abolish all other requirements concerning notice, compensation and retrenchment.</p>
+<p data-searchable="1">There are still other provisions applicable to covered workers and establishments.</p>
+<h4 id="ch4-s23" data-searchable="1">Why did the government make this change?</h4>
+<p data-searchable="1">The government argues that it gives employers greater flexibility to restructure their businesses and encourages companies to expand.</p>
+<h4 id="ch4-s24" data-searchable="1">What do workers fear?</h4>
+<p data-searchable="1">Workers may fear that employers have greater flexibility to reduce their workforce without having to obtain prior government permission under the special Chapter X provisions.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = 100 workers.</p>
+<p data-searchable="1">New = 300 workers.</p>
+<p data-searchable="1">It changes the special permission threshold, not every worker's employment protection.</p>
+<p data-searchable="1"><a href="https://www.indiacode.nic.in/bitstream/123456789/22040/1/a35_of_2020.pdf?utm_source=chatgpt.com#page=43" target="_blank" rel="noopener">[The Industrial Relations Code, 2020</a>; <a href="https://indiacode.ecourtsindia.com/industrial-relations-code-2020/guide/?utm_source=chatgpt.com" target="_blank" rel="noopener">Industrial Relations Code 2020: Strikes, Section 62 and Key Sections</a>]</p>
+<hr>
+<h4 id="ch4-s25" data-searchable="1">CHANGE 6 - Standing orders</h4>
+<p data-searchable="1">(Industrial Relations Code, 2020)</p>
+<div class="stat-callout"><span class="stat-num">100+</span></div>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Standing orders threshold.</p>
+<div class="stat-callout"><span class="stat-num">300+</span></div>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Standing orders threshold.</p>
+<p data-searchable="1">What are standing orders?</p>
+<p data-searchable="1">This is a simple concept.</p>
+<p data-searchable="1">Imagine your college has a written rulebook.</p>
+<p data-searchable="1">It explains:</p>
+<ul><li>Attendance.</li><li>Leave.</li><li>Examinations.</li><li>Discipline.</li><li>Behaviour.</li><li>Penalties.</li></ul>
+<p data-searchable="1">Students know what is expected because the rules are written down.</p>
+<p data-searchable="1">Similarly, standing orders are written rules governing employment conditions in industrial establishments.</p>
+<p data-searchable="1">They cover matters such as:</p>
+<ul><li>Worker classification.</li><li>Attendance and shifts.</li><li>Leave.</li><li>Misconduct.</li><li>Disciplinary procedures.</li><li>Suspension.</li><li>Termination.</li></ul>
+<p data-searchable="1"><strong>What was the old law?</strong></p>
+<p data-searchable="1">The Industrial Employment (Standing Orders) Act, 1946 generally applied to the covered industrial establishments with 100 or more workers, subject to its provisions and relevant State amendments.</p>
+<p data-searchable="1"><strong>What is the new law?</strong></p>
+<p data-searchable="1">Under the Industrial Relations Code, the Chapter dealing with standing orders applies at the 300-worker threshold.</p>
+<p data-searchable="1">The new framework also provides Model Standing Orders.</p>
+<h4 id="ch4-s26" data-searchable="1">What are Model Standing Orders?</h4>
+<p data-searchable="1">These are standard employment-rule templates prescribed under the legal framework.</p>
+<p data-searchable="1">They provide a common starting point for covered establishments.</p>
+<h4 id="ch4-s27" data-searchable="1">Why is this important?</h4>
+<p data-searchable="1">For employers:</p>
+<p data-searchable="1">There may be fewer establishments required to follow the special standing-orders framework.</p>
+<p data-searchable="1">For workers:</p>
+<p data-searchable="1">The written statutory framework may not apply to as many smaller establishments under this particular chapter.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = Standing orders from 100 workers.</p>
+<p data-searchable="1">New = Standing orders from 300 workers.</p>
+<hr>
+<h4 id="ch4-s28" data-searchable="1">CHANGE 7 - Strike notice</h4>
+<p data-searchable="1">(Industrial Relations Code, 2020)</p>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Advance strike notice under Section 22 of the Industrial Disputes Act was required for public utility services.</p>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Notice requirement applies to all industrial establishments covered by the Code.</p>
+<p data-searchable="1">First, what is a strike?</p>
+<p data-searchable="1">A strike is a collective stoppage of work by workers to express their demands or protest against the employer.</p>
+<p data-searchable="1">Example:</p>
+<p data-searchable="1">Workers demand better wages.</p>
+<p data-searchable="1">Management refuses to negotiate.</p>
+<p data-searchable="1">Workers collectively stop work.</p>
+<p data-searchable="1">This is a strike.</p>
+<h4 id="ch4-s29" data-searchable="1">What was the old law?</h4>
+<p data-searchable="1">Under Section 22 of the Industrial Disputes Act, 1947, advance strike notice was required for public utility services.</p>
+<p data-searchable="1">What are public utility services?</p>
+<p data-searchable="1">These are services that are particularly important to the public.</p>
+<p data-searchable="1">Examples include specified essential services such as water, electricity and transport, subject to the statutory classification.</p>
+<p data-searchable="1">However, there is an important nuance.</p>
+<p data-searchable="1">The old law did not mean that strikes in every other establishment were completely unrestricted.</p>
+<p data-searchable="1">Section 23 also imposed restrictions on strikes in all industrial establishments during certain conciliation, adjudication and settlement periods.</p>
+<p data-searchable="1">The special advance-notice requirement under Section 22 was the part specifically limited to public utility services.</p>
+<h4 id="ch4-s30" data-searchable="1">What is the new law?</h4>
+<p data-searchable="1">Section 62 of the Industrial Relations Code extends the notice requirements to all industrial establishments covered by the Code.</p>
+<p data-searchable="1">Your presentation highlights two important numbers.</p>
+<h3 id="ch4-s31" data-searchable="1">14</h3>
+<p data-searchable="1"><strong>Days</strong></p>
+<p data-searchable="1">Workers cannot strike within 14 days of giving notice.</p>
+<h3 id="ch4-s32" data-searchable="1">60</h3>
+<p data-searchable="1"><strong>Days</strong></p>
+<p data-searchable="1">The strike notice must be given within 60 days before striking.</p>
+<p data-searchable="1">Other restrictions also apply during specified conciliation, tribunal and arbitration proceedings and during certain settlements or awards.</p>
+<h4 id="ch4-s33" data-searchable="1">Does this mean strikes are banned?</h4>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">The Code does not completely abolish strikes.</p>
+<p data-searchable="1">It regulates when and how they can take place.</p>
+<h4 id="ch4-s34" data-searchable="1">What about the 50% mass casual leave rule?</h4>
+<p data-searchable="1">Your assignment also identifies an important connected provision.</p>
+<p data-searchable="1">If 50% or more workers take concerted casual leave on a given day, this may qualify as a strike under the Code.</p>
+<p data-searchable="1">Why?</p>
+<p data-searchable="1">Because workers should not be able to avoid the legal strike framework simply by calling a coordinated work stoppage "casual leave".</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = Advance notice for public utility services.</p>
+<p data-searchable="1">New = Advance notice across industrial establishments covered by the Code.</p>
+<p data-searchable="1"><a href="https://indiacode.ecourtsindia.com/industrial-disputes-act-1947-central-act/section/22/?utm_source=chatgpt.com" target="_blank" rel="noopener">[Industrial Disputes Act,1947 (CENTRAL ACT) Section 22: Prohibition of strike</a>; <a href="https://indiacode.ecourtsindia.com/industrial-disputes-act-1947-central-act/section/23/?utm_source=chatgpt.com" target="_blank" rel="noopener">Industrial Disputes Act,1947 (CENTRAL ACT) Section 23: General prohibition</a>; <a href="https://www.indiacode.nic.in/bitstream/123456789/22040/1/a35_of_2020.pdf?utm_source=chatgpt.com#page=37" target="_blank" rel="noopener">The Industrial Relations Code, 2020</a>]</p>
+<hr>
+<h4 id="ch4-s35" data-searchable="1">CHANGE 8 - Fixed-term employment and gratuity</h4>
+<p data-searchable="1">(Related Labour Code reform)</p>
+<div class="stat-callout"><span class="stat-num">5 years</span></div>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">General continuous-service requirement for gratuity.</p>
+<div class="stat-callout"><span class="stat-num">1 year</span></div>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Eligibility for fixed-term employees.</p>
+<p data-searchable="1">This row requires us to understand two separate ideas:</p>
+<ol><li>Fixed-term employment.</li><li>Gratuity.</li></ol>
+<h4 id="ch4-s36" data-searchable="1">What is fixed-term employment?</h4>
+<p data-searchable="1">Imagine a company needs an employee for a two-year project.</p>
+<p data-searchable="1">It hires the employee for a specific period through a written employment contract.</p>
+<p data-searchable="1">The employment ends when the agreed period expires, unless renewed or otherwise changed according to law.</p>
+<p data-searchable="1">This is fixed-term employment.</p>
+<h4 id="ch4-s37" data-searchable="1">What is gratuity?</h4>
+<p data-searchable="1">Gratuity is a statutory terminal employment benefit.</p>
+<p data-searchable="1">It is generally calculated based on an employee's last-drawn wages and service.</p>
+<p data-searchable="1">It is intended to recognise service rendered to an employer.</p>
+<h4 id="ch4-s38" data-searchable="1">What was the old law?</h4>
+<p data-searchable="1">Under the general Payment of Gratuity Act framework, gratuity was ordinarily payable after five years of continuous service, subject to exceptions such as death or disablement.</p>
+<h4 id="ch4-s39" data-searchable="1">What is the new law?</h4>
+<p data-searchable="1">Under the Code on Social Security, 2020, the five-year continuous-service requirement is not necessary when employment ends because a fixed-term contract expires.</p>
+<p data-searchable="1">Gratuity is paid on a pro-rata basis.</p>
+<p data-searchable="1">The Ministry of Labour and Employment's clarification says that a directly employed fixed-term employee becomes eligible upon completing one year of service under the contract.</p>
+<p data-searchable="1">For example:</p>
+<ul><li>11-month fixed-term contract: does not satisfy the one-year requirement.</li><li>One-year fixed-term contract completed: qualifies.</li><li>Two-year fixed-term contract completed: qualifies, with pro-rata calculation based on service.</li></ul>
+<h4 id="ch4-s40" data-searchable="1">One important academic correction</h4>
+<p data-searchable="1">Your slide presents this under the Industrial Relations Code comparison.</p>
+<p data-searchable="1">However, it is useful to know that:</p>
+<ul><li>Recognition of fixed-term employment is under the Industrial Relations Code.</li><li>The gratuity entitlement itself is under the Code on Social Security, 2020.</li></ul>
+<p data-searchable="1">Your presentation includes the change as part of the broader Labour Codes reform.</p>
+<p data-searchable="1">This distinction may help if your professor asks which particular Code contains the gratuity provision.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = Generally five years for gratuity.</p>
+<p data-searchable="1">New = One year for directly employed fixed-term employees, subject to the applicable conditions.</p>
+<p data-searchable="1"><a href="https://indiacode.ecourtsindia.com/code-on-social-security-2020/section/53/?utm_source=chatgpt.com" target="_blank" rel="noopener">[Code on Social Security Section 53: Payment of gratuity</a>; <a href="https://www.labour.gov.in/static/uploads/2026/03/a4ccf4c6d97c4f1f36a6d83f8c64213d.pdf?v=20260620082854&amp;utm_source=chatgpt.com#page=3" target="_blank" rel="noopener">\&lt;table id="e1"\&gt;</a>]</p>
+<hr>
+<h4 id="ch4-s41" data-searchable="1">CHANGE 9 - Support on retrenchment</h4>
+<p data-searchable="1">(Industrial Relations Code, 2020)</p>
+<p data-searchable="1"><strong>OLD LAW</strong></p>
+<p data-searchable="1">Retrenchment compensation.</p>
+<p data-searchable="1"><strong>NEW LAW</strong></p>
+<p data-searchable="1">Retrenchment compensation + Worker Re-skilling Fund.</p>
+<p data-searchable="1">First, what is retrenchment?</p>
+<p data-searchable="1">Imagine a company employs 1,000 people.</p>
+<p data-searchable="1">Business demand decreases.</p>
+<p data-searchable="1">The company decides that it needs only 800 employees.</p>
+<p data-searchable="1">It retrenches 200 workers.</p>
+<p data-searchable="1">These workers lose their jobs.</p>
+<h4 id="ch4-s42" data-searchable="1">What was the old law?</h4>
+<p data-searchable="1">The earlier Industrial Disputes Act contained provisions for retrenchment compensation.</p>
+<p data-searchable="1">The employee could be entitled to statutory compensation depending on eligibility and legal conditions.</p>
+<h4 id="ch4-s43" data-searchable="1">What is the new law?</h4>
+<p data-searchable="1">The Industrial Relations Code retains retrenchment compensation and adds the Worker Re-skilling Fund.</p>
+<p data-searchable="1">This is an additional support mechanism.</p>
+<h4 id="ch4-s44" data-searchable="1">What does re-skilling mean?</h4>
+<p data-searchable="1">Re-skilling means teaching a person new skills or improving existing skills so they can obtain another job.</p>
+<p data-searchable="1">Imagine:</p>
+<p data-searchable="1">A worker has spent fifteen years working on an old manufacturing machine.</p>
+<p data-searchable="1">The factory shuts down that production line.</p>
+<p data-searchable="1">The worker may need new skills to work with modern machinery.</p>
+<p data-searchable="1">Re-skilling can help the worker become employable again.</p>
+<h4 id="ch4-s45" data-searchable="1">How much does the employer contribute?</h4>
+<p data-searchable="1">The contribution is equivalent to fifteen days of the worker's last-drawn wages for every retrenched worker covered by the provision.</p>
+<p data-searchable="1">It must be credited to the worker's account within 45 days of retrenchment, according to the statutory framework.</p>
+<h4 id="ch4-s46" data-searchable="1">Example</h4>
+<p data-searchable="1">Suppose:</p>
+<p data-searchable="1">An employee's last-drawn wages were ₹30,000 per month.</p>
+<p data-searchable="1">For a simple illustration:</p>
+<p data-searchable="1">Daily wages = ₹30,000 ÷ 30 = ₹1,000.</p>
+<p data-searchable="1">Fifteen days' wages = ₹15,000.</p>
+<p data-searchable="1">The employer's contribution to the Worker Re-skilling Fund for this worker would be ₹15,000, subject to the applicable calculation and rules.</p>
+<h4 id="ch4-s47" data-searchable="1">Why is this important?</h4>
+<p data-searchable="1">The old framework mainly provided compensation.</p>
+<p data-searchable="1">The new framework adds an amount intended to help the retrenched worker develop skills and find another job.</p>
+<h4 id="ch4-s48" data-searchable="1">Does the fund replace retrenchment compensation?</h4>
+<p data-searchable="1">No.</p>
+<p data-searchable="1">It is an additional mechanism.</p>
+<p data-searchable="1">The ordinary retrenchment protections still apply.</p>
+<p data-searchable="1"><strong>Memory line:</strong></p>
+<p data-searchable="1">Old = Compensation.</p>
+<p data-searchable="1">New = Compensation + Re-skilling Fund.</p>
+<p data-searchable="1"><a href="https://indiacode.ecourtsindia.com/industrial-relations-code-2020/guide/?utm_source=chatgpt.com" target="_blank" rel="noopener">[Industrial Relations Code 2020: Strikes, Section 62 and Key Sections</a>; <a href="https://www.indiacode.nic.in/bitstream/123456789/22040/1/a35_of_2020.pdf?utm_source=chatgpt.com#page=43" target="_blank" rel="noopener">The Industrial Relations Code, 2020</a>]</p>
+<hr>
+  </div>
+  <footer class="chapter-nav-footer"><a class="ch-nav-btn" href="#ch3">← Previous</a><a class="ch-nav-btn" href="#ch5">Next Section →</a></footer>
+</section>
+<section class="chapter-block" id="ch5" data-code="EXAM SYNTHESIS">
+  <header class="chapter-opener">
+    <div class="chapter-opener-meta">
+      <span>EXAM SYNTHESIS</span>
+      <span class="marks-pill">FOCUSED LESSON · SECTION 5 OF 5</span>
+    </div>
+    <h1>Slide 7 Comparison, Model Exam Answers &amp; Self-Test</h1>
+    <p class="chapter-opener-sub">Parts 17–19 &amp; Final Key Takeaways across all 3 Focused Cases</p>
+  </header>
+  <div class="chapter-body">
+    <div class="pink-memory-hook">
+      <div class="pink-hook-head"><span class="pink-hook-badge">EXAM MEMORY HOOK</span></div>
+      <div class="pink-hook-text">Connect all 3 cases in one frame: Statutory Supremacy (IBC), Shareholder Democracy vs Minority Rights (Tata), Labour Flexibility vs Social Security (Codes).</div>
+    </div>
+    <h2 id="ch5-s1" data-searchable="1">PART 17 - COMPLETE SLIDE 7 COMPARISON TABLE</h2>
+<p data-searchable="1">Now that we have understood every row, look at the entire table together.</p>
+<p data-searchable="1">This is the table you should learn for your presentation and examination.</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>No.</th><th>Subject</th><th>Old law</th><th>New law</th></tr></thead><tbody><tr><td>1</td><td>Minimum wage coverage</td><td>Scheduled employments</td><td>All employees within Code's scope</td></tr><tr><td>2</td><td>Definition of wages</td><td>Different definitions under different Acts</td><td>One definition, with 50% cap on specified exclusions</td></tr><tr><td>3</td><td>Timely payment</td><td>Fragmented deadlines and coverage</td><td>Uniform statutory timelines; two working days for specified final dues</td></tr><tr><td>4</td><td>Inspection</td><td>Inspectors</td><td>Inspector-cum-Facilitators</td></tr><tr><td>5</td><td>Lay-off, retrenchment and closure permission</td><td>100+ workers</td><td>300+ workers in covered establishments</td></tr><tr><td>6</td><td>Standing orders</td><td>100+ workers</td><td>300+ workers</td></tr><tr><td>7</td><td>Strike notice</td><td>Advance notice under Section 22 for public utility services</td><td>Advance notice across industrial establishments</td></tr><tr><td>8</td><td>Fixed-term gratuity</td><td>General five-year rule</td><td>One year for directly employed fixed-term employees</td></tr><tr><td>9</td><td>Retrenchment support</td><td>Compensation</td><td>Compensation + Re-skilling Fund</td></tr></tbody></table></div>
+<p data-searchable="1">This is the content of your presentation's slide 7, with the statutory clarifications explained above.</p>
+<h3 id="ch5-s2" data-searchable="1">Who benefits from these changes?</h3>
+<p data-searchable="1">Let's look at the overall impact.</p>
+<h3 id="ch5-s3" data-searchable="1">Benefits for workers</h3>
+<ul><li>Wider minimum-wage coverage.</li><li>Clearer wage calculation.</li><li>More predictable wage-payment deadlines.</li><li>Protection against gender discrimination in wages.</li><li>Fixed-term employee gratuity benefits.</li><li>Additional re-skilling support after retrenchment.</li></ul>
+<h3 id="ch5-s4" data-searchable="1">Benefits for employers</h3>
+<ul><li>Consolidated labour-law framework.</li><li>More uniform wage definitions.</li><li>Inspector-cum-Facilitator compliance approach.</li><li>Higher thresholds under special permission and standing-orders provisions.</li><li>Formal recognition of fixed-term employment.</li></ul>
+<h3 id="ch5-s5" data-searchable="1">Concerns for workers and unions</h3>
+<ul><li>Higher threshold may reduce the number of establishments requiring prior permission.</li><li>Strike notice applies much more broadly.</li><li>Fixed-term employment can raise job-security concerns.</li><li>Employers may have greater flexibility to restructure.</li></ul>
+<p data-searchable="1">This is why your group's overall position is:</p>
+<p data-searchable="1"><strong>The Code on Wages is largely welcome, while the Industrial Relations Code is flexible but needs balance.</strong></p>
+<hr>
+<h2 id="ch5-s6" data-searchable="1">PART 18 - HOW TO ANSWER THESE THREE FOCUSED TOPICS IN YOUR EXAMINATION</h2>
+<p data-searchable="1">I want to show you exactly how to organise an answer.</p>
+<h3 id="ch5-s7" data-searchable="1">1. Innoventive - Issues and arguments</h3>
+<p data-searchable="1">Start with a two-sentence introduction.</p>
+<p data-searchable="1">Then list the five issues.</p>
+<p data-searchable="1">Under each issue, explain:</p>
+<ul><li>What Innoventive argued.</li><li>What ICICI Bank argued.</li><li>What the Supreme Court held.</li></ul>
+<p data-searchable="1">Finish with the conclusion that the Supreme Court sided with ICICI Bank.</p>
+<p data-searchable="1">Your five key answers are:</p>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Issue</th><th>Court's answer</th></tr></thead><tbody><tr><td>Former directors' appeal</td><td>Not maintainable in the company's name</td></tr><tr><td>Meaning of default</td><td>Broad; part of a due debt can constitute default</td></tr><tr><td>NCLT investigation</td><td>Limited Section 7 enquiry</td></tr><tr><td>Unreleased MRA funds</td><td>Defence rejected</td></tr><tr><td>Maharashtra Act versus IBC</td><td>IBC prevails</td></tr></tbody></table></div>
+<h3 id="ch5-s8" data-searchable="1">2. Cyrus Mistry - Court and Tribunal Decisions</h3>
+<p data-searchable="1">Begin with the distinction between the Tata Motors EGM and the later oppression petition.</p>
+<p data-searchable="1">Then write the institutional sequence:</p>
+<p data-searchable="1"><strong>Bombay High Court → NCLT → NCLAT → Supreme Court.</strong></p>
+<p data-searchable="1">Explain the result of each:</p>
+<ul><li>Bombay High Court: no restraint on promoter voting.</li><li>NCLT: initial eligibility difficulties, later waiver stage, and ultimately dismissal on merits.</li><li>NCLAT: reversal of NCLT and reinstatement order.</li><li>Supreme Court: reversal of NCLAT and restoration of the outcome favouring Tata Sons.</li></ul>
+<p data-searchable="1">Finish by explaining why the Supreme Court disagreed with NCLAT.</p>
+<h3 id="ch5-s9" data-searchable="1">3. Labour Codes - Old versus New</h3>
+<p data-searchable="1">Start by explaining that 29 central labour laws were consolidated into four Codes.</p>
+<p data-searchable="1">Then reproduce the nine comparison rows.</p>
+<p data-searchable="1">For every row, explain:</p>
+<ul><li>What the old rule meant.</li><li>What the new rule means.</li><li>Why the change matters to workers and employers.</li></ul>
+<p data-searchable="1">Finish with the overall conclusion:</p>
+<p data-searchable="1">The Wage Code improves uniformity and wage protection, while the IR Code increases employer flexibility but raises questions about worker bargaining power.</p>
+<hr>
+<h2 id="ch5-s10" data-searchable="1">PART 19 - FINAL TEST: CHECK YOUR UNDERSTANDING</h2>
+<p data-searchable="1">These questions are designed around exactly the portions you asked me to teach.</p>
+<p data-searchable="1"><strong>12-question focused revision</strong> (/12 answered)</p>
+<p data-searchable="1">[Submit answers]</p>
+<hr>
+<h2 id="ch5-s11" data-searchable="1">THE LAST THING I WANT YOU TO REMEMBER</h2>
+<p data-searchable="1">Don't memorise all these cases as random dates and section numbers.</p>
+<p data-searchable="1">Understand the logic.</p>
+<p data-searchable="1"><strong>Innoventive:</strong> The company and the bank disagreed about whether insolvency should proceed. The Supreme Court answered five legal questions and accepted the bank's arguments.</p>
+<p data-searchable="1"><strong>Cyrus Mistry:</strong> Different tribunals reached different conclusions about alleged oppression and mismanagement. The Supreme Court ultimately overturned the NCLAT's reinstatement order because of the legal requirements under Sections 241 and 242 and the limits on tribunal powers.</p>
+<p data-searchable="1"><strong>Labour Codes:</strong> The old system had many separate labour laws. The new Codes consolidate the framework, expand some worker protections and give employers greater flexibility in specific areas.</p>
+<p data-searchable="1">These are the three central ideas behind your selected topics.</p>
+<h3 id="ch5-s12" data-searchable="1">Your one-page memory sheet</h3>
+<div class="table-wrap" data-searchable="1"><table><thead><tr><th>Assignment</th><th>What to remember first</th></tr></thead><tbody><tr><td>Innoventive slide 5</td><td>Five legal issues</td></tr><tr><td>Innoventive slide 6</td><td>Four arguments from each side</td></tr><tr><td>Cyrus court decisions</td><td>NCLT dismissed → NCLAT reversed → Supreme Court reversed NCLAT</td></tr><tr><td>Labour slide 7</td><td>Nine old-versus-new comparisons</td></tr></tbody></table></div>
+<p data-searchable="1"><strong>For your exam, the most important distinction is this:</strong> Innoventive is about what the parties argued and what the Supreme Court decided; Cyrus is about how different judicial bodies reached different decisions; Labour Codes is about how the legal rules themselves changed.</p>
+<hr>
+<p data-searchable="1">Powered by <a href="https://www.chatgptexporter.com" target="_blank" rel="noopener">ChatGPT Exporter</a></p>
+  </div>
+  <footer class="chapter-nav-footer"><a class="ch-nav-btn" href="#ch4">← Previous</a><a class="ch-nav-btn" href="./Business_Law_Focused.pdf" target="_blank">Download PDF ↗</a></footer>
+</section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    window.STUDYVAULT_READER_CONFIG = {
+      label: 'BUSINESS LAW FOCUSED',
+      canvasSelector: '#journal-content .reading-canvas',
+      chapterSelector: '#journal-content section.chapter-block',
+      headerSelector: '.chapter-opener',
+      bodySelector: '.chapter-body',
+      footerSelector: '.chapter-nav-footer',
+      flowClass: 'chapter-body',
+      sidebarSelector: '.toc-sidebar',
+      sidebarToggle: '#btn-toc-toggle'
+    };
+    document.querySelectorAll('.toc-ch-btn[data-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const grp = btn.closest('.toc-ch-group');
+        document.querySelectorAll('.toc-ch-group').forEach(g => { if (g !== grp) g.classList.remove('open'); });
+        grp.classList.toggle('open');
+        const el = document.getElementById(btn.dataset.target);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+  <script src="../../assets/js/vault-bridge.js" defer></script>
+  <script src="../../assets/js/studyvault-settings.js" defer></script>
+  <script src="../../assets/js/studyvault-settings-ui.js" defer></script>
+  <script src="../../assets/js/studyvault-forest.js" defer></script>
+  <script src="../../assets/js/studyvault-book.js" defer></script>
+  <script src="../../assets/js/studyvault-adapter.js" defer></script>
+</body>
+</html>
