@@ -1,0 +1,22 @@
+<svg viewBox="0 0 480 280" width="480" height="280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="m10Bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19162B"/><stop offset="100%" stop-color="#29224A"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="280" fill="url(#m10Bg)"/>
+  <rect x="14" y="14" width="452" height="252" rx="8" fill="none" stroke="#9C6ADE" stroke-opacity="0.55" stroke-width="1.2"/>
+  <g transform="translate(278, 56)" opacity="0.9">
+    <rect x="0" y="0" width="160" height="160" rx="10" fill="rgba(156,106,222,0.12)" stroke="#C4A46A" stroke-opacity="0.35"/>
+    <polyline points="18,125 52,92 84,104 114,54 144,32" fill="none" stroke="#9C6ADE" stroke-width="3"/>
+    <polyline points="18,136 62,118 100,82 144,68" fill="none" stroke="#C4A46A" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle cx="114" cy="54" r="4.5" fill="#E6CA8F"/>
+    <circle cx="144" cy="32" r="4.5" fill="#9C6ADE"/>
+  </g>
+  <rect x="38" y="42" width="52" height="46" rx="8" fill="rgba(156,106,222,0.2)" stroke="#9C6ADE"/>
+  <text x="64" y="71" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#DEC8FA">M·10</text>
+  <text x="38" y="128" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#E6CA8F">VOLUME VI · 10-QUESTION MASTER</text>
+  <text x="38" y="162" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#FCFAF5">Macroeconomics</text>
+  <text x="38" y="192" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#FCFAF5">10Q Book Edition</text>
+  <text x="38" y="228" font-family="sans-serif" font-size="12" fill="#CEC7DF">464 Marks · 27 Formulas · 40 FSRS · Book Mode</text>
+</svg>

@@ -111,20 +111,23 @@
     ]
   },
   {
-    "id": "subject-06",
+    "id": "macroeconomics-10q",
     "slot": 6,
-    "title": "Subject 06",
-    "category": "Upcoming Shelf",
-    "description": "Reserved slot in The Study Vault. Drop in a new HTML study journal and flip status to available.",
-    "path": "subjects/subject-06/",
-    "entry": "index.html",
-    "status": "coming-soon",
-    "cover": "assets/images/subject-covers/slot-06.svg",
-    "accent": "#3B6B5B",
-    "icon": "book",
+    "title": "Macroeconomics — 10Q Book Edition",
+    "category": "Economics & Policy",
+    "description": "464-mark 10-Question Master Edition (Q1–Q10): Study Vault Book Mode, 10 Pink Memory Hooks, Decision Route, 27 Formulas & 40 FSRS v6 cards.",
+    "path": "subjects/macroeconomics-10q/",
+    "entry": "Macroeconomics_10Q_Study_Journal.html",
+    "status": "available",
+    "cover": "assets/images/subject-covers/macroeconomics-10q.svg",
+    "accent": "#9C6ADE",
+    "icon": "chart",
+    "cases": 10,
     "tags": [
-      "Upcoming",
-      "Slot 06"
+      "10 Questions",
+      "464 Marks",
+      "Book Mode",
+      "FSRS v6"
     ]
   },
   {
