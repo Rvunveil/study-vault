@@ -4263,6 +4263,17 @@ html:not([data-sv-subject="cost-management"]) .book-page-flow .journal-cover { m
 .book-page-right .book-running-head > span:last-child { margin-left: auto; }
 .book-running-head > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; }
 
+/* Intelligent textbook density & page-area utilisation */
+.book-reader-shell[data-layout="double"] .book-page-slot { padding-left: calc(var(--sv-margin-outer, 24px) * 0.78); padding-right: calc(var(--sv-margin-outer, 24px) * 0.78); }
+.book-reader-shell[data-layout="double"][data-book-density="compact"] .book-page-slot { padding-left: calc(var(--sv-margin-outer, 24px) * 0.62); padding-right: calc(var(--sv-margin-outer, 24px) * 0.62); }
+.book-reader-shell[data-book-density="balanced"] .book-page-flow :is(h2, h3, h4) { margin-top: 0.78em; margin-bottom: 0.3em; }
+.book-reader-shell[data-book-density="balanced"] .book-page-flow :is(td, th) { padding: 5px 8px; }
+.book-reader-shell[data-book-density="compact"] .book-page-flow { line-height: 1.48; font-size: 0.94em; }
+.book-reader-shell[data-book-density="compact"] .book-page-flow p { margin-bottom: calc(var(--p-gap, 11px) * 0.62); }
+.book-reader-shell[data-book-density="compact"] .book-page-flow :is(h2, h3, h4) { margin-top: 0.6em; margin-bottom: 0.24em; }
+.book-reader-shell[data-book-density="compact"] .book-page-flow :is(td, th) { padding: 4px 6px; }
+.book-reader-shell[data-book-density="compact"] .book-page-flow ul, .book-reader-shell[data-book-density="compact"] .book-page-flow ol { margin-bottom: calc(var(--p-gap, 11px) * 0.65); }
+
 html[data-sv-paper="white"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-reveal, .svt-spread-pack) { background: #FFFFFF; }
 html[data-sv-paper="sepia"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-reveal, .svt-spread-pack) { background: linear-gradient(180deg, #F4E8D0, #EFE1C4); }
 html[data-sv-paper="sage"]:not([data-theme="evening"]) :is(.book-page-slot, .svt-face, .svt-reveal, .svt-spread-pack) { background: linear-gradient(180deg, #EEF2E6, #E7ECDD); }
@@ -14310,7 +14321,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       if (cl.contains('table-wrap') && el.querySelector('table tbody')) return 'table';
       if (/diagram/.test(name) && el.querySelector('svg')) return 'diagram';
       if (cl.contains('orig-figure') || cl.contains('ai-visual-card') || tag === 'FIGURE') return el.querySelector('img') ? 'visual' : (el.querySelector('svg') ? 'diagram' : 'atomic');
-      if (/formula-|math-block/.test(name) && !/memory-lab/.test(name)) return 'formula';
+      if (/formula-|math-block/.test(name) && !/memory-lab/.test(name) && el.children.length < 4) return 'formula';
       if (/^(DIV|SECTION|ASIDE|ARTICLE|BLOCKQUOTE)$/.test(tag) && el.children.length >= 3 &&
           !Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) return 'group';
       if (/^(DIV|SECTION|ASIDE)$/.test(tag) && innerList(el) >= 0) return 'group';
@@ -14793,7 +14804,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       if (b.type === 'list' || b.type === 'table' || b.type === 'group') {
         const minHead = b.type === 'group' ? (s === 0 ? 2 : 1) : 2, minTail = b.type === 'table' ? 2 : 1;
         const remaining = total - s;
-        if (remaining < minHead + minTail || (b.type === 'table' && remaining < 5)) return null;
+        if (remaining < minHead + minTail || (b.type === 'table' && remaining < 4)) return null;
         if (b.type === 'group') {
           const probe = place(host, { k: b.key, s, e: total }, box); const h = probe.getBoundingClientRect().height; probe.remove();
           if (h < box.H * 0.45) return null;
@@ -14915,7 +14926,7 @@ window.STUDYVAULT_FOREST_CANOPY = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ
       if (pages.length < 2) return;
       const last = pages[pages.length - 1], prev = pages[pages.length - 2];
       let guard = 0;
-      while (last.u < 0.34 && prev.frags.length > 2 && guard++ < 12) {
+      while (last.u < 0.42 && prev.frags.length > 2 && guard++ < 12) {
         let n = 1;
         while (n < prev.frags.length - 1 && keepsNext(blockByKey.get(prev.frags[prev.frags.length - n - 1].k))) n++;
         const joined = prev.frags.slice(-n), rest = prev.frags.slice(0, -n);

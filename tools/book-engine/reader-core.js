@@ -62,7 +62,7 @@
       if (cl.contains('table-wrap') && el.querySelector('table tbody')) return 'table';
       if (/diagram/.test(name) && el.querySelector('svg')) return 'diagram';
       if (cl.contains('orig-figure') || cl.contains('ai-visual-card') || tag === 'FIGURE') return el.querySelector('img') ? 'visual' : (el.querySelector('svg') ? 'diagram' : 'atomic');
-      if (/formula-|math-block/.test(name) && !/memory-lab/.test(name)) return 'formula';
+      if (/formula-|math-block/.test(name) && !/memory-lab/.test(name) && el.children.length < 4) return 'formula';
       if (/^(DIV|SECTION|ASIDE|ARTICLE|BLOCKQUOTE)$/.test(tag) && el.children.length >= 3 &&
           !Array.from(el.childNodes).some(n => n.nodeType === 3 && n.textContent.trim())) return 'group';
       if (/^(DIV|SECTION|ASIDE)$/.test(tag) && innerList(el) >= 0) return 'group';
@@ -545,7 +545,7 @@
       if (b.type === 'list' || b.type === 'table' || b.type === 'group') {
         const minHead = b.type === 'group' ? (s === 0 ? 2 : 1) : 2, minTail = b.type === 'table' ? 2 : 1;
         const remaining = total - s;
-        if (remaining < minHead + minTail || (b.type === 'table' && remaining < 5)) return null;
+        if (remaining < minHead + minTail || (b.type === 'table' && remaining < 4)) return null;
         if (b.type === 'group') {
           const probe = place(host, { k: b.key, s, e: total }, box); const h = probe.getBoundingClientRect().height; probe.remove();
           if (h < box.H * 0.45) return null;
@@ -667,7 +667,7 @@
       if (pages.length < 2) return;
       const last = pages[pages.length - 1], prev = pages[pages.length - 2];
       let guard = 0;
-      while (last.u < 0.34 && prev.frags.length > 2 && guard++ < 12) {
+      while (last.u < 0.42 && prev.frags.length > 2 && guard++ < 12) {
         let n = 1;
         while (n < prev.frags.length - 1 && keepsNext(blockByKey.get(prev.frags[prev.frags.length - n - 1].k))) n++;
         const joined = prev.frags.slice(-n), rest = prev.frags.slice(0, -n);
